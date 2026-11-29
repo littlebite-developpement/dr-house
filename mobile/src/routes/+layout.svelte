@@ -5,6 +5,8 @@
 	import Moon from 'lucide-svelte/icons/moon';
 	import Sun from 'lucide-svelte/icons/sun';
 	import Navbar from '$lib/components/Navbar.svelte';
+    import { blur } from 'svelte/transition';
+    import { cubicIn } from 'svelte/easing';
 
 	let { children } = $props();
 

@@ -81,7 +81,7 @@
 		gap: 2px;
 		width: 100%;
 		max-width: 360px;
-		padding: 6px;
+		padding: 4px;
 		border-radius: 999px;
 		border: 1px solid color-mix(in oklab, var(--accent) 34%, transparent);
 		background: color-mix(in oklab, var(--accent) 16%, transparent);
