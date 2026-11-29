@@ -55,8 +55,8 @@
 		</div>
 	</header>
 
-	<!-- bottom padding keeps the last content clear of the floating tab bar -->
-	<main class="flex-1 overflow-y-auto pb-28">
+	<!-- bottom padding for the floating tab bar is handled by <Page bottomNav /> -->
+	<main class="flex-1 overflow-y-auto">
 		{@render children()}
 	</main>
 
