@@ -105,7 +105,7 @@
 		tabindex="-1"
 		aria-labelledby={title ? 'bottomsheet-title' : undefined}
 	>
-		<!-- Backdrop (a button so it is keyboard reachable) -->
+		<!-- Blurred Backdrop (separate from content, like Modal) -->
 		<button
 			type="button"
 			tabindex="-1"

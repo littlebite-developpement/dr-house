@@ -2,8 +2,8 @@
 	import Container from '$lib/components/Container.svelte';
 	import ActivityChart from '$lib/components/ActivityChart.svelte';
 	import Modal from '$lib/components/Modal.svelte';
-	import Sheet from '$lib/components/Sheet.svelte';
-	import BlurredPage from '$lib/components/BlurredPage.svelte';
+	import SheetY from '$lib/components/SheetY.svelte';
+	import SheetX from '$lib/components/SheetX.svelte';
 	import Page from '$lib/components/Page.svelte';
 	import Activity from 'lucide-svelte/icons/activity';
 	import BedDouble from 'lucide-svelte/icons/bed-double';
@@ -131,7 +131,7 @@
 </Modal>
 
 <!-- BottomSheet Component -->
-	<Sheet
+	<SheetY
 		open={showBottomSheet}
 		title="Bottom Sheet"
 		onClose={closeBottomSheet}
@@ -151,10 +151,10 @@
 				<button class="btn btn-primary w-full" onclick={closeBottomSheet}>Fermer</button>
 			</div>
 		</div>
-	</Sheet>
+	</SheetY>
 
 	<!-- BlurredPage Component -->
-	<BlurredPage
+	<SheetX
 		open={showBlurredPage}
 		onClose={closeBlurredPage}
 		class="bg-base-100/25"
@@ -178,4 +178,4 @@
 				<button class="btn btn-primary w-full" onclick={closeBlurredPage}>Fermer la page</button>
 			</div>
 		</div>
-	</BlurredPage>
+	</SheetX>
