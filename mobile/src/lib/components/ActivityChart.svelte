@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ArcChart } from 'layerchart';
 	import { longData } from '$lib/utils/data';
+	import { Footprints, Flame, MapPin } from 'lucide-svelte';
 
 	/* The home screen already feeds the widget with the day's metrics.
 	   The demo arc chart below is being replaced by a real activity
@@ -43,3 +44,18 @@
 	props={{ group: { y: 60 } }}
 	height={300}
 />
+
+<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
+	<span class="badge badge-success badge-sm gap-1 sm:badge-lg">
+		<Footprints class="size-3.5 sm:size-4" />
+		{steps.toLocaleString()} / {maxSteps.toLocaleString()}
+	</span>
+	<span class="badge badge-warning badge-sm gap-1 sm:badge-lg">
+		<Flame class="size-3.5 sm:size-4" />
+		{calories} / {maxCalories} kcal
+	</span>
+	<span class="badge badge-info badge-sm gap-1 sm:badge-lg">
+		<MapPin class="size-3.5 sm:size-4" />
+		{distance} / {maxDistance} km
+	</span>
+</div>

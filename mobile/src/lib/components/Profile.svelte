@@ -26,7 +26,7 @@
 	];
 </script>
 
-<section class="flex min-h-full flex-col px-5 pb-32 pt-2">
+<section class="flex min-h-full flex-col pt-2">
 	<!-- Bouton modifier -->
 	<div class="flex items-center justify-between">
         <h1 class="text-2xl font-bold">Profile</h1>
@@ -69,7 +69,7 @@
 		{#each menu as item (item.label)}
 			<button
 				type="button"
-				class="flex h-[76px] w-full items-center justify-between rounded-3xl bg-base-content/30 px-6 text-left text-lg text-base-100 transition active:scale-[0.98]"
+				class="flex h-16 w-full items-center justify-between rounded-3xl bg-base-content/30 px-6 text-left text-lg text-base-100 transition active:scale-[0.98]"
 			>
 				<span>{item.label}</span>
 				<ChevronRight class="size-5 opacity-80" />

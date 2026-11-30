@@ -11,3 +11,4 @@
 	<h1 class="mt-4 text-2xl font-bold tracking-tight">Messages</h1>
 	<Discussion />
 </div>
+
