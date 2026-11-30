@@ -105,7 +105,7 @@
 			tabindex="-1"
 			in:blur={{ duration: 100, opacity: 0.5 }}
 			out:blur={{ duration: 200, opacity: 0.5, delay: 50 }}
-			class="absolute inset-0 h-full w-full cursor-default bg-black/25 backdrop-blur-sm transition-opacity duration-200"
+			class="absolute inset-0 h-full w-full cursor-default  transition-opacity duration-200"
 			aria-label="Fermer la page"
 			onclick={handleBackdropClick}
 		></button>
@@ -114,7 +114,7 @@
 		<div class="pointer-events-none absolute inset-0" bind:clientWidth={pageWidth}>
 			<!-- Content layer with fly transition -->
 			<div
-				class="pointer-events-auto absolute inset-0 flex flex-col"
+				class="pointer-events-auto absolute bg-black/25 backdrop-blur-sm inset-0 flex flex-col"
 				style="transform: translateX({dragOffset}px); transition: {pageTransition}"
 				in:fly={{ x: pageWidth || -300, duration: 320, easing: cubicOut }}
 				out:fly={{ x: pageWidth || -300, duration: 220, easing: cubicInOut }}
