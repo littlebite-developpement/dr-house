@@ -40,7 +40,7 @@
 			{#each rubriques as item (item.label)}
 				<a
 					href={item.href}
-					class="flex h-14 items-center rounded-2xl bg-base-content/30 px-5 text-base text-base-100 transition active:scale-[0.98]"
+					class="flex h-16 items-center rounded-2xl bg-base-content/30 px-5 text-base text-base-100 transition active:scale-[0.98]"
 				>
 					{item.label}
 				</a>

@@ -3,6 +3,7 @@
 	import ActivityChart from '$lib/components/ActivityChart.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
+	import Page from '$lib/components/Page.svelte';
 	import Activity from 'lucide-svelte/icons/activity';
 	import BedDouble from 'lucide-svelte/icons/bed-double';
 	import CalendarDays from 'lucide-svelte/icons/calendar-days';
@@ -44,7 +45,7 @@
 
 <!-- test harness for the liquid-glass container:
      a summary card + a list of rows; scroll to trigger the reveal on each -->
-<div class="mx-auto max-w-md px-4 pb-28">
+<Page title="Accueil" maxWidth="md" padding="md" bottomNav={true}>
 	<!-- greeting -->
 	<div class="space-y-1 py-6">
 		<h1 class="text-2xl font-bold tracking-tight">Bonjour</h1>
@@ -88,7 +89,7 @@
 	</Container>
 
 	<!-- Health rows -->
-	<div class="space-y-3 mt-6 px-4">
+	<div class="space-y-3 mt-6">
 		{#each rows as row}
 			<Container class="p-4 flex items-center gap-4" reveal delay={300}>
 				<div class="rounded-xl p-3 {row.chip}">
@@ -102,23 +103,17 @@
 			</Container>
 		{/each}
 	</div>
-</div>
+</Page>
 
 <!-- Modal Component -->
 <Modal
 	open={showModal}
-	title="Modal de test"
 	onClose={closeModal}
+	title="Modal"
 >
 	<div class="space-y-4">
-		<p class="text-base-content/80">
-			Ceci est une boîte modale avec un arrière-plan flouté.
-			Cliquez en dehors de la boîte ou sur le bouton de fermeture pour la fermer.
-		</p>
-		<div class="flex gap-3 justify-end pt-4 border-t border-base-200">
-			<button class="btn btn-ghost" onclick={closeModal}>Annuler</button>
-			<button class="btn btn-primary" onclick={closeModal}>Confirmer</button>
-		</div>
+		<p class="text-base-content/80">Ceci est une modal avec flou arrière-plan.</p>
+		<button class="btn btn-primary w-full" onclick={closeModal}>Fermer</button>
 	</div>
 </Modal>
 
