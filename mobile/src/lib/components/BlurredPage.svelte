@@ -62,7 +62,8 @@
 		event.preventDefault();
 
 		const delta = event.clientX - startX;
-		dragOffset = Math.max(-pageWidth, Math.min(0, delta));
+		// Drag right (positive) to close, max at pageWidth
+		dragOffset = Math.max(0, Math.min(pageWidth, delta));
 	}
 
 	function handleDragEnd() {
@@ -72,7 +73,8 @@
 		window.removeEventListener('pointerup', handleDragEnd);
 		window.removeEventListener('pointercancel', handleDragEnd);
 
-		if (currentWidth < pageWidth / 2) {
+		// Dragged past midpoint (50%) → close
+		if (dragOffset > pageWidth / 2) {
 			onClose?.();
 			dragOffset = 0;
 			return;
@@ -112,16 +114,17 @@
 		<div class="pointer-events-none absolute inset-0" bind:clientWidth={pageWidth}>
 			<!-- Content layer with fly transition -->
 			<div
-				class="pointer-events-auto absolute inset-y-0 right-0 flex flex-col"
-				style="width: {pageWidth}px; transform: translateX(calc(100% - {currentWidth}px)); transition: {pageTransition}"
-				in:fly={{ x: '100%', duration: 320, easing: cubicOut }}
-				out:fly={{ x: '100%', duration: 220, easing: cubicInOut }}
+				class="pointer-events-auto absolute inset-0 flex flex-col"
+				style="transform: translateX({dragOffset}px); transition: {pageTransition}"
+				in:fly={{ x: pageWidth || -300, duration: 320, easing: cubicOut }}
+				out:fly={{ x: pageWidth || -300, duration: 220, easing: cubicInOut }}
 			>
 				{#if showDragHandle}
 					<div
-						class="flex cursor-grab items-center pl-3 py-2 touch-none active:cursor-grabbing"
+						class="absolute inset-y-0 left-0 w-8 cursor-grab flex items-center justify-center touch-none active:cursor-grabbing z-10"
 						onpointerdown={handleDragStart}
 						role="presentation"
+						aria-label="Glisser pour fermer"
 					>
 						<div class="h-10 w-1 rounded-full bg-base-content/20"></div>
 					</div>
