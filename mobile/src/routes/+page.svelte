@@ -3,6 +3,7 @@
 	import ActivityChart from '$lib/components/ActivityChart.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
+	import BlurredPage from '$lib/components/BlurredPage.svelte';
 	import Page from '$lib/components/Page.svelte';
 	import Activity from 'lucide-svelte/icons/activity';
 	import BedDouble from 'lucide-svelte/icons/bed-double';
@@ -41,11 +42,16 @@
 	let showBottomSheet = $state(false);
 	function openBottomSheet() { showBottomSheet = true; }
 	function closeBottomSheet() { showBottomSheet = false; }
+
+	// BlurredPage state
+	let showBlurredPage = $state(false);
+	function openBlurredPage() { showBlurredPage = true; }
+	function closeBlurredPage() { showBlurredPage = false; }
 </script>
 
 <!-- test harness for the liquid-glass container:
      a summary card + a list of rows; scroll to trigger the reveal on each -->
-<Page title="Accueil" maxWidth="md" padding="md" bottomNav={true}>
+<Page title="Accueil" maxWidth="md" padding="none" bottomNav={true}>
 	<!-- greeting -->
 	<div class="space-y-1 py-6">
 		<h1 class="text-2xl font-bold tracking-tight">Bonjour</h1>
@@ -53,7 +59,7 @@
 	</div>
 
 	<!-- activity chart -->
-	<Container class="p-6" reveal delay={100}>
+	<Container class="px-2" reveal delay={100}>
 		<ActivityChart
 			steps={6842}
 			maxSteps={10000}
@@ -84,6 +90,13 @@
 			>
 				<Square class="w-5 h-5" />
 				<span>Ouvrir le Bottom Sheet (draggable)</span>
+			</button>
+			<button
+				class="btn btn-accent w-full justify-start gap-3"
+				onclick={openBlurredPage}
+			>
+				<LayoutDashboard class="w-5 h-5" />
+				<span>Ouvrir la BlurredPage (plein écran)</span>
 			</button>
 		</div>
 	</Container>
@@ -118,26 +131,51 @@
 </Modal>
 
 <!-- BottomSheet Component -->
-<Sheet
-	open={showBottomSheet}
-	title="Bottom Sheet"
-	onClose={closeBottomSheet}
-	snapPoints={['40%', '70%', '100%']}
-	defaultSnap={2}
->
-	<div class="space-y-4">
-		<p class="text-base-content/80">
-			Ceci est un panneau déroulant depuis le bas (Bottom Sheet).
-			Vous pouvez le faire glisser vers le haut pour l'agrandir ou vers le bas pour le fermer.
-		</p>
-		<div class="grid grid-cols-2 gap-3">
-			<button class="btn btn-outline btn-sm">Option 1</button>
-			<button class="btn btn-outline btn-sm">Option 2</button>
-			<button class="btn btn-outline btn-sm">Option 3</button>
-			<button class="btn btn-outline btn-sm">Option 4</button>
+	<Sheet
+		open={showBottomSheet}
+		title="Bottom Sheet"
+		onClose={closeBottomSheet}
+	>
+		<div class="space-y-4">
+			<p class="text-base-content/80">
+				Ceci est un panneau déroulant depuis le bas (Bottom Sheet).
+				Vous pouvez le faire glisser vers le haut pour l'agrandir ou vers le bas pour le fermer.
+			</p>
+			<div class="grid grid-cols-2 gap-3">
+				<button class="btn btn-outline btn-sm">Option 1</button>
+				<button class="btn btn-outline btn-sm">Option 2</button>
+				<button class="btn btn-outline btn-sm">Option 3</button>
+				<button class="btn btn-outline btn-sm">Option 4</button>
+			</div>
+			<div class="pt-4 border-t border-base-200">
+				<button class="btn btn-primary w-full" onclick={closeBottomSheet}>Fermer</button>
+			</div>
 		</div>
-		<div class="pt-4 border-t border-base-200">
-			<button class="btn btn-primary w-full" onclick={closeBottomSheet}>Fermer</button>
+	</Sheet>
+
+	<!-- BlurredPage Component -->
+	<BlurredPage
+		open={showBlurredPage}
+		onClose={closeBlurredPage}
+		class="bg-base-100/25"
+	>
+		<div class="space-y-4 p-6">
+			<div class="flex items-center justify-between">
+				<h2 class="text-xl font-semibold text-base-content">Page Floutée</h2>
+				<button class="btn btn-ghost btn-circle btn-sm" onclick={closeBlurredPage} aria-label="Fermer">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+					</svg>
+				</button>
+			</div>
+			<p class="text-base-content/80">Ceci est une page complète avec flou arrière-plan. Elle prend tout l'espace disponible.</p>
+			<div class="space-y-3">
+				<button class="btn btn-primary w-full">Action principale</button>
+				<button class="btn btn-outline w-full">Action secondaire</button>
+				<button class="btn btn-ghost w-full text-error">Action destructive</button>
+			</div>
+			<div class="pt-4 border-t border-base-200">
+				<button class="btn btn-primary w-full" onclick={closeBlurredPage}>Fermer la page</button>
+			</div>
 		</div>
-	</div>
-</Sheet>
+	</BlurredPage>
