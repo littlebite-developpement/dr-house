@@ -41,7 +41,6 @@
 	let historyKey: string | null = null;
 	let closingViaPopstate = $state(false);
 
-	const currentWidth = $derived(pageWidth + dragOffset);
 	const pageTransition = $derived(
 		isDragging || pageWidth === 0
 			? 'none'
@@ -91,6 +90,7 @@
 		}
 		isDragging = true;
 		startX = event.clientX;
+		target.setPointerCapture(event.pointerId);
 		window.addEventListener('pointermove', handleDragMove, { passive: false });
 		window.addEventListener('pointerup', handleDragEnd);
 		window.addEventListener('pointercancel', handleDragEnd);
@@ -109,9 +109,13 @@
 		dragOffset = Math.max(0, Math.min(pageWidth, delta));
 	}
 
-	function handleDragEnd() {
+	function handleDragEnd(event?: PointerEvent) {
 		if (!isDragging) return;
 		isDragging = false;
+		const target = event?.target as HTMLElement | null;
+		if (target && event) {
+			target.releasePointerCapture(event.pointerId);
+		}
 		window.removeEventListener('pointermove', handleDragMove);
 		window.removeEventListener('pointerup', handleDragEnd);
 		window.removeEventListener('pointercancel', handleDragEnd);
