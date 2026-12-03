@@ -1,11 +1,7 @@
 <script lang="ts">
 	import { ArcChart } from 'layerchart';
-	import { longData } from '$lib/utils/data';
 	import { Footprints, Flame, MapPin } from 'lucide-svelte';
 
-	/* The home screen already feeds the widget with the day's metrics.
-	   The demo arc chart below is being replaced by a real activity
-	   gauge, so the values are accepted (and typed) but not drawn yet. */
 	type Props = {
 		steps?: number;
 		maxSteps?: number;
@@ -30,32 +26,88 @@
 		gap = 6
 	}: Props = $props();
 
-	const data = longData.filter((d) => d.year === 2019);
+	type Stat = {
+		Icon: typeof Footprints;
+		label: string;
+		value: number;
+		max: number;
+		unit?: string;
+		color: string;
+	};
+
+	const stats = $derived<Stat[]>([
+		{
+			Icon: Footprints,
+			label: 'Pas',
+			value: steps,
+			max: maxSteps,
+			color: '#ef4444'
+		},
+		{
+			Icon: Flame,
+			label: 'Calories',
+			value: calories,
+			max: maxCalories,
+			unit: 'kcal',
+			color: '#a3e635'
+		},
+		{
+			Icon: MapPin,
+			label: 'Distance',
+			value: distance,
+			max: maxDistance,
+			unit: 'km',
+			color: '#22d3ee'
+		}
+	]);
+
+	const rings = [
+		{ key: 'steps', value: 400, maxValue: 1000, color: '#ef4444' },
+		{ key: 'calories', value: 20, maxValue: 30, color: '#a3e635' },
+		{ key: 'distance', value: 10, maxValue: 12, color: '#22d3ee' }
+	];
 </script>
 
-<ArcChart
-	{data}
-	key="fruit"
-	value="value"
-	range={[-90, 90]}
-	outerRadius={-25}
-	innerRadius={-20}
-	cornerRadius={10}
-	props={{ group: { y: 60 } }}
-	height={300}
-/>
+<section class="">
+	<ArcChart
+		key="key"
+		value="value"
+		series={rings.map((d) => {
+			return {
+				key: d.key,
+				data: [d],
+				maxValue: d.maxValue,
+				color: d.color
+			};
+		})}
+		outerRadius={-25}
+		innerRadius={-20}
+		cornerRadius={10}
+		labels={{
+			placement: 'middle',
+			startOffset: '0%',
+			value: 'key',
+			class: 'fill-black pointer-events-none text-xs'
+		}}
+		height={180}
+		class="w-full mb-6"
+	/>
 
-<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-	<span class="badge badge-success badge-sm gap-1 sm:badge-lg">
-		<Footprints class="size-3.5 sm:size-4" />
-		{steps.toLocaleString()} / {maxSteps.toLocaleString()}
-	</span>
-	<span class="badge badge-warning badge-sm gap-1 sm:badge-lg">
-		<Flame class="size-3.5 sm:size-4" />
-		{calories} / {maxCalories} kcal
-	</span>
-	<span class="badge badge-info badge-sm gap-1 sm:badge-lg">
-		<MapPin class="size-3.5 sm:size-4" />
-		{distance} / {maxDistance} km
-	</span>
-</div>
+	<div class="w-full flex items-center justify-center gap-6">
+		{#each stats as stat}
+			<div
+				class="badge badge-md rounded-xl flex items-center gap-1 text-white border"
+				style="background-color: {stat.color}"
+				aria-label={`${stat.label}: ${stat.value} / ${stat.max}${stat.unit ?? ''}`}
+			>
+				<stat.Icon class="size-4 sm:size-5 text-white" />
+				<div class="text-base font-semibold text-white">
+					{stat.value.toLocaleString()}
+				</div>
+				<div class="text-[10px] text-white/80">
+					{stat.max.toLocaleString()}{stat.unit ? ` ${stat.unit}` : ''}
+				</div>
+			</div>
+		{/each}
+	</div>
+</section>
