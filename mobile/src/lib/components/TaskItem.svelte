@@ -7,7 +7,7 @@
 	const Icon = $derived(task.Icon ?? Circle);
 </script>
 
-<div class="flex items-center gap-3">
+<div class="flex items-center gap-3 cursor-pointer">
 	<span
 		class="grid size-12 shrink-0 place-items-center rounded-lg bg-base-content/15 text-base-content/70"
 	>
