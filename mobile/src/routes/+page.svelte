@@ -157,17 +157,9 @@
 	<SheetX
 		open={showBlurredPage}
 		onClose={closeBlurredPage}
-		class="bg-base-100/25"
+		title="Side Sheet"
 	>
 		<div class="space-y-4 p-6">
-			<div class="flex items-center justify-between">
-				<h2 class="text-xl font-semibold text-base-content">Page Floutée</h2>
-				<button class="btn btn-ghost btn-circle btn-sm" onclick={closeBlurredPage} aria-label="Fermer">
-					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-					</svg>
-				</button>
-			</div>
 			<p class="text-base-content/80">Ceci est une page complète avec flou arrière-plan. Elle prend tout l'espace disponible.</p>
 			<div class="space-y-3">
 				<button class="btn btn-primary w-full">Action principale</button>

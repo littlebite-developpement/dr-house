@@ -30,8 +30,17 @@
 	let dragOffset = $state(0);
 	let isDragging = $state(false);
 	let startY = 0;
-	/* height of the full-screen reference layer the sheet is sized against */
+	/* height of the full-height reference layer the sheet is sized against */
 	let sheetHeight = $state(0);
+	let dragJustEnded = $state(false);
+
+	/* distance (px) à parcourir avant de considérer un glissement.
+	   En dessous, on laisse le clic natif et le défilement agir. */
+	const DRAG_THRESHOLD = 10;
+
+	/* historique pour le bouton retour système */
+	let historyKey: string | null = null;
+	let closingViaPopstate = $state(false);
 
 	const currentHeight = $derived(sheetHeight + dragOffset);
 	const sheetTransition = $derived(
@@ -40,7 +49,29 @@
 			: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
 	);
 
+	$effect(() => {
+		if (open) {
+			historyKey = crypto.randomUUID();
+			history.pushState({ sheet: historyKey }, '');
+			closingViaPopstate = false;
+		} else if (historyKey && !closingViaPopstate) {
+			history.back();
+			historyKey = null;
+		}
+	});
+
+	function handlePopState(event: PopStateEvent) {
+		if (open && event.state?.sheet === historyKey) {
+			closingViaPopstate = true;
+			onClose?.();
+		}
+	}
+
 	function handleBackdropClick() {
+		if (dragJustEnded) {
+			dragJustEnded = false;
+			return;
+		}
 		if (closeOnBackdrop) {
 			onClose?.();
 		}
@@ -54,18 +85,27 @@
 	}
 
 	function handleDragStart(event: PointerEvent) {
+		const target = event.target as HTMLElement;
+		// Ne pas démarrer le glissement sur un élément interactif
+		if (target.closest('button, a, input, select, textarea, [role="button"]')) {
+			return;
+		}
 		isDragging = true;
 		startY = event.clientY;
-		window.addEventListener('pointermove', handleDragMove);
+		window.addEventListener('pointermove', handleDragMove, { passive: false });
 		window.addEventListener('pointerup', handleDragEnd);
 		window.addEventListener('pointercancel', handleDragEnd);
 	}
 
 	function handleDragMove(event: PointerEvent) {
 		if (!isDragging) return;
-		event.preventDefault();
 
 		const delta = startY - event.clientY;
+		/* Le panneau ne se déplace que vers le bas (doigt qui descend).
+		   En dessous du seuil, on laisse le défilement/clic natif s'exécuter. */
+		if (delta > -DRAG_THRESHOLD) return;
+
+		event.preventDefault();
 		/* the sheet starts at full height and can only be dragged down */
 		dragOffset = Math.max(-sheetHeight, Math.min(0, delta));
 	}
@@ -78,13 +118,18 @@
 		window.removeEventListener('pointercancel', handleDragEnd);
 
 		/* dragged past the midpoint → close, otherwise snap back to full height */
-		if (currentHeight < sheetHeight / 2) {
+		if (currentHeight < sheetHeight / 1.20) {
 			onClose?.();
 			dragOffset = 0;
 			return;
 		}
 
 		dragOffset = 0;
+		dragJustEnded = true;
+		/* le clic du backdrop qui suit immédiatement un relâchement ne doit pas fermer */
+		setTimeout(() => {
+			dragJustEnded = false;
+		}, 300);
 	}
 
 	onDestroy(() => {
@@ -94,7 +139,7 @@
 	});
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} onpopstate={handlePopState} />
 
 {#if open}
 	<!-- the overlay stops right below the app header, which stays visible -->
@@ -111,7 +156,7 @@
 			tabindex="-1"
 			in:fade={{ duration: 200 }}
 			out:fade={{ duration: 200 }}
-			class="absolute inset-0 h-full w-full cursor-default bg-black/25 backdrop-blur-sm"
+			class="absolute inset-0 h-full w-full cursor-default"
 			aria-label="Fermer le panneau"
 			onclick={handleBackdropClick}
 		></button>
@@ -124,29 +169,41 @@
 			out:fly={{ y: '100%', duration: 220, easing: cubicInOut }}
 		>
 			<div
-				class="pointer-events-auto absolute inset-x-0 bottom-0"
-				style="height: {sheetHeight}px; transform: translateY(calc(100% - {currentHeight}px)); transition: {sheetTransition}"
+				class="pointer-events-auto  absolute inset-x-0 bottom-0"
+				style="touch-action: none; height: {sheetHeight}px; transform: translateY(calc(100% - {currentHeight}px)); transition: {sheetTransition}"
+				onpointerdown={handleDragStart}
+				role="presentation"
 			>
 				<Container
-					class="glass flex h-full flex-col overflow-hidden rounded-t-2xl shadow-2xl {className}"
+					class="flex h-full flex-col overflow-hidden rounded-t-2xl shadow-2xl bg-base-100/25 backdrop-blur-md {className}"
 					reveal
 				>
-					<!-- Drag Handle (pointer only) -->
-					{#if showDragHandle}
-						<div
-							class="flex cursor-grab justify-center pb-2 pt-3 touch-none active:cursor-grabbing"
-							onpointerdown={handleDragStart}
-							role="presentation"
-						>
-							<div class="h-1 w-10 rounded-full bg-base-content/20"></div>
-						</div>
-					{/if}
-
 					{#if title}
-						<header class="border-b border-base-200 px-6 pb-4">
-							<h2 id="bottomsheet-title" class="text-lg font-semibold text-base-content">
-								{title}
-							</h2>
+						<header class="border-b border-base-200 p-4">
+							<div class="flex items-center justify-between">
+								<h2 id="bottomsheet-title" class="text-lg font-semibold text-base-content">
+									{title}
+								</h2>
+								<button
+									class="btn btn-ghost btn-circle btn-sm"
+									onclick={onClose}
+									aria-label="Fermer"
+								>
+									<svg
+										class="w-5 h-5"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M6 18L18 6M6 6l12 12"
+										/>
+									</svg>
+								</button>
+							</div>
 						</header>
 					{/if}
 
