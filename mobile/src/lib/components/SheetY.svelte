@@ -92,6 +92,7 @@
 		}
 		isDragging = true;
 		startY = event.clientY;
+		target.setPointerCapture(event.pointerId);
 		window.addEventListener('pointermove', handleDragMove, { passive: false });
 		window.addEventListener('pointerup', handleDragEnd);
 		window.addEventListener('pointercancel', handleDragEnd);
@@ -110,9 +111,13 @@
 		dragOffset = Math.max(-sheetHeight, Math.min(0, delta));
 	}
 
-	function handleDragEnd() {
+	function handleDragEnd(event?: PointerEvent) {
 		if (!isDragging) return;
 		isDragging = false;
+		const target = event?.target as HTMLElement | null;
+		if (target && event) {
+			target.releasePointerCapture(event.pointerId);
+		}
 		window.removeEventListener('pointermove', handleDragMove);
 		window.removeEventListener('pointerup', handleDragEnd);
 		window.removeEventListener('pointercancel', handleDragEnd);
