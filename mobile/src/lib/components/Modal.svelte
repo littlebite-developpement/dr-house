@@ -52,7 +52,7 @@
 			tabindex="-1"
 			in:blur={{duration: 50, opacity: 50}}
 			out:blur={{duration: 200, opacity: 50, delay: 50}}
-			class="absolute inset-0 h-full w-full cursor-default bg-black/25 backdrop-blur-sm transition-opacity duration-200"
+			class="absolute inset-0 h-full w-full cursor-default bg-base-100/25 backdrop-blur-sm transition-opacity duration-200"
 			aria-label="Fermer la fenêtre"
 			onclick={handleBackdropClick}
 		></button>

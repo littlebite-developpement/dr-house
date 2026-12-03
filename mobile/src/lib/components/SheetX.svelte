@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import { blur, fly } from 'svelte/transition';
+	import { fade, fly } from 'svelte/transition';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
+	import { ChevronLeft } from 'lucide-svelte';
 
 	let {
 		open = false,
@@ -12,11 +13,13 @@
 		closeOnBackdrop = true,
 		closeOnEscape = true,
 		zIndex = 50,
-		showDragHandle = true
+		showDragHandle = true,
+		title = ''
 	}: {
 		open: boolean;
 		children: Snippet;
 		onClose?: () => void;
+		title?: string;
 		class?: string;
 		closeOnBackdrop?: boolean;
 		closeOnEscape?: boolean;
@@ -28,6 +31,15 @@
 	let isDragging = $state(false);
 	let startX = 0;
 	let pageWidth = $state(0);
+	let dragJustEnded = $state(false);
+
+	/* distance (px) à parcourir avant de considérer un glissement.
+	   En dessous, on laisse le clic natif et le défilement agir. */
+	const DRAG_THRESHOLD = 10;
+
+	/* historique pour le bouton retour système */
+	let historyKey: string | null = null;
+	let closingViaPopstate = $state(false);
 
 	const currentWidth = $derived(pageWidth + dragOffset);
 	const pageTransition = $derived(
@@ -36,7 +48,29 @@
 			: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
 	);
 
+	$effect(() => {
+		if (open) {
+			historyKey = crypto.randomUUID();
+			history.pushState({ sheet: historyKey }, '');
+			closingViaPopstate = false;
+		} else if (historyKey && !closingViaPopstate) {
+			history.back();
+			historyKey = null;
+		}
+	});
+
+	function handlePopState(event: PopStateEvent) {
+		if (open && event.state?.sheet === historyKey) {
+			closingViaPopstate = true;
+			onClose?.();
+		}
+	}
+
 	function handleBackdropClick() {
+		if (dragJustEnded) {
+			dragJustEnded = false;
+			return;
+		}
 		if (closeOnBackdrop) {
 			onClose?.();
 		}
@@ -50,18 +84,27 @@
 	}
 
 	function handleDragStart(event: PointerEvent) {
+		const target = event.target as HTMLElement;
+		// Ne pas démarrer le glissement sur un élément interactif
+		if (target.closest('button, a, input, select, textarea, [role="button"]')) {
+			return;
+		}
 		isDragging = true;
 		startX = event.clientX;
-		window.addEventListener('pointermove', handleDragMove);
+		window.addEventListener('pointermove', handleDragMove, { passive: false });
 		window.addEventListener('pointerup', handleDragEnd);
 		window.addEventListener('pointercancel', handleDragEnd);
 	}
 
 	function handleDragMove(event: PointerEvent) {
 		if (!isDragging) return;
-		event.preventDefault();
 
 		const delta = event.clientX - startX;
+		// On ne glisse que vers la droite (fermeture). En dessous du seuil,
+		// on laisse le défilement/clic natif s'exécuter.
+		if (delta < DRAG_THRESHOLD) return;
+
+		event.preventDefault();
 		// Drag right (positive) to close, max at pageWidth
 		dragOffset = Math.max(0, Math.min(pageWidth, delta));
 	}
@@ -73,14 +116,19 @@
 		window.removeEventListener('pointerup', handleDragEnd);
 		window.removeEventListener('pointercancel', handleDragEnd);
 
-		// Dragged past midpoint (50%) → close
-		if (dragOffset > pageWidth / 2) {
+		// Dragged past ~75% of the width → close; otherwise snap back
+		if (dragOffset > pageWidth / 1.33) {
 			onClose?.();
 			dragOffset = 0;
 			return;
 		}
 
 		dragOffset = 0;
+		dragJustEnded = true;
+		/* le clic du backdrop qui suit immédiatement un relâchement ne doit pas fermer */
+		setTimeout(() => {
+			dragJustEnded = false;
+		}, 300);
 	}
 
 	onDestroy(() => {
@@ -90,46 +138,39 @@
 	});
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} onpopstate={handlePopState} />
 
 {#if open}
 	<div
-		class="fixed inset-0 z-50 overflow-hidden"
+		class="fixed inset-0 z-50 overflow-hidden h-full w-full cursor-default"
+		in:fade={{ duration: 200 }}
+		out:fade={{ duration: 200 }}
 		style:z-index={zIndex}
 		role="dialog"
 		aria-modal="true"
 		tabindex="-1"
 	>
-		<button
-			type="button"
-			tabindex="-1"
-			in:blur={{ duration: 100, opacity: 0.5 }}
-			out:blur={{ duration: 200, opacity: 0.5, delay: 50 }}
-			class="absolute inset-0 h-full w-full cursor-default  transition-opacity duration-200"
-			aria-label="Fermer la page"
-			onclick={handleBackdropClick}
-		></button>
-
 		<!-- Reference layer for width measurement (no transition) -->
 		<div class="pointer-events-none absolute inset-0" bind:clientWidth={pageWidth}>
-			<!-- Content layer with fly transition -->
+			<!-- Content layer: draggable from anywhere except interactive elements -->
 			<div
-				class="pointer-events-auto absolute bg-black/25 backdrop-blur-sm inset-0 flex flex-col"
-				style="transform: translateX({dragOffset}px); transition: {pageTransition}"
+				class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"
+				style="touch-action: none; transform: translateX({dragOffset}px); transition: {pageTransition}"
 				in:fly={{ x: pageWidth || -300, duration: 320, easing: cubicOut }}
 				out:fly={{ x: pageWidth || -300, duration: 220, easing: cubicInOut }}
+				onpointerdown={handleDragStart}
+				role="presentation"
 			>
-				{#if showDragHandle}
-					<div
-						class="absolute inset-y-0 left-0 w-8 cursor-grab flex items-center justify-center touch-none active:cursor-grabbing z-10"
-						onpointerdown={handleDragStart}
-						role="presentation"
-						aria-label="Glisser pour fermer"
+				<header class="p-2 flex items-center justify-between">
+					<button
+						class="btn btn-ghost btn-circle btn-sm"
+						onclick={onClose}
+						aria-label="Retour"
 					>
-						<div class="h-10 w-1 rounded-full bg-base-content/20"></div>
-					</div>
-				{/if}
-
+						<ChevronLeft size={40} />
+					</button>
+					<h2 class="font-semibold text-xl">{title}</h2>
+				</header>
 				<div class="relative flex-1 overflow-auto {className}">
 					{@render children()}
 				</div>

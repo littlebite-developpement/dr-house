@@ -1,9 +1,13 @@
 <script lang="ts">
 	import { Plus, Bot, Stethoscope } from 'lucide-svelte';
 	import { chatStore } from '$lib/store/chat.svelte';
+	import Chat from '$lib/components/sheets/Chat.svelte'
+	import SheetX from '$lib/components/SheetX.svelte';
 
 	/** Route de la page de conversation : /messages/{id} */
 	const BASE = '/messages';
+	let slugId = $state<string>('');
+	let chatFlag = $state(false);
 
 	let filtre = $state<'toutes' | 'nonlues'>('toutes');
 
@@ -16,6 +20,12 @@
 		return memeJour
 			? new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(date)
 			: new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit' }).format(date);
+	}
+
+	const openChat = (id: string) => {
+	    console.log(id);
+		chatFlag = true;
+		slugId = id;
 	}
 </script>
 
@@ -55,8 +65,8 @@
 			{#each affichees as d (d.id)}
 				{@const dernier = d.messages.at(-1)}
 				<li>
-					<a
-						href="{BASE}/{d.id}"
+					<button
+					    onclick={() => openChat(`${d.id}`)}
 						class="flex items-center gap-3 px-1 py-3 transition active:bg-base-content/5"
 					>
 						{#if d.avatar}
@@ -99,7 +109,7 @@
 								{/if}
 							</div>
 						</div>
-					</a>
+					</button>
 				</li>
 			{/each}
 		</ul>
@@ -128,3 +138,7 @@
 		<Plus class="size-7" />
 	</button>
 </div>
+
+<SheetX open={chatFlag} onClose={() => chatFlag = false} >
+    <Chat slugId={slugId} />
+</SheetX>
