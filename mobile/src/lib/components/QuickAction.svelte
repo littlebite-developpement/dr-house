@@ -12,7 +12,7 @@
 
 <button
 	type="button"
-    class="flex flex-col items-center gap-2.5 transition active:scale-95 cursor-pointer"
+	class="flex flex-col items-center gap-2.5 transition active:scale-95 cursor-pointer hover:shadow-md hover:-translate-y-1"
 	aria-label={label}
 	{onclick}
 >
