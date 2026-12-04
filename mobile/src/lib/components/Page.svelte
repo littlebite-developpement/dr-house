@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+    import { cubicIn, cubicOut } from 'svelte/easing';
+    import { blur, fly, scale, slide } from 'svelte/transition';
 
 	type Props = {
 		/** Page title for accessibility */
@@ -27,6 +29,8 @@
 		class: className = '',
 		children
 	}: Props = $props();
+
+	let pageWidth = $state(0);
 
 	// Responsive breakpoints
 	const maxWidthClasses = {
@@ -56,6 +60,9 @@
 </script>
 
 <div
+    bind:clientWidth={pageWidth}
+    in:scale={{ duration: 200, easing:cubicOut, start:0.7, delay: 50}}
+    out:blur={{ duration: 150, easing:cubicIn }}
 	class="mx-auto w-full {maxWidthClasses[maxWidth]} {paddingClasses[padding]} {heightClass} {bottomPaddingClass} {className}"
 >
 	{#if title}
