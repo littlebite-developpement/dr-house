@@ -12,12 +12,12 @@
 
 <button
 	type="button"
-    class="flex flex-col items-center gap-2.5 transition active:scale-95 cursor-pointer"
+	class="flex flex-col items-center gap-2.5 transition active:scale-95 cursor-pointer hover:shadow-md hover:-translate-y-1"
 	aria-label={label}
 	{onclick}
 >
 	<span
-		class="grid size-[72px] place-items-center rounded-full bg-base-content/15 text-base-content/70"
+		class="grid size-18 place-items-center rounded-full bg-base-content/15 text-base-content/70"
 	>
 		<Icon size={26} strokeWidth={1.75} />
 	</span>

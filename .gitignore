@@ -54,6 +54,7 @@ backend/graphify-out
 */vite.config.ts.timestamp-*
 mobile/.DS_Store
 mobile/node_modules
+mobile/src-tauri/gen
 mobile/build/
 mobile/.svelte-kit/
 mobile/package/

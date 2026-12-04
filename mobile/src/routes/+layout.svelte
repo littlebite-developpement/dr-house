@@ -26,12 +26,12 @@
 
 <!-- mobile app shell: header on top, scrollable content, floating tab bar pinned to the bottom -->
 <div
-	class="flex h-dvh flex-col bg-base-100 text-base-content"
+	class="flex h-dvh flex-col text-base-content"
 	style="--app-header: {headerHeight}px"
 >
 	<header
 		bind:clientHeight={headerHeight}
-		class="navbar sticky top-0 z-20 border-b border-base-200 bg-base-100/70 px-4 backdrop-blur-md"
+		class="navbar sticky top-0 z-20 border-b border-base-200 bg-base-100/25 px-4 backdrop-blur-xl"
 		style="padding-top: calc(0.75rem + env(safe-area-inset-top, 0px))"
 	>
 		<div class="flex-1">
