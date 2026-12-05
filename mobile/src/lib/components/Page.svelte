@@ -63,7 +63,7 @@
     bind:clientWidth={pageWidth}
     in:scale={{ duration: 200, easing:cubicOut, start:0.7, delay: 50}}
     out:blur={{ duration: 150, easing:cubicIn }}
-	class="mx-auto w-full touch-none {maxWidthClasses[maxWidth]} {paddingClasses[padding]} {heightClass} {bottomPaddingClass} {className}"
+	class="mx-auto w-full touch-manipulation {maxWidthClasses[maxWidth]} {paddingClasses[padding]} {heightClass} {bottomPaddingClass} {className}"
 >
 	{#if title}
 		<header class="sr-only">
