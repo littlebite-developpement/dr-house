@@ -26,7 +26,7 @@
 
 <!-- mobile app shell: header on top, scrollable content, floating tab bar pinned to the bottom -->
 <div
-	class="flex h-dvh flex-col text-base-content"
+	class="flex touch-none h-dvh flex-col text-base-content"
 	style="--app-header: {headerHeight}px"
 >
 	<header
