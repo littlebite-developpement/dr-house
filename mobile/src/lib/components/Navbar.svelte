@@ -34,7 +34,7 @@
 	const active = $derived(keyForPath(page.url.pathname));
 </script>
 
-<div class="fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pt-2 pb-4 pointer-events-none sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
+<div class="fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pt-2 pb-8 pointer-events-none sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
 	<nav
 		class="gnav flex items-center justify-between w-full max-w-90 p-1 rounded-full pointer-events-auto backdrop-blur-2xl bg-primary/25 border-primary/35 shadow-sm"
 		aria-label="Navigation principale"

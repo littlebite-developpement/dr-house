@@ -25,7 +25,8 @@ body {
 	height: 100%;
 	overscroll-behavior: none;
 	-webkit-tap-highlight-color: transparent;
-	touch-action: manipulation;
+	touch-action: none;
+	overflow: hidden;
 }
 
 body {
