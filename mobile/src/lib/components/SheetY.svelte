@@ -212,7 +212,7 @@
 						</header>
 					{/if}
 
-					<div class="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+					<div class="min-h-0 flex-1 touch-none overflow-y-auto px-6 py-4">
 						{@render children()}
 					</div>
 				</Container>
