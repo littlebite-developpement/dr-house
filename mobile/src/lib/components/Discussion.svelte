@@ -29,7 +29,7 @@
 	}
 </script>
 
-<div class="mx-auto flex min-h-full w-full max-w-md flex-col px-0 pb-28 pt-3">
+<div class="mx-auto touch-none flex min-h-full w-full max-w-md flex-col px-0 pb-28 pt-3">
 	<!-- <h1 class="mb-3 text-xl font-bold text-base-content">Discussions</h1> -->
 
 	<!-- Filtres -->

@@ -146,7 +146,7 @@
 
 {#if open}
 	<div
-		class="fixed inset-0 z-50 overflow-hidden h-full w-full cursor-default"
+		class="fixed inset-0 z-50 touch-none overflow-hidden h-full w-full cursor-default"
 		in:fade={{ duration: 200 }}
 		out:fade={{ duration: 200 }}
 		style:z-index={zIndex}
@@ -175,7 +175,7 @@
 					</button>
 					<h2 class="font-semibold text-xl">{title}</h2>
 				</header>
-				<div class="relative flex-1 overflow-auto {className}">
+				<div class="relative touch-none flex-1 overflow-auto {className}">
 					{@render children()}
 				</div>
 			</div>
