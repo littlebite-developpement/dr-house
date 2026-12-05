@@ -142,6 +142,25 @@
 	</button>
 </div>
 
-<SheetX open={chatFlag} onClose={closeChat} title={chatTitle} >
+<SheetX open={chatFlag} onClose={closeChat}>
+    {#snippet header()}
+        <div class="flex items-center justify-items-end gap-3">
+            <span class="text-lg font-semibold">{currentDiscussion?.sender}</span>
+            {#if currentDiscussion?.avatar}
+                <img
+                    src={currentDiscussion.avatar}
+                    alt={currentDiscussion.sender}
+                    class="size-10 shrink-0 rounded-full object-cover"
+                />
+            {:else}
+                <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-base-content/30 text-base font-semibold text-base-100"
+                    aria-hidden="true"
+                >
+                    {currentDiscussion?.sender?.trim().charAt(0).toUpperCase()}
+                </div>
+            {/if}
+        </div>
+    {/snippet}
     <Chat slugId={slugId} inSheet={true} />
 </SheetX>

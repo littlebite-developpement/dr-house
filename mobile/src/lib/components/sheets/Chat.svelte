@@ -221,3 +221,9 @@
 		<a href="/messages" class="btn btn-link btn-sm">Retour à la liste</a>
 	</div>
 {/if}
+
+<style>
+    * {
+        touch-action: none;
+    }
+</style>

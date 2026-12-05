@@ -14,12 +14,12 @@
 		closeOnEscape = true,
 		zIndex = 50,
 		showDragHandle = true,
-		title = ''
+		header,
 	}: {
 		open: boolean;
 		children: Snippet;
 		onClose: () => void;
-		title?: string;
+		header: Snippet;
 		class?: string;
 		closeOnBackdrop?: boolean;
 		closeOnEscape?: boolean;
@@ -166,18 +166,17 @@
 				role="presentation"
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
-					<button
-						class="btn btn-primary btn-circle btn-sm"
-						onclick={() => {
-						        console.log("debug");
-								onClose()
-						}}
-						aria-label="Retour"
-					>
-						<ChevronLeft size={40} />
-					</button>
-					<h2 class="font-semibold text-xl">{title}</h2>
-				</header>
+								<button
+									class="btn btn-primary btn-circle btn-sm"
+									onclick={() => { onClose() }}
+									aria-label="Retour"
+								>
+									<ChevronLeft size={40} />
+								</button>
+								    <div>
+								        {@render header()}
+								    </div>
+								</header>
 				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
 					{@render children()}
 				</div>
