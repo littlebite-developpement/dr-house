@@ -5,7 +5,6 @@
 	import SheetX from '$lib/components/SheetX.svelte';
 
 	/** Route de la page de conversation : /messages/{id} */
-	const BASE = '/messages';
 	let slugId = $state<string>('');
 	let chatFlag = $state(false);
 
@@ -14,6 +13,9 @@
 	const affichees = $derived(
 		filtre === 'nonlues' ? chatStore.triees.filter((d) => d.unreadCount > 0) : chatStore.triees
 	);
+
+	const currentDiscussion = $derived(chatStore.discussions.find((d) => d.id === slugId));
+	const chatTitle = $derived(currentDiscussion?.sender ?? '');
 
 	function horodatage(date: Date) {
 		const memeJour = date.toDateString() === new Date().toDateString();
@@ -27,9 +29,10 @@
 		chatFlag = true;
 		slugId = id;
 	}
+	const closeChat = () => { chatFlag = false };
 </script>
 
-<div class="mx-auto touch-none flex min-h-full w-full max-w-md flex-col px-0 pb-28 pt-3">
+<div class="mx-auto flex min-h-full w-full max-w-md flex-col px-0 pb-28 pt-3">
 	<!-- <h1 class="mb-3 text-xl font-bold text-base-content">Discussions</h1> -->
 
 	<!-- Filtres -->
@@ -139,6 +142,25 @@
 	</button>
 </div>
 
-<SheetX open={chatFlag} onClose={() => chatFlag = false} >
-    <Chat slugId={slugId} />
+<SheetX open={chatFlag} onClose={closeChat}>
+    {#snippet header()}
+        <div class="flex items-center justify-items-end gap-3">
+            <span class="text-lg font-semibold">{currentDiscussion?.sender}</span>
+            {#if currentDiscussion?.avatar}
+                <img
+                    src={currentDiscussion.avatar}
+                    alt={currentDiscussion.sender}
+                    class="size-10 shrink-0 rounded-full object-cover"
+                />
+            {:else}
+                <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-base-content/30 text-base font-semibold text-base-100"
+                    aria-hidden="true"
+                >
+                    {currentDiscussion?.sender?.trim().charAt(0).toUpperCase()}
+                </div>
+            {/if}
+        </div>
+    {/snippet}
+    <Chat slugId={slugId} inSheet={true} />
 </SheetX>

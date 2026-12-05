@@ -34,6 +34,15 @@
 	let sheetHeight = $state(0);
 	let dragJustEnded = $state(false);
 
+	/* racine de la feuille + zone scrollable : servent à distinguer un geste
+	   sur le contenu d'un geste sur un espace libre de la feuille */
+	let sheetEl = $state<HTMLDivElement>();
+	let scrollEl = $state<HTMLDivElement>();
+	let touchTracking = false;
+	let touchEligible = false;
+	let touchDirection: 'none' | 'down' | 'up' = 'none';
+	let touchStartY = 0;
+
 	/* distance (px) à parcourir avant de considérer un glissement.
 	   En dessous, on laisse le clic natif et le défilement agir. */
 	const DRAG_THRESHOLD = 10;
@@ -85,6 +94,10 @@
 	}
 
 	function handleDragStart(event: PointerEvent) {
+		/* le tactile est géré par les touch events : ils permettent d'annuler
+		   le scroll natif quand on tire la feuille vers le bas */
+		if (event.pointerType === 'touch') return;
+
 		const target = event.target as HTMLElement;
 		// Ne pas démarrer le glissement sur un élément interactif
 		if (target.closest('button, a, input, select, textarea, [role="button"]')) {
@@ -111,16 +124,8 @@
 		dragOffset = Math.max(-sheetHeight, Math.min(0, delta));
 	}
 
-	function handleDragEnd(event?: PointerEvent) {
-		if (!isDragging) return;
+	function finishDrag() {
 		isDragging = false;
-		const target = event?.target as HTMLElement | null;
-		if (target && event) {
-			target.releasePointerCapture(event.pointerId);
-		}
-		window.removeEventListener('pointermove', handleDragMove);
-		window.removeEventListener('pointerup', handleDragEnd);
-		window.removeEventListener('pointercancel', handleDragEnd);
 
 		/* dragged past the midpoint → close, otherwise snap back to full height */
 		if (currentHeight < sheetHeight / 1.20) {
@@ -136,6 +141,90 @@
 			dragJustEnded = false;
 		}, 300);
 	}
+
+	function handleDragEnd(event?: PointerEvent) {
+		if (!isDragging) return;
+		const target = event?.target as HTMLElement | null;
+		if (target && event) {
+			target.releasePointerCapture(event.pointerId);
+		}
+		window.removeEventListener('pointermove', handleDragMove);
+		window.removeEventListener('pointerup', handleDragEnd);
+		window.removeEventListener('pointercancel', handleDragEnd);
+		finishDrag();
+	}
+
+	function isInteractiveTarget(target: HTMLElement) {
+		return !!target.closest('button, a, input, select, textarea, [role="button"]');
+	}
+
+	function handleTouchStart(event: TouchEvent) {
+		if (!open) return;
+		const target = event.target as HTMLElement;
+		const touch = event.touches[0];
+		if (!target || !touch || isInteractiveTarget(target)) return;
+
+		const inContent = scrollEl?.contains(target) ?? false;
+		/* espace libre = le conteneur scrollable lui-même (padding, zones
+		   vides entre les cartes). Quand le contenu est déjà scrollé, seuls
+		   ces espaces peuvent démarrer la fermeture : le reste scrolle. */
+		const freeSpace = inContent && target === scrollEl;
+		touchEligible = !inContent || freeSpace || (scrollEl?.scrollTop ?? 0) === 0;
+
+		touchTracking = true;
+		touchDirection = 'none';
+		touchStartY = touch.clientY;
+	}
+
+	function handleTouchMove(event: TouchEvent) {
+		if (!touchTracking) return;
+		const touch = event.touches[0];
+		if (!touch) return;
+
+		/* dy > 0 : le doigt descend (fermeture) ; dy < 0 : il monte (scroll) */
+		const dy = touch.clientY - touchStartY;
+
+		if (touchDirection === 'none') {
+			/* dès les premiers pixels vers le bas sur une zone autorisée, on
+			   bloque le scroll/rebond natif avant de verrouiller la direction */
+			if (touchEligible && dy > 0) event.preventDefault();
+			if (Math.abs(dy) < DRAG_THRESHOLD) return;
+			touchDirection = dy > 0 ? 'down' : 'up';
+
+			/* vers le haut ou zone non autorisée : on laisse le scroll natif */
+			if (touchDirection === 'up' || !touchEligible) {
+				touchTracking = false;
+				return;
+			}
+
+			isDragging = true;
+			dragOffset = 0;
+		}
+
+		if (touchDirection !== 'down') return;
+
+		/* annule le scroll/overscroll natif : le doigt pilote la feuille */
+		event.preventDefault();
+		dragOffset = -Math.min(sheetHeight, Math.max(0, dy));
+	}
+
+	function handleTouchEnd() {
+		const wasDragging = isDragging;
+		touchTracking = false;
+		touchDirection = 'none';
+		if (!wasDragging) return;
+		finishDrag();
+	}
+
+	/* touchmove doit être non-passif pour pouvoir bloquer le scroll natif */
+	$effect(() => {
+		const el = sheetEl;
+		if (!el) return;
+
+		const move = (event: TouchEvent) => handleTouchMove(event);
+		el.addEventListener('touchmove', move, { passive: false });
+		return () => el.removeEventListener('touchmove', move);
+	});
 
 	onDestroy(() => {
 		window.removeEventListener('pointermove', handleDragMove);
@@ -174,15 +263,25 @@
 			out:fly={{ y: '100%', duration: 220, easing: cubicInOut }}
 		>
 			<div
+				bind:this={sheetEl}
 				class="pointer-events-auto  absolute inset-x-0 bottom-0"
-				style="touch-action: none; height: {sheetHeight}px; transform: translateY(calc(100% - {currentHeight}px)); transition: {sheetTransition}"
+				style="touch-action: pan-y; height: {sheetHeight}px; transform: translateY(calc(100% - {currentHeight}px)); transition: {sheetTransition}"
 				onpointerdown={handleDragStart}
+				ontouchstart={handleTouchStart}
+				ontouchend={handleTouchEnd}
+				ontouchcancel={handleTouchEnd}
 				role="presentation"
 			>
 				<Container
 					class="flex h-full flex-col overflow-hidden rounded-t-2xl shadow-2xl bg-base-100/25 backdrop-blur-md {className}"
 					reveal
 				>
+					{#if showDragHandle}
+						<div class="flex shrink-0 justify-center pt-2 pb-1" aria-hidden="true">
+							<span class="h-1.5 w-10 rounded-full bg-base-content/25"></span>
+						</div>
+					{/if}
+
 					{#if title}
 						<header class="border-b border-base-200 p-4">
 							<div class="flex items-center justify-between">
@@ -212,7 +311,10 @@
 						</header>
 					{/if}
 
-					<div class="min-h-0 flex-1 touch-none overflow-y-auto px-6 py-4">
+					<div
+						bind:this={scrollEl}
+						class="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 py-4"
+					>
 						{@render children()}
 					</div>
 				</Container>

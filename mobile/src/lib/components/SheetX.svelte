@@ -14,12 +14,12 @@
 		closeOnEscape = true,
 		zIndex = 50,
 		showDragHandle = true,
-		title = ''
+		header,
 	}: {
 		open: boolean;
 		children: Snippet;
-		onClose?: () => void;
-		title?: string;
+		onClose: () => void;
+		header: Snippet;
 		class?: string;
 		closeOnBackdrop?: boolean;
 		closeOnEscape?: boolean;
@@ -146,7 +146,7 @@
 
 {#if open}
 	<div
-		class="fixed inset-0 z-50 touch-none overflow-hidden h-full w-full cursor-default"
+		class="fixed touch-none inset-0 pt-8 z-50 overflow-hidden h-full w-full cursor-default"
 		in:fade={{ duration: 200 }}
 		out:fade={{ duration: 200 }}
 		style:z-index={zIndex}
@@ -159,23 +159,25 @@
 			<!-- Content layer: draggable from anywhere except interactive elements -->
 			<div
 				class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"
-				style="touch-action: none; transform: translateX({dragOffset}px); transition: {pageTransition}"
+				style="touch-action: pan-y; transform: translateX({dragOffset}px); transition: {pageTransition}"
 				in:fly={{ x: pageWidth || -300, duration: 320, easing: cubicOut }}
 				out:fly={{ x: pageWidth || -300, duration: 220, easing: cubicInOut }}
 				onpointerdown={handleDragStart}
 				role="presentation"
 			>
-				<header class="p-2 flex items-center justify-between">
-					<button
-						class="btn btn-ghost btn-circle btn-sm"
-						onclick={onClose}
-						aria-label="Retour"
-					>
-						<ChevronLeft size={40} />
-					</button>
-					<h2 class="font-semibold text-xl">{title}</h2>
-				</header>
-				<div class="relative touch-none flex-1 overflow-auto {className}">
+				<header class="p-2 mt-8 flex items-center justify-between">
+								<button
+									class="btn btn-primary btn-circle btn-sm"
+									onclick={() => { onClose() }}
+									aria-label="Retour"
+								>
+									<ChevronLeft size={40} />
+								</button>
+								    <div>
+								        {@render header()}
+								    </div>
+								</header>
+				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
 					{@render children()}
 				</div>
 			</div>
