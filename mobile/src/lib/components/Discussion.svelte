@@ -66,8 +66,9 @@
 				{@const dernier = d.messages.at(-1)}
 				<li>
 					<button
-					    onclick={() => openChat(`${d.id}`)}
-						class="flex items-center gap-3 px-1 py-3 transition active:bg-base-content/5"
+						type="button"
+						onclick={() => openChat(`${d.id}`)}
+						class="flex w-full items-center gap-3 px-1 py-3 text-left transition active:bg-base-content/5"
 					>
 						{#if d.avatar}
 							<img
