@@ -17,9 +17,9 @@
 		header,
 	}: {
 		open: boolean;
-		children: Snippet;
+		children?: Snippet;
 		onClose: () => void;
-		header: Snippet;
+		header?: Snippet;
 		class?: string;
 		closeOnBackdrop?: boolean;
 		closeOnEscape?: boolean;
@@ -174,11 +174,11 @@
 									<ChevronLeft size={40} />
 								</button>
 								    <div>
-								        {@render header()}
+								        {@render header?.()}
 								    </div>
 								</header>
 				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
-					{@render children()}
+					{@render children?.()}
 				</div>
 			</div>
 		</div>
