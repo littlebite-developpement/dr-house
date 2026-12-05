@@ -29,7 +29,7 @@ body {
 }
 
 * {
-    touch-action: none;
+    user-select: none;
 }
 
 body {
