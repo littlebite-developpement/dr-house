@@ -5,7 +5,7 @@
 </script>
 
 <Page >
-	<div class="mx-auto touch-none grid size-16 place-items-center rounded-full bg-primary/20 text-primary">
+	<div class="mx-auto grid size-16 place-items-center rounded-full bg-primary/20 text-primary">
 		<MessageCircle size={28} strokeWidth={1.75} />
 	</div>
 

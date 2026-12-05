@@ -86,7 +86,7 @@
 			{/if}
 
 			<div
-			    class="px-6 py-4 overflow-y-auto max-h-[calc(90vh-60px)]">
+			    class="px-6 py-4 overflow-y-auto overscroll-contain touch-pan-y max-h-[calc(90vh-60px)]">
 				{@render children()}
 			</div>
 		</Container>
