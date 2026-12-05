@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Page from '$lib/components/Page.svelte';
-	import SheetY from '$lib/components/SheetY.svelte';
+	import SheetX from '$lib/components/SheetX.svelte';
 	import ChevronRight from 'lucide-svelte/icons/chevron-right';
 	import SquarePen from 'lucide-svelte/icons/square-pen';
 
@@ -99,7 +99,7 @@
 		</nav>
 
 		<!-- Sheet Compte -->
-		<SheetY open={showCompte} title="Compte" onClose={closeCompte}>
+		<SheetX open={showCompte} title="Compte" onClose={closeCompte}>
 			<div class="space-y-4">
 				<p class="text-base-content/80">Gérez vos informations de compte.</p>
 				<div class="grid grid-cols-2 gap-3">
@@ -112,10 +112,10 @@
 					<button class="btn btn-primary w-full" onclick={closeCompte}>Fermer</button>
 				</div>
 			</div>
-		</SheetY>
+		</SheetX>
 
 		<!-- Sheet Information personnelle -->
-		<SheetY open={showInfoPerso} title="Information personnelle" onClose={closeInfoPerso}>
+		<SheetX open={showInfoPerso} title="Information personnelle" onClose={closeInfoPerso}>
 			<div class="space-y-4">
 				<p class="text-base-content/80">Modifiez vos informations personnelles.</p>
 				<div class="space-y-3">
@@ -136,6 +136,6 @@
 					<button class="btn btn-primary w-full" onclick={closeInfoPerso}>Fermer</button>
 				</div>
 			</div>
-		</SheetY>
+		</SheetX>
 	</section>
 </Page>
