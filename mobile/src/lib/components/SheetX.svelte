@@ -173,9 +173,11 @@
 								>
 									<ChevronLeft size={40} />
 								</button>
-								    <div>
-								        {@render header()}
-								    </div>
+								    {#if header }
+										<div>
+								            {@render header()}
+								        </div>
+									{/if}
 								</header>
 				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
 					{@render children()}
