@@ -4,6 +4,7 @@
 	import Cross from 'lucide-svelte/icons/cross';
 	import Moon from 'lucide-svelte/icons/moon';
 	import Sun from 'lucide-svelte/icons/sun';
+	import { LoaderCircle } from 'lucide-svelte';
 	import Navbar from '$lib/components/Navbar.svelte';
     import { blur } from 'svelte/transition';
     import { cubicIn } from 'svelte/easing';
@@ -51,6 +52,9 @@
 				{:else}
 					<Moon size={18} />
 				{/if}
+			</button>
+			<button class="btn btn-ghost btn-circle btn-sm" type="button" onclick={() => window.location.reload()}>
+			    <LoaderCircle size={18} />
 			</button>
 		</div>
 	</header>
