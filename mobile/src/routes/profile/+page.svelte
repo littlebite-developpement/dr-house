@@ -99,7 +99,10 @@
 		</nav>
 
 		<!-- Sheet Compte -->
-		<SheetX open={showCompte} title="Compte" onClose={closeCompte}>
+		<SheetX open={showCompte} onClose={closeCompte}>
+		    {#snippet header()}
+						<h2 class="font-semibold text-xl">Compte</h2>
+			{/snippet}
 			<div class="space-y-4">
 				<p class="text-base-content/80">Gérez vos informations de compte.</p>
 				<div class="grid grid-cols-2 gap-3">
@@ -115,7 +118,10 @@
 		</SheetX>
 
 		<!-- Sheet Information personnelle -->
-		<SheetX open={showInfoPerso} title="Information personnelle" onClose={closeInfoPerso}>
+		<SheetX open={showInfoPerso} onClose={closeInfoPerso}>
+            {#snippet header()}
+                <h2 class="font-semibold text-xl">Infos Personnelles</h2>
+		    {/snippet}
 			<div class="space-y-4">
 				<p class="text-base-content/80">Modifiez vos informations personnelles.</p>
 				<div class="space-y-3">
