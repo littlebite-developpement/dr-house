@@ -166,17 +166,19 @@
 				role="presentation"
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
-								<button
-									class="btn btn-primary btn-circle btn-sm"
-									onclick={() => { onClose() }}
-									aria-label="Retour"
-								>
-									<ChevronLeft size={40} />
-								</button>
-								    <div>
-								        {@render header?.()}
-								    </div>
-								</header>
+							<button
+								class="btn btn-primary btn-circle btn-sm"
+								onclick={() => { onClose() }}
+								aria-label="Retour"
+							>
+								<ChevronLeft size={40} />
+							</button>
+						    {#if header }
+								<div>
+						            {@render header()}
+						        </div>
+							{/if}
+						</header>
 				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
 					{@render children?.()}
 				</div>
