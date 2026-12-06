@@ -157,8 +157,10 @@
 	<SheetX
 		open={showBlurredPage}
 		onClose={closeBlurredPage}
-		title="Side Sheet"
 	>
+	    {#snippet header()}
+			<h2 class="text-xl font-semibold">Shide Sheet</h2>
+		{/snippet}
 		<div class="space-y-4 p-6">
 			<p class="text-base-content/80">Ceci est une page complète avec flou arrière-plan. Elle prend tout l'espace disponible.</p>
 			<div class="space-y-3">

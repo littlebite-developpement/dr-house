@@ -3,22 +3,30 @@
 	import QuickActions from '$lib/components/QuickActions.svelte';
 	import RoutineBanner from '$lib/components/RoutineBanner.svelte';
 	import TasksSection from '$lib/components/TasksSection.svelte';
+	import TaskDetails from '$lib/components/sheets/TaskDetails.svelte';
 	import Page from '$lib/components/Page.svelte';
+	import SheetX from '$lib/components/SheetX.svelte';
 	import SheetY from '$lib/components/SheetY.svelte';
 	import { routineTasks, type Task } from '$lib/utils/tasks';
+	import Apple from 'lucide-svelte/icons/apple';
+	import Dumbbell from 'lucide-svelte/icons/dumbbell';
+	import NotebookPen from 'lucide-svelte/icons/notebook-pen';
+	import QuickAction from '$lib/components/QuickAction.svelte';
+    import Hello from '$lib/components/sheets/Hello.svelte';
+    import type { Snippet, SvelteComponent } from 'svelte';
 
 	let slide = $state(0);
 	let tasks = $state<Task[]>(routineTasks.map((task) => ({ ...task })));
-	let showBottomSheet = $state(false);
-	let activeKey = $state<'sport' | 'nutrition' | 'routine' | null>(null);
+	let sheetFlagx = $state(false);
+	let activeKeyx = $state<'sport' | 'nutrition' | 'routine' | null>(null);
 
-	function openSheet(key: 'sport' | 'nutrition' | 'routine') {
-		activeKey = key;
-		showBottomSheet = true;
+	function openSheetX(key: 'sport' | 'nutrition' | 'routine') {
+		activeKeyx = key;
+		sheetFlagx = true;
 	}
-	function closeSheet() {
-		showBottomSheet = false;
-		activeKey = null;
+	function closeSheetX() {
+		sheetFlagx = false;
+		activeKeyx = null;
 	}
 
 	function addTask() {
@@ -29,59 +37,61 @@
 			Icon: ClipboardList
 		});
 	}
+
+	let taskSheetOpen = $state(false);
+	let selectedTask = $state<Task | null>(null);
+
+	function openTaskSheet(task: Task) {
+		selectedTask = task;
+		taskSheetOpen = true;
+	}
+
+	function closeTaskSheet() {
+		taskSheetOpen = false;
+		selectedTask = null;
+	}
+
+	function toggleTask(task: Task) {
+		const updated = tasks.map((t) => (t.id === task.id ? { ...t, done: !t.done } : t));
+		tasks = updated;
+		selectedTask = updated.find((t) => t.id === task.id) ?? task;
+	}
+
+
+
+	type ActionKey = 'sport' | 'nutrition' | 'routine';
+
+	const actions = [
+		{ key: 'sport', label: 'Sport', Icon: Dumbbell, component: Hello },
+		{ key: 'nutrition', label: 'Nourriture', Icon: Apple, component: Hello },
+		{ key: 'routine', label: 'Routine', Icon: NotebookPen, component: Hello }
+	];
 </script>
 
 <Page title="Patient" maxWidth="md" padding="md" bottomNav={true} fullHeight={true} class="pt-3">
 	<RoutineBanner bind:index={slide} />
 
-	<QuickActions onSelect={openSheet} />
+	<div class="flex items-start justify-between px-2 py-6">
+		{#each actions as { key, label, Icon } (key)}
+			<QuickAction {label} {Icon} onclick={() => openSheetX(key as ActionKey)} />
+		{/each}
+	</div>
 
 	<div class="h-px w-full bg-base-content/10"></div>
 
-	<TasksSection {tasks} onAdd={addTask} />
+	<TasksSection {tasks} onAdd={addTask} onSelectTask={openTaskSheet} />
 </Page>
 
-{#if activeKey}
-	<SheetY
-		open={showBottomSheet}
-		title={activeKey === 'sport' ? 'Sport' : activeKey === 'nutrition' ? 'Nourriture' : 'Routine'}
-		onClose={closeSheet}
-	>
-		<div class="space-y-4">
-			{#if activeKey === 'sport'}
-				<p class="text-base-content/80">
-					Bougez chaque jour : marche, étirements, cardio. Adaptez l’intensité à votre niveau.
-				</p>
-				<div class="grid grid-cols-2 gap-3">
-					<button class="btn btn-outline btn-sm">Marche 30 min</button>
-					<button class="btn btn-outline btn-sm">Étirements</button>
-					<button class="btn btn-outline btn-sm">Cardio léger</button>
-					<button class="btn btn-outline btn-sm">Renforcement</button>
-				</div>
-			{:else if activeKey === 'nutrition'}
-				<p class="text-base-content/80">
-					Mangez équilibré : fibres, légumes, protéines. Limitez les sucres rapides.
-				</p>
-				<div class="grid grid-cols-2 gap-3">
-					<button class="btn btn-outline btn-sm">Petit-déjeuner</button>
-					<button class="btn btn-outline btn-sm">Déjeuner</button>
-					<button class="btn btn-outline btn-sm">Dîner</button>
-					<button class="btn btn-outline btn-sm">Collations</button>
-				</div>
-			{:else}
-				<p class="text-base-content/80">
-					Votre routine santé : glycémie, traitement, hydratation, suivi médical.
-				</p>
-				<div class="grid grid-cols-2 gap-3">
-					<button class="btn btn-outline btn-sm">Glycémie</button>
-					<button class="btn btn-outline btn-sm">Traitement</button>
-					<button class="btn btn-outline btn-sm">Hydratation</button>
-					<button class="btn btn-outline btn-sm">Rendez-vous</button>
-				</div>
-			{/if}
-			<div class="pt-4 border-t border-base-200">
-				<button class="btn btn-primary w-full" onclick={closeSheet}>Fermer</button>
-			</div>
-		</div>
-	</SheetY>
-{/if}
+<SheetX open={sheetFlagx} onClose={closeSheetX} >
+    {#each actions as action }
+        {#if activeKeyx !== null && activeKeyx === action.key}
+            <action.component />
+        {/if}
+    {/each}
+</SheetX>
+
+<SheetX open={taskSheetOpen} onClose={closeTaskSheet}>
+	{#if selectedTask}
+		<TaskDetails task={selectedTask} onToggleDone={toggleTask} />
+	{/if}
+</SheetX>

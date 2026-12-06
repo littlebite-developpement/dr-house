@@ -2,6 +2,9 @@
 	import RoutineBanner from '$lib/components/RoutineBanner.svelte';
 	import Page from '$lib/components/Page.svelte';
 	import SheetY from '$lib/components/SheetY.svelte';
+	import SheetX from '$lib/components/SheetX.svelte';
+	import Row from '$lib/components/Row.svelte';
+	import Hello from '$lib/components/sheets/Hello.svelte';
 
 	const raccourcis = [
 		{
@@ -30,22 +33,36 @@
 		}
 	];
 
+	let sheetxFlag = $state(false);
+	let sheetxRoute = $state('');
+
+	let sheetyFlag = $state(false);
+	let sheetyRoute = $state('');
+
 	const rubriques = [
-		{ label: 'Rappel et consultation', href: '#' },
-		{ label: 'Rendez-vous', href: '#' },
-		{ label: 'Dossier médical', href: '#' }
+		{ label: 'Rappel et consultation', id: 'rc', component: Hello },
+		{ label: 'Rendez-vous', id: 'rv', component: Hello },
+		{ label: 'Dossier médical', id: 'dm', component: Hello }
 	];
 
-	let showHospita = $state(false);
-	let showPharmacie = $state(false);
-	let showOrdonnance = $state(false);
-	let showMedecin = $state(false);
+	let openSheetX = (id: string) => {
+	  sheetxFlag = true;
+	  sheetxRoute = id;
+	}
 
-	function openSheet(index: number) {
-		if (index === 0) showHospita = true;
-		else if (index === 1) showPharmacie = true;
-		else if (index === 2) showOrdonnance = true;
-		else if (index === 3) showMedecin = true;
+	let closeSheetX = () => {
+	  sheetxFlag = false;
+	  sheetxRoute = '';
+	}
+
+	let openSheetY = (label: string) => {
+	  sheetyFlag = true;
+	  sheetyRoute = label;
+	}
+
+	let closeSheetY = () => {
+	  sheetyFlag = false;
+	  sheetyRoute = '';
 	}
 </script>
 
@@ -64,11 +81,11 @@
 				{#each raccourcis as item, index (item.label)}
 					<button
 						type="button"
-						class="flex h-20 items-center justify-center rounded-2xl overflow-hidden text-base font-medium text-base-content border border-base-content/10 transition active:scale-[0.97]"
+						class="flex h-20 p-0.5 items-center justify-center rounded-2xl overflow-hidden text-base font-medium text-base-content border border-base-content/10 transition active:scale-[0.97]"
 						style="background-image: url('{item.bg}'); background-size: cover; background-position: center;"
-						onclick={() => openSheet(index)}
+						onclick={() => openSheetX(item.label)}
 					>
-						<span class="px-3 py-1 rounded-lg bg-base-100/80 backdrop-blur-sm text-center">
+						<span class="bg-base-100/70 rounded-xl w-full h-full flex items-center justify-center text-center">
 							{item.label}
 						</span>
 					</button>
@@ -83,91 +100,29 @@
 
 			<nav class="flex flex-col gap-3" aria-label="Rubriques médicales">
 				{#each rubriques as item (item.label)}
-					<a
-						href={item.href}
-						class="flex h-16 items-center rounded-2xl bg-base-content/30 px-5 text-base text-base-100 transition active:scale-[0.98]"
-					>
-						{item.label}
-					</a>
+					<Row
+					chevron={false}
+					onclick={() => openSheetY(item.id)}>
+					    <h2>{item.label}</h2>
+					</Row>
 				{/each}
 			</nav>
 		</div>
 	</section>
 
-	<!-- Sheet Hôpital -->
+	<!-- Sheet Acces Rapide -->
 	<SheetY
-		open={showHospita}
-		title={raccourcis[0].label}
-		onClose={() => (showHospita = false)}
+		open={sheetyFlag}
+		onClose={() => closeSheetY()}
 	>
-		<div class="space-y-4">
-			<p class="text-base-content/80">{raccourcis[0].description}</p>
-			<div class="grid grid-cols-2 gap-3">
-				{#each raccourcis[0].actions as action}
-					<button class="btn btn-outline btn-sm">{action}</button>
-				{/each}
-			</div>
-			<div class="pt-4 border-t border-base-200">
-				<button class="btn btn-primary w-full" onclick={() => (showHospita = false)}>Fermer</button>
-			</div>
-		</div>
+		<Hello />
 	</SheetY>
 
-	<!-- Sheet Pharmacie -->
-	<SheetY
-		open={showPharmacie}
-		title={raccourcis[1].label}
-		onClose={() => (showPharmacie = false)}
-	>
-		<div class="space-y-4">
-			<p class="text-base-content/80">{raccourcis[1].description}</p>
-			<div class="grid grid-cols-2 gap-3">
-				{#each raccourcis[1].actions as action}
-					<button class="btn btn-outline btn-sm">{action}</button>
-				{/each}
-			</div>
-			<div class="pt-4 border-t border-base-200">
-				<button class="btn btn-primary w-full" onclick={() => (showPharmacie = false)}>Fermer</button>
-			</div>
-		</div>
-	</SheetY>
-
-	<!-- Sheet Ordonnance -->
-	<SheetY
-		open={showOrdonnance}
-		title={raccourcis[2].label}
-		onClose={() => (showOrdonnance = false)}
-	>
-		<div class="space-y-4">
-			<p class="text-base-content/80">{raccourcis[2].description}</p>
-			<div class="grid grid-cols-2 gap-3">
-				{#each raccourcis[2].actions as action}
-					<button class="btn btn-outline btn-sm">{action}</button>
-				{/each}
-			</div>
-			<div class="pt-4 border-t border-base-200">
-				<button class="btn btn-primary w-full" onclick={() => (showOrdonnance = false)}>Fermer</button>
-			</div>
-		</div>
-	</SheetY>
-
-	<!-- Sheet Médecin -->
-	<SheetY
-		open={showMedecin}
-		title={raccourcis[3].label}
-		onClose={() => (showMedecin = false)}
-	>
-		<div class="space-y-4">
-			<p class="text-base-content/80">{raccourcis[3].description}</p>
-			<div class="grid grid-cols-2 gap-3">
-				{#each raccourcis[3].actions as action}
-					<button class="btn btn-outline btn-sm">{action}</button>
-				{/each}
-			</div>
-			<div class="pt-4 border-t border-base-200">
-				<button class="btn btn-primary w-full" onclick={() => (showMedecin = false)}>Fermer</button>
-			</div>
-		</div>
-	</SheetY>
-
+	<!-- Sheet Rubrique -->
+	<SheetX open={sheetxFlag} onClose={() => closeSheetX()}>
+	    {#snippet header()}
+			<h1>Horizontal Sheet</h1>
+		{/snippet}
+		<Hello />
+	</SheetX>
 </Page>

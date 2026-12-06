@@ -3,7 +3,15 @@
 	import TaskItem from './TaskItem.svelte';
 	import type { Task } from '$lib/utils/tasks';
 
-	let { tasks, onAdd }: { tasks: Task[]; onAdd?: () => void } = $props();
+	let {
+		tasks,
+		onAdd,
+		onSelectTask
+	}: {
+		tasks: Task[];
+		onAdd?: () => void;
+		onSelectTask?: (task: Task) => void;
+	} = $props();
 
 	/* two visual columns, filled row by row (1 → left, 2 → right, …)
 	   so the reading order stays natural */
@@ -28,12 +36,12 @@
 	<div class="grid flex-1 grid-cols-2">
 		<div class="space-y-3 pr-3">
 			{#each left as task (task.id)}
-				<TaskItem {task} />
+				<TaskItem {task} onclick={() => onSelectTask?.(task)} />
 			{/each}
 		</div>
 		<div class="space-y-3 border-l border-base-content/15 pl-3">
 			{#each right as task (task.id)}
-				<TaskItem {task} />
+				<TaskItem {task} onclick={() => onSelectTask?.(task)} />
 			{/each}
 		</div>
 	</div>
