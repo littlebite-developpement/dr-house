@@ -4,6 +4,7 @@
 	import Container from './Container.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
+	import { pushState } from '$app/navigation';
 
 	let {
 		open = false,
@@ -15,7 +16,7 @@
 		closeOnEscape = true,
 		showDragHandle = true
 	}: {
-		open: boolean;
+		open?: boolean;
 		title?: string;
 		children: Snippet;
 		onClose?: () => void;
@@ -61,7 +62,7 @@
 	$effect(() => {
 		if (open) {
 			historyKey = crypto.randomUUID();
-			history.pushState({ sheet: historyKey }, '');
+			pushState(window.location.pathname, { sheet: historyKey });
 			closingViaPopstate = false;
 		} else if (historyKey && !closingViaPopstate) {
 			history.back();

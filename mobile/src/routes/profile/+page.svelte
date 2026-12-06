@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Page from '$lib/components/Page.svelte';
 	import SheetX from '$lib/components/SheetX.svelte';
-	import ChevronRight from 'lucide-svelte/icons/chevron-right';
 	import SquarePen from 'lucide-svelte/icons/square-pen';
+	import Row from '$lib/components/Row.svelte';
+	import AcountSheet from '$lib/components/sheets/AcountSheet.svelte'
 
 	// À remplacer par les vraies données lors du branchement
 	const utilisateur = {
@@ -20,28 +21,23 @@
 		.map((mot) => mot[0]?.toUpperCase())
 		.join('');
 
-	let showCompte = $state(false);
-	let showInfoPerso = $state(false);
+	let sideXFlag = $state(false);
+	let sideRoute = $state('');
 
-	function openCompte() {
-		showCompte = true;
+	function openSheet(label: string) {
+		sideRoute = label;
+		sideXFlag = true;
 	}
-	function closeCompte() {
-		showCompte = false;
-	}
-
-	function openInfoPerso() {
-		showInfoPerso = true;
-	}
-	function closeInfoPerso() {
-		showInfoPerso = false;
+	function closeSheet() {
+		sideRoute = '';
+		sideXFlag = false;
 	}
 
 	const menu = [
-		{ label: 'Compte', onClick: openCompte },
-		{ label: 'Information personnelle', onClick: openInfoPerso },
-		{ label: "Paramètre de l'application" },
-		{ label: "Conditions d'utilisateur" }
+		{ label: 'compte', title: 'Compte', onClick: openSheet, component:  AcountSheet },
+		{ label: 'infos', title: 'Information personnelle', onClick: openSheet, component: AcountSheet },
+		{ label: 'setting', title: "Paramètre de l'application", onClick: openSheet, component: AcountSheet },
+		{ label: 'usage', title: "Conditions d'utilisateur", onClick: openSheet, component: AcountSheet }
 	];
 </script>
 
@@ -87,61 +83,19 @@
 		<!-- Menu -->
 		<nav class="mt-8 flex flex-col gap-4" aria-label="Paramètres du profil">
 			{#each menu as item (item.label)}
-				<button
-					type="button"
-					class="flex h-16 w-full items-center justify-between rounded-3xl bg-base-content/30 px-6 text-left text-lg text-base-100 transition active:scale-[0.98] cursor-pointer"
-					onclick={item.onClick}
-				>
-					<span>{item.label}</span>
-					<ChevronRight class="size-5 opacity-80" />
-				</button>
+				<Row onclick={() => item.onClick(item.label)!} >
+				    <span>{item.title}</span>
+				</Row>
 			{/each}
 		</nav>
 
 		<!-- Sheet Compte -->
-		<SheetX open={showCompte} onClose={closeCompte}>
-		    {#snippet header()}
-						<h2 class="font-semibold text-xl">Compte</h2>
-			{/snippet}
-			<div class="space-y-4">
-				<p class="text-base-content/80">Gérez vos informations de compte.</p>
-				<div class="grid grid-cols-2 gap-3">
-					<button class="btn btn-outline btn-sm">Modifier le mot de passe</button>
-					<button class="btn btn-outline btn-sm">Sécurité</button>
-					<button class="btn btn-outline btn-sm">Connexion</button>
-					<button class="btn btn-outline btn-sm">Déconnexion</button>
-				</div>
-				<div class="pt-4 border-t border-base-200">
-					<button class="btn btn-primary w-full" onclick={closeCompte}>Fermer</button>
-				</div>
-			</div>
-		</SheetX>
-
-		<!-- Sheet Information personnelle -->
-		<SheetX open={showInfoPerso} onClose={closeInfoPerso}>
-            {#snippet header()}
-                <h2 class="font-semibold text-xl">Infos Personnelles</h2>
-		    {/snippet}
-			<div class="space-y-4">
-				<p class="text-base-content/80">Modifiez vos informations personnelles.</p>
-				<div class="space-y-3">
-					<div class="flex items-center justify-between">
-						<span class="text-sm text-base-content/60">Nom complet</span>
-						<input type="text" value={utilisateur.name} class="w-1/3 text-sm border rounded p-1" readonly />
-					</div>
-					<div class="flex items-center justify-between">
-						<span class="text-sm text-base-content/60">Email</span>
-						<input type="email" value={utilisateur.email} class="w-1/3 text-sm border rounded p-1" readonly />
-					</div>
-					<div class="flex items-center justify-between">
-						<span class="text-sm text-base-content/60">Localisation</span>
-						<input type="text" value={utilisateur.location} class="w-1/3 text-sm border rounded p-1" readonly />
-					</div>
-				</div>
-				<div class="pt-4 border-t border-base-200">
-					<button class="btn btn-primary w-full" onclick={closeInfoPerso}>Fermer</button>
-				</div>
-			</div>
+		<SheetX open={sideXFlag} onClose={closeSheet}>
+		    {#each menu as item (item.label) }
+				{#if item.label === sideRoute}
+					<item.component close={closeSheet} />
+				{/if}
+			{/each}
 		</SheetX>
 	</section>
 </Page>

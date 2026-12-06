@@ -4,6 +4,7 @@
 	import { fade, fly } from 'svelte/transition';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
 	import { ChevronLeft } from 'lucide-svelte';
+	import { pushState } from '$app/navigation';
 
 	let {
 		open = false,
@@ -50,7 +51,7 @@
 	$effect(() => {
 		if (open) {
 			historyKey = crypto.randomUUID();
-			history.pushState({ sheet: historyKey }, '');
+			pushState(window.location.pathname, { sheet: historyKey });
 			closingViaPopstate = false;
 		} else if (historyKey && !closingViaPopstate) {
 			history.back();
@@ -121,7 +122,7 @@
 		window.removeEventListener('pointercancel', handleDragEnd);
 
 		// Dragged past ~75% of the width → close; otherwise snap back
-		if (dragOffset > pageWidth / 1.33) {
+		if (dragOffset > pageWidth / 1.20) {
 			onClose?.();
 			dragOffset = 0;
 			return;
@@ -167,11 +168,12 @@
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
 							<button
-								class="btn btn-primary btn-circle btn-sm"
+								class=" bg-primary/25 border-2 border-base-300 p-1 rounded-full flex items-center justify-left"
 								onclick={() => { onClose() }}
 								aria-label="Retour"
 							>
-								<ChevronLeft size={40} />
+								<ChevronLeft />
+								<span>Fermer</span>
 							</button>
 						    {#if header }
 								<div>

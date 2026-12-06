@@ -2,12 +2,29 @@
 	import Circle from 'lucide-svelte/icons/circle';
 	import type { Task } from '$lib/utils/tasks';
 
-	let { task }: { task: Task } = $props();
+	let {
+		task,
+		onclick
+	}: {
+		task: Task;
+		onclick?: () => void;
+	} = $props();
 
 	const Icon = $derived(task.Icon ?? Circle);
 </script>
 
-<div class="flex items-center gap-3 cursor-pointer hover:shadow-sm hover:-translate-y-0.5 transition-shadow duration-200">
+<div
+	class="flex items-center gap-3 cursor-pointer hover:shadow-sm hover:-translate-y-0.5 transition-shadow duration-200"
+	role="button"
+	tabindex="0"
+	onclick={() => onclick?.()}
+	onkeydown={(event) => {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			onclick?.();
+		}
+	}}
+>
 	<span
 		class="grid size-12 shrink-0 place-items-center rounded-lg bg-base-content/15 text-base-content/70"
 	>
