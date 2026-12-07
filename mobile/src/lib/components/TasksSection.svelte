@@ -13,10 +13,6 @@
 		onSelectTask?: (task: Task) => void;
 	} = $props();
 
-	/* two visual columns, filled row by row (1 → left, 2 → right, …)
-	   so the reading order stays natural */
-	const left = $derived(tasks.filter((_, i) => i % 2 === 0));
-	const right = $derived(tasks.filter((_, i) => i % 2 === 1));
 </script>
 
 <section class="flex flex-1 flex-col pt-2">
@@ -35,7 +31,7 @@
 	<!-- flex-1 lets the centre rule run down to the bottom of the screen -->
 	<div class="grid flex-1 grid-cols-1">
 		<div class="space-y-3 pr-3">
-			{#each left as task (task.id)}
+			{#each tasks as task (task.id)}
 				<TaskItem {task} onclick={() => onSelectTask?.(task)} />
 			{/each}
 		</div>
