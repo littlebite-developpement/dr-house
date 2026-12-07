@@ -90,8 +90,8 @@
     {/each}
 </SheetX>
 
-<SheetX open={taskSheetOpen} onClose={closeTaskSheet}>
+<SheetY open={taskSheetOpen} onClose={closeTaskSheet}>
 	{#if selectedTask}
 		<TaskDetails task={selectedTask} onToggleDone={toggleTask} />
 	{/if}
-</SheetX>
+</SheetY>

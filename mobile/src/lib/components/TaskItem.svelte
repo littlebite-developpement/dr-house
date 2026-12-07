@@ -1,11 +1,13 @@
 <script lang="ts">
 	import Circle from 'lucide-svelte/icons/circle';
 	import type { Task } from '$lib/utils/tasks';
+	import Row from '$lib/components/Row.svelte'
+	import { cn } from '$lib/utils/cn';
 
 	let {
 		task,
 		onclick
-	}: {
+	}:{
 		task: Task;
 		onclick?: () => void;
 	} = $props();
@@ -13,25 +15,17 @@
 	const Icon = $derived(task.Icon ?? Circle);
 </script>
 
-<div
-	class="flex items-center gap-3 cursor-pointer hover:shadow-sm hover:-translate-y-0.5 transition-shadow duration-200"
-	role="button"
-	tabindex="0"
-	onclick={() => onclick?.()}
-	onkeydown={(event) => {
-		if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			onclick?.();
-		}
-	}}
->
+<Row
+    chevron={false}
+	className="flex items-center gap-2 justify-start p-1 rounded-2xl"
+	onclick={() => onclick?.()}>
 	<span
-		class="grid size-12 shrink-0 place-items-center rounded-lg bg-base-content/15 text-base-content/70"
+		class="h-full aspect-square flex items-center justify-center shrink-0 place-items-center rounded-2xl bg-base-content/15 text-base-content/70"
 	>
-		<Icon size={20} strokeWidth={1.75} />
+		<Icon class={cn(``)} />
 	</span>
 
-	<div class="min-w-0">
+	<div class="">
 		<p
 			class="truncate text-sm font-medium {task.done
 				? 'text-base-content/40 line-through'
@@ -43,4 +37,4 @@
 			<p class="truncate text-xs text-base-content/55">{task.subtitle}</p>
 		{/if}
 	</div>
-</div>
+</Row>
