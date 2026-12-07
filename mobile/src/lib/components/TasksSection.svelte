@@ -33,14 +33,9 @@
 	</header>
 
 	<!-- flex-1 lets the centre rule run down to the bottom of the screen -->
-	<div class="grid flex-1 grid-cols-2">
+	<div class="grid flex-1 grid-cols-1">
 		<div class="space-y-3 pr-3">
 			{#each left as task (task.id)}
-				<TaskItem {task} onclick={() => onSelectTask?.(task)} />
-			{/each}
-		</div>
-		<div class="space-y-3 border-l border-base-content/15 pl-3">
-			{#each right as task (task.id)}
 				<TaskItem {task} onclick={() => onSelectTask?.(task)} />
 			{/each}
 		</div>

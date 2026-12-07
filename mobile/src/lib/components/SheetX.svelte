@@ -5,6 +5,7 @@
 	import { cubicInOut, cubicOut } from 'svelte/easing';
 	import { ChevronLeft } from 'lucide-svelte';
 	import { pushState } from '$app/navigation';
+	import { cn } from '$lib/utils/cn';
 
 	let {
 		open = false,
@@ -168,7 +169,7 @@
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
 							<button
-								class=" bg-primary/25 border-2 border-base-300 p-1 rounded-full flex items-center justify-left"
+								class="btn btn-sm btn-primary btn-soft"
 								onclick={() => { onClose() }}
 								aria-label="Retour"
 							>
