@@ -42,7 +42,7 @@
 </script>
 
 <Page title="Profil" maxWidth="md" padding="md" bottomNav={true}>
-	<section class="flex min-h-full flex-col pt-2">
+	<section class="flex min-h-full flex-col pt-2 gap-8">
 		<!-- Bouton modifier -->
 		<div class="flex items-center justify-between">
 			<h1 class="text-2xl font-bold">Profile</h1>
@@ -52,7 +52,7 @@
 		</div>
 
 		<!-- Identité -->
-		<header class="mt-2 flex flex-col items-center text-center">
+		<header class="mt-2 flex flex-col gap-4 items-center text-center">
 			{#if utilisateur.image}
 				<img
 					src={utilisateur.image}
@@ -67,21 +67,24 @@
 					{initiales}
 				</div>
 			{/if}
-
-			<h1 class="mt-5 text-3xl font-bold text-base-content">{utilisateur.name}</h1>
-			<p class="mt-1 text-base text-base-content/70">{utilisateur.email}</p>
-			<p class="mt-1 text-base text-base-content/70">{utilisateur.location}</p>
-		</header>
-
+			<!-- User data -->
+		<div>
+			<h1 class="text-3xl font-bold text-base-content">{utilisateur.name}</h1>
+			<p class="text-base text-base-content/70">{utilisateur.email}</p>
+			<p class="text-base text-base-content/70">{utilisateur.location}</p>
+		</div>
 		<!-- Bio -->
 		<div
-			class="mt-8 flex min-h-28 items-center justify-center rounded-3xl bg-base-content/30 px-6 py-5 text-center text-lg text-base-100"
+		contenteditable="true"
+			class="flex min-h-28  w-full items-start justify-start rounded-xl bg-base-200 border border-base-300 p-2 text-md"
 		>
 			{utilisateur.bio?.trim() ? utilisateur.bio : 'Bios'}
 		</div>
+		</header>
+
 
 		<!-- Menu -->
-		<nav class="mt-8 flex flex-col gap-4" aria-label="Paramètres du profil">
+		<nav class="flex flex-col gap-4" aria-label="Paramètres du profil">
 			{#each menu as item (item.label)}
 				<Row onclick={() => item.onClick(item.label)!} >
 				    <span>{item.title}</span>
