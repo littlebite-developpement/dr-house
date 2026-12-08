@@ -1,3 +1,4 @@
+import "clsx";
 import { s as sanitize_props, a as spread_props, b as slot, e as ensure_array_like, d as attr_class, f as escape_html, c as attr, h as attr_style, g as derived, i as stringify } from "../../../chunks/root.js";
 import { c as chatStore, S as Send_horizontal } from "../../../chunks/chat.svelte.js";
 import { S as SheetX, P as Page } from "../../../chunks/Page.js";

@@ -1,4 +1,4 @@
-import { J as root } from "./root.js";
+import { I as root } from "./root.js";
 import "./server.js";
 let read_implementation = null;
 function set_read_implementation(fn) {
@@ -121,7 +121,7 @@ const options = {
     ` + head + '\n  </head>\n  <body data-sveltekit-preload-data="hover">\n    <div style="display: contents">' + body + "</div>\n  </body>\n</html>\n",
     error
   },
-  version_hash: "efy3p5"
+  version_hash: "1js1t1t"
 };
 async function get_hooks() {
   let handle;

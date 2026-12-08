@@ -1,4 +1,5 @@
 import { e as ensure_array_like, d as attr_class, c as attr, i as stringify, h as attr_style, w as bind_props, g as derived } from "./root.js";
+import "clsx";
 function RoutineBanner($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     const DEFAULT_SLIDES = [

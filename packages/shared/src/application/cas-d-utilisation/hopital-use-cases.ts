@@ -1,6 +1,6 @@
-import type { IHopitalRepository } from '../domaine/repositories/hopital-repository.js';
+import type { IHopitalRepository } from 'dr-house-shared/domaine/repositories/hopital-repository.js';
 import type { CreateHopitalRequest, UpdateHopitalRequest, HopitalResponse } from '../dto/hopital-dto.js';
-import type { PaginationParams, PaginatedResult } from '../domaine/repositories/types.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
 
 export class HopitalUseCases {
   constructor(private readonly hopitalRepository: IHopitalRepository) {}

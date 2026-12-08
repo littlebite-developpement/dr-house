@@ -1,5 +1,5 @@
-import type { IRappelPriseRepository } from '../domaine/repositories/rappel-prise-repository.js';
-import type { RappelPriseService } from '../domaine/services/rappel-prise-service.js';
+import type { IRappelPriseRepository } from 'dr-house-shared/domaine/repositories/rappel-prise-repository.js';
+import type { RappelPriseService } from 'dr-house-shared/domaine/services/rappel-prise-service.js';
 import type { CreateRappelRequest, RappelResponse } from '../dto/rappel-dto.js';
 export class RappelUseCases {
   constructor(

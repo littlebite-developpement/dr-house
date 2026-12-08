@@ -1,4 +1,4 @@
-import type { Sexe, GroupeSanguin } from '../domaine/entites/enums.js';
+import type { Sexe, GroupeSanguin } from 'dr-house-shared/domaine/entites/enums.js';
 
 export interface CreatePatientRequest {
   nom: string;

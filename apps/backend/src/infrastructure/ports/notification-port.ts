@@ -1,4 +1,4 @@
-import type { INotificationPort } from '../../application/ports/notification-port.js';
+import type { INotificationPort } from 'dr-house-shared/application/ports/notification-port.js';
 
 export class NotificationPort implements INotificationPort {
   async sendSMS(telephone: string, message: string): Promise<void> {

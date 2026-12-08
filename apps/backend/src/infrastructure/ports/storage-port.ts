@@ -1,4 +1,4 @@
-import type { IStoragePort } from '../../application/ports/storage-port.js';
+import type { IStoragePort } from 'dr-house-shared/application/ports/storage-port.js';
 
 export class StoragePort implements IStoragePort {
   async upload(file: Buffer, path: string): Promise<string> {

@@ -1,7 +1,8 @@
-import { y as props_id, g as derived, a as spread_props, x as clsx, w as bind_props, e as ensure_array_like } from "./root.js";
+import { x as props_id, g as derived, a as spread_props, w as bind_props, e as ensure_array_like } from "./root.js";
 import { c as createId, C as ClipPath_svg, a as ClipPath_canvas, p as path, e as extent, l as linearClosed, g as getChartContext, b as getGeoContext, P as Path_svg, d as Path_canvas, f as getLayerContext, h as getFacetPanel, i as getLayerIsometric, j as invertMatrix, m as max$1, k as pointRadial, n as applyMatrix, o as accessor, q as greatest, s as sum, G as Group_svg, r as Group_canvas } from "./_page.js";
 import { D as Delaunay, a as area, c as centroid$1 } from "./d3-polygon.js";
 import { i as index, r as rotation, s as stereographic, c as centroid, d as distance, t as transform, a as area$1 } from "./d3-geo.js";
+import { clsx } from "clsx";
 import { r as ringsToPath, s as spreadApart, c as clipToConvex, g as geoPolygons } from "./polygon.js";
 function CircleClipPath_base($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {

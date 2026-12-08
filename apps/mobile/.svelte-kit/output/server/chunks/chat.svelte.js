@@ -1,5 +1,6 @@
 import { s as sanitize_props, a as spread_props, b as slot } from "./root.js";
 import { I as Icon } from "./Icon.js";
+import "clsx";
 function Send_horizontal($$renderer, $$props) {
   const $$sanitized_props = sanitize_props($$props);
   const iconNode = [

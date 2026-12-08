@@ -270,7 +270,7 @@ function Navbar($$renderer, $$props) {
       {
         key: "routine",
         label: "Routine",
-        href: "/patient",
+        href: "/routine",
         Icon: Hand_heart
       },
       {
@@ -288,7 +288,7 @@ function Navbar($$renderer, $$props) {
     ];
     const keyForPath = (path) => {
       if (path.startsWith("/messages")) return "messages";
-      if (path.startsWith("/patient")) return "routine";
+      if (path.startsWith("/routine")) return "routine";
       if (path.startsWith("/medical")) return "medical";
       if (path.startsWith("/profile")) return "profile";
       return "home";

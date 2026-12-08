@@ -1,5 +1,6 @@
-import { u as attributes, v as clsx, x as clsx$1, d as attr_class, h as attr_style, f as escape_html, w as bind_props, a as spread_props, e as ensure_array_like, g as derived } from "./root.js";
+import { u as attributes, v as clsx, d as attr_class, h as attr_style, f as escape_html, w as bind_props, a as spread_props, e as ensure_array_like, g as derived } from "./root.js";
 import { Q as format, E as asAny, g as getChartContext, ai as Tooltip, aj as TooltipItem, ak as TooltipList, s as sum, al as isSinglePointMode, o as accessor, am as chartDataArray, an as isEqualValue } from "./_page.js";
+import { clsx as clsx$1 } from "clsx";
 function TooltipHeader($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let {

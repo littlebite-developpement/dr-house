@@ -1,3 +1,4 @@
+import { clsx as clsx$1 } from "clsx";
 const DERIVED = 1 << 1;
 const EFFECT = 1 << 2;
 const RENDER_EFFECT = 1 << 3;
@@ -3648,19 +3649,6 @@ function escape_html(value, is_attr) {
   }
   return escaped2 + str.substring(last);
 }
-function r(e) {
-  var t, f, n = "";
-  if ("string" == typeof e || "number" == typeof e) n += e;
-  else if ("object" == typeof e) if (Array.isArray(e)) {
-    var o = e.length;
-    for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
-  } else for (f in e) e[f] && (n && (n += " "), n += f);
-  return n;
-}
-function clsx$1() {
-  for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
-  return n;
-}
 const replacements = {
   translate: /* @__PURE__ */ new Map([
     [true, "yes"],
@@ -4811,14 +4799,14 @@ class Renderer {
     };
     if (typeof body === "function") {
       this.child((renderer) => {
-        const r2 = new Renderer(this.global, this);
-        body(r2);
+        const r = new Renderer(this.global, this);
+        body(r);
         if (this.global.mode === "async") {
-          return r2.#collect_content_async().then((content) => {
+          return r.#collect_content_async().then((content) => {
             close(renderer, content.body.replaceAll("<!---->", ""), content);
           });
         } else {
-          const content = r2.#collect_content();
+          const content = r.#collect_content();
           close(renderer, content.body.replaceAll("<!---->", ""), content);
         }
       });
@@ -5542,16 +5530,15 @@ function Root($$renderer, $$props) {
 }
 const root = asClassComponent(Root);
 export {
-  run as A,
-  fallback as B,
-  exclude_from_object as C,
-  ssr_context as D,
-  rest_props as E,
-  element as F,
-  getContext as G,
-  safe_not_equal as H,
-  DEV as I,
-  root as J,
+  fallback as A,
+  exclude_from_object as B,
+  ssr_context as C,
+  rest_props as D,
+  element as E,
+  getContext as F,
+  safe_not_equal as G,
+  DEV as H,
+  root as I,
   spread_props as a,
   slot as b,
   attr as c,
@@ -5575,7 +5562,7 @@ export {
   attributes as u,
   clsx as v,
   bind_props as w,
-  clsx$1 as x,
-  props_id as y,
-  await_block as z
+  props_id as x,
+  await_block as y,
+  run as z
 };

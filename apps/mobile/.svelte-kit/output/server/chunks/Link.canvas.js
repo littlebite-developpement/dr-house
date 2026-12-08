@@ -1,5 +1,6 @@
 import { S as getTextRect, Y as stepBefore, Z as stepAfter, _ as step, $ as lineRadial_default, a0 as linkRadial, a1 as line, g as getChartContext, V as getMarkData, i as getLayerIsometric, a2 as extractTweenConfig, a3 as createMotion, a4 as interpolatePath, a5 as resolveDataProp, a6 as bumpX, a7 as bumpY, o as accessor, P as Path_svg, d as Path_canvas } from "./_page.js";
-import { w as bind_props, g as derived, e as ensure_array_like, a as spread_props, x as clsx } from "./root.js";
+import { w as bind_props, g as derived, e as ensure_array_like, a as spread_props } from "./root.js";
+import { clsx } from "clsx";
 function getPointLabelLayout(options) {
   const { x: px, y: py, r = 4, labelPlacement = "center", labelX, labelY, labelXOffset = 0, labelYOffset = 0, fontSize = 16, labelGap = 2, link = false, verticalAnchor } = options;
   const explicit = labelX != null || labelY != null;
