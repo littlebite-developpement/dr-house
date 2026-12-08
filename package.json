@@ -4,9 +4,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "backend",
-    "mobile",
-    "desktop",
+    "apps/*",
     "packages/*"
   ],
   "scripts": {
