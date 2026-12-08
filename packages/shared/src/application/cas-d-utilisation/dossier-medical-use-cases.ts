@@ -1,4 +1,4 @@
-import type { IDossierMedicalRepository } from '../domaine/repositories/dossier-medical-repository.js';
+import type { IDossierMedicalRepository } from 'dr-house-shared/domaine/repositories/dossier-medical-repository.js';
 import type { CreateDossierMedicalRequest, UpdateDossierMedicalRequest, DossierMedicalResponse } from '../dto/dossier-medical-dto.js';
 
 export class DossierMedicalUseCases {

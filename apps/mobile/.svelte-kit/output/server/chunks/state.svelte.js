@@ -1,3 +1,4 @@
+import "clsx";
 import { n as noop } from "./root.js";
 import "./exports.js";
 import "@sveltejs/kit/internal/server";

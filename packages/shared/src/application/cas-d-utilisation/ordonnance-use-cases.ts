@@ -1,4 +1,4 @@
-import type { IOrdonnanceRepository } from '../domaine/repositories/ordonnance-repository.js';
+import type { IOrdonnanceRepository } from 'dr-house-shared/domaine/repositories/ordonnance-repository.js';
 import type { CreateOrdonnanceRequest, OrdonnanceResponse } from '../dto/ordonnance-dto.js';
 
 export class OrdonnanceUseCases {

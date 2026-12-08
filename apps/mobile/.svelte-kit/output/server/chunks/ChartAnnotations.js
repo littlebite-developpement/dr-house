@@ -1,5 +1,6 @@
-import { a as spread_props, g as derived, x as clsx, y as props_id, u as attributes, e as ensure_array_like, c as attr, d as attr_class, v as clsx$1, i as stringify, w as bind_props } from "./root.js";
+import { a as spread_props, g as derived, x as props_id, u as attributes, e as ensure_array_like, c as attr, d as attr_class, v as clsx$1, i as stringify, w as bind_props } from "./root.js";
 import { g as getChartContext, T as Text_svg, L as Line_svg, t as Text_canvas, u as Line_canvas, v as Text_html, w as Line_html, f as getLayerContext, b as getGeoContext, x as getPixelValue, y as isScaleBand, z as Circle_svg, A as Circle_canvas, B as Circle_html, c as createId, D as extractLayerProps, R as Rect_svg, E as asAny, F as getComputedStyles, H as parsePercent, I as createLinearGradient, J as setBoxPaint, K as createPattern, M as Rect_canvas, N as Rect_html } from "./_page.js";
+import { clsx } from "clsx";
 import { g as getPointLabelLayout, L as Link_svg, a as Link_canvas } from "./Link.canvas.js";
 function AnnotationLine_base($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {

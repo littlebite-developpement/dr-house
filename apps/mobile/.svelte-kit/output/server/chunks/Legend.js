@@ -1,5 +1,6 @@
-import { u as attributes, w as bind_props, v as clsx, x as clsx$1, d as attr_class, f as escape_html, c as attr, i as stringify, e as ensure_array_like, h as attr_style, g as derived } from "./root.js";
+import { u as attributes, w as bind_props, v as clsx, d as attr_class, f as escape_html, c as attr, i as stringify, e as ensure_array_like, h as attr_style, g as derived } from "./root.js";
 import { D as extractLayerProps, g as getChartContext, Q as format, a9 as resolveMaybeFn, aa as quantize, ab as value, ac as round, ad as range, ae as quantile, af as linear, ag as band, ah as min, m as max, E as asAny } from "./_page.js";
+import { clsx as clsx$1 } from "clsx";
 function ColorRamp($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let {

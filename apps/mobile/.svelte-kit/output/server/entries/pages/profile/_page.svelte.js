@@ -1,6 +1,7 @@
 import { s as sanitize_props, a as spread_props, b as slot, f as escape_html, e as ensure_array_like } from "../../../chunks/root.js";
 import { P as Page, S as SheetX } from "../../../chunks/Page.js";
 import { R as Row } from "../../../chunks/Row.js";
+import "clsx";
 import { I as Icon } from "../../../chunks/Icon.js";
 function Square_pen($$renderer, $$props) {
   const $$sanitized_props = sanitize_props($$props);
@@ -112,7 +113,8 @@ function _page($$renderer, $$props) {
             onclick: () => item.onClick(item.label),
             children: ($$renderer4) => {
               $$renderer4.push(`<span>${escape_html(item.title)}</span>`);
-            }
+            },
+            $$slots: { default: true }
           });
         }
         $$renderer3.push(`<!--]--></nav> `);

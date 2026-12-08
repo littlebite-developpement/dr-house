@@ -1,5 +1,5 @@
-import type { IRendezVousRepository } from '../domaine/repositories/rendez-vous-repository.js';
-import type { RendezVousService } from '../domaine/services/rendez-vous-service.js';
+import type { IRendezVousRepository } from 'dr-house-shared/domaine/repositories/rendez-vous-repository.js';
+import type { RendezVousService } from 'dr-house-shared/domaine/services/rendez-vous-service.js';
 import type { CreateRendezVousRequest, UpdateRendezVousRequest, RendezVousResponse } from '../dto/rendez-vous-dto.js';
 
 export class RendezVousUseCases {

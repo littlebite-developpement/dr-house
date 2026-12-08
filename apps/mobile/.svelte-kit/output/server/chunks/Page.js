@@ -1,4 +1,5 @@
-import { D as ssr_context, s as sanitize_props, a as spread_props, b as slot, h as attr_style, i as stringify, d as attr_class, g as derived, f as escape_html } from "./root.js";
+import { C as ssr_context, s as sanitize_props, a as spread_props, b as slot, h as attr_style, i as stringify, d as attr_class, g as derived, f as escape_html } from "./root.js";
+import "clsx";
 import "@sveltejs/kit/internal";
 import "./exports.js";
 import "./utils.js";
@@ -66,7 +67,7 @@ function SheetX($$renderer, $$props) {
       window.removeEventListener("pointercancel", handleDragEnd);
     });
     if (open) {
-      $$renderer2.push(`<!--[0--><div class="fixed touch-none inset-0 pt-8 z-50 overflow-hidden h-full w-full cursor-default" role="dialog" aria-modal="true" tabindex="-1"${attr_style("", { "z-index": zIndex })}><div class="pointer-events-none absolute inset-0"><div class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"${attr_style(`touch-action: pan-y; transform: translateX(${stringify(dragOffset)}px); transition: ${pageTransition()}`)} role="presentation"><header class="p-2 mt-8 flex items-center justify-between"><button class="bg-primary/25 border-2 border-base-300 p-1 rounded-full flex items-center justify-left" aria-label="Retour">`);
+      $$renderer2.push(`<!--[0--><div class="fixed touch-none inset-0 pt-8 z-50 overflow-hidden h-full w-full cursor-default" role="dialog" aria-modal="true" tabindex="-1"${attr_style("", { "z-index": zIndex })}><div class="pointer-events-none absolute inset-0"><div class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"${attr_style(`touch-action: pan-y; transform: translateX(${stringify(dragOffset)}px); transition: ${pageTransition()}`)} role="presentation"><header class="p-2 mt-8 flex items-center justify-between"><button class="btn btn-sm btn-primary btn-soft" aria-label="Retour">`);
       Chevron_left($$renderer2, {});
       $$renderer2.push(`<!----> <span>Fermer</span></button> `);
       if (header) {

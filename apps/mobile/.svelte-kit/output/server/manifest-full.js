@@ -10,7 +10,7 @@ return {
 	assets: new Set(["favicon.png","svelte.svg","tauri.svg","ads/pub-nutrition.svg","ads/pub-routine.svg","ads/pub-activite.svg","ads/pub-glycemie.svg","ads/pub-teleconsultation.svg","vite.svg"]),
 	mimeTypes: {".png":"image/png",".svg":"image/svg+xml"},
 	_: {
-		client: {start:"_app/immutable/entry/start.DWmv_Pzt.js",app:"_app/immutable/entry/app.CDzhjKQc.js",imports:["_app/immutable/entry/start.DWmv_Pzt.js","_app/immutable/chunks/BPxpIcCV.js","_app/immutable/chunks/DWljWVqP.js","_app/immutable/chunks/Bmdc8ROG.js","_app/immutable/entry/app.CDzhjKQc.js","_app/immutable/chunks/C0vnYQH8.js","_app/immutable/chunks/DWljWVqP.js","_app/immutable/chunks/BpIa0oib.js","_app/immutable/chunks/ChUjhB0l.js","_app/immutable/chunks/BMXyBipJ.js","_app/immutable/chunks/Cs4zS5fp.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+		client: {start:"_app/immutable/entry/start.CbbwKuud.js",app:"_app/immutable/entry/app.Cwx4o_1T.js",imports:["_app/immutable/entry/start.CbbwKuud.js","_app/immutable/chunks/NWLeQzmd.js","_app/immutable/chunks/DWljWVqP.js","_app/immutable/chunks/l5Pvmrpi.js","_app/immutable/entry/app.Cwx4o_1T.js","_app/immutable/chunks/C0vnYQH8.js","_app/immutable/chunks/DWljWVqP.js","_app/immutable/chunks/BpIa0oib.js","_app/immutable/chunks/ChUjhB0l.js","_app/immutable/chunks/BMXyBipJ.js","_app/immutable/chunks/Cs4zS5fp.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 		nodes: [
 			__memo(() => import('./nodes/0.js')),
 			__memo(() => import('./nodes/1.js')),
@@ -54,15 +54,15 @@ return {
 				endpoint: null
 			},
 			{
-				id: "/patient",
-				pattern: /^\/patient\/?$/,
+				id: "/profile",
+				pattern: /^\/profile\/?$/,
 				params: [],
 				page: { layouts: [0,], errors: [1,], leaf: 7 },
 				endpoint: null
 			},
 			{
-				id: "/profile",
-				pattern: /^\/profile\/?$/,
+				id: "/routine",
+				pattern: /^\/routine\/?$/,
 				params: [],
 				page: { layouts: [0,], errors: [1,], leaf: 6 },
 				endpoint: null

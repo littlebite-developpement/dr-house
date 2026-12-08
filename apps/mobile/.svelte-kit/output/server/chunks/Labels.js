@@ -1,5 +1,6 @@
-import { g as derived, z as await_block, e as ensure_array_like, a as spread_props, x as clsx } from "./root.js";
+import { g as derived, y as await_block, e as ensure_array_like, a as spread_props } from "./root.js";
 import { g as getChartContext, O as createDimensionGetter, y as isScaleBand, o as accessor, Q as format, x as getPixelValue, S as getTextRect, U as occlude, b as getGeoContext, V as getMarkData, D as extractLayerProps, W as getTextStyle, G as Group_svg, T as Text_svg, r as Group_canvas, t as Text_canvas, X as Group_html, v as Text_html, f as getLayerContext } from "./_page.js";
+import { clsx } from "clsx";
 import { D as Delaunay, c as centroid, a as area } from "./d3-polygon.js";
 import { g as getPointLabelLayout, b as getPointLabelRect, L as Link_svg, a as Link_canvas } from "./Link.canvas.js";
 import { P as Points_svg, a as Points_canvas, b as Points_html } from "./Points.html.js";

@@ -1,4 +1,4 @@
-import { s as sanitize_props, E as rest_props, B as fallback, u as attributes, v as clsx, e as ensure_array_like, F as element, b as slot, w as bind_props } from "./root.js";
+import { s as sanitize_props, D as rest_props, A as fallback, u as attributes, v as clsx, e as ensure_array_like, E as element, b as slot, w as bind_props } from "./root.js";
 const defaultAttributes = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,

@@ -26,8 +26,8 @@ export const dictionary = {
 		"/medical": [3],
 		"/messages": [4],
 		"/messages/[slug]": [5],
-		"/patient": [7],
-		"/profile": [6]
+		"/profile": [7],
+		"/routine": [6]
 	};
 
 export const hooks = {

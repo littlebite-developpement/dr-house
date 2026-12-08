@@ -75,7 +75,8 @@ function _page($$renderer) {
           onclick: () => openSheetY(item.id),
           children: ($$renderer3) => {
             $$renderer3.push(`<h2>${escape_html(item.label)}</h2>`);
-          }
+          },
+          $$slots: { default: true }
         });
       }
       $$renderer2.push(`<!--]--></nav></div></section> `);
