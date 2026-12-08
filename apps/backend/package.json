@@ -21,6 +21,7 @@
     "@better-auth/drizzle-adapter": "^1.7.6",
     "better-auth": "^1.7.6",
     "drizzle-orm": "^0.45.3",
+    "dr-house-shared": "workspace:*",
     "hono": "^4.13.10",
     "postgres": "^3.4.9"
   },
