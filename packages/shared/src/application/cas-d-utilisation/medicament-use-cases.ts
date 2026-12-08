@@ -1,6 +1,6 @@
-import type { IMedicamentRepository } from '../../domaine/repositories/medicament-repository.js';
+import type { IMedicamentRepository } from '../domaine/repositories/medicament-repository.js';
 import type { CreateMedicamentRequest, UpdateMedicamentRequest, MedicamentResponse } from '../dto/medicament-dto.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { PaginationParams, PaginatedResult } from '../domaine/repositories/types.js';
 
 export class MedicamentUseCases {
   constructor(private readonly medicamentRepository: IMedicamentRepository) {}

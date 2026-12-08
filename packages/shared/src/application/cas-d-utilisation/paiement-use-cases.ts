@@ -1,6 +1,6 @@
-import type { IPaiementRepository } from '../../domaine/repositories/paiement-repository.js';
+import type { IPaiementRepository } from '../domaine/repositories/paiement-repository.js';
 import type { CreatePaiementRequest, UpdatePaiementRequest, PaiementResponse } from '../dto/paiement-dto.js';
-import { StatutPaiement } from '../../domaine/entites/enums.js';
+import { StatutPaiement } from '../domaine/entites/enums.js';
 
 export class PaiementUseCases {
   constructor(private readonly paiementRepository: IPaiementRepository) {}
