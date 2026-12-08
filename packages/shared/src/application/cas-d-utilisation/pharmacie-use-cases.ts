@@ -1,7 +1,7 @@
-import type { IPharmacieRepository } from '../../domaine/repositories/pharmacie-repository.js';
-import type { PharmacieService } from '../../domaine/services/pharmacie-service.js';
+import type { IPharmacieRepository } from '../domaine/repositories/pharmacie-repository.js';
+import type { PharmacieService } from '../domaine/services/pharmacie-service.js';
 import type { CreatePharmacieRequest, UpdatePharmacieRequest, PharmacieResponse } from '../dto/pharmacie-dto.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { PaginationParams, PaginatedResult } from '../domaine/repositories/types.js';
 
 export class PharmacieUseCases {
   constructor(

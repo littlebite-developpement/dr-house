@@ -1,4 +1,4 @@
-import type { StatutRendezVous } from '../../domaine/entites/enums.js';
+import type { StatutRendezVous } from '../domaine/entites/enums.js';
 
 export interface CreateRendezVousRequest {
   patientId: string;

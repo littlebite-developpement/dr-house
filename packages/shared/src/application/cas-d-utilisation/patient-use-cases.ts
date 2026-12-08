@@ -1,9 +1,9 @@
-import type { IPatientRepository } from '../../domaine/repositories/patient-repository.js';
-import type { IUtilisateurRepository } from '../../domaine/repositories/utilisateur-repository.js';
+import type { IPatientRepository } from '../domaine/repositories/patient-repository.js';
+import type { IUtilisateurRepository } from '../domaine/repositories/utilisateur-repository.js';
 import type { IAuthPort } from '../ports/auth-port.js';
 import type { CreatePatientRequest, UpdatePatientRequest, PatientResponse } from '../dto/patient-dto.js';
-import { Role } from '../../domaine/entites/enums.js';
-import { DateNaissance } from '../../domaine/valeur-objets/date-naissance.js';
+import { Role } from '../domaine/entites/enums.js';
+import { DateNaissance } from '../domaine/valeur-objets/date-naissance.js';
 
 export class PatientUseCases {
   constructor(

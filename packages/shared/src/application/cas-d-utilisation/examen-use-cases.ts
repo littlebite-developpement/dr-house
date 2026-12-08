@@ -1,4 +1,4 @@
-import type { IExamenRepository } from '../../domaine/repositories/examen-repository.js';
+import type { IExamenRepository } from '../domaine/repositories/examen-repository.js';
 import type { CreateExamenRequest, UpdateExamenRequest, ExamenResponse } from '../dto/examen-dto.js';
 
 export class ExamenUseCases {

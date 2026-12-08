@@ -1,4 +1,4 @@
-import type { IConsultationRepository } from '../../domaine/repositories/consultation-repository.js';
+import type { IConsultationRepository } from '../domaine/repositories/consultation-repository.js';
 import type { CreateConsultationRequest, UpdateConsultationRequest, ConsultationResponse } from '../dto/consultation-dto.js';
 
 export class ConsultationUseCases {

@@ -1,4 +1,4 @@
-import type { Utilisateur } from "../../domaine/entites/utilisateur";
+import type { Utilisateur } from "../domaine/entites/utilisateur";
 
 export interface LoginRequest {
   email: string;

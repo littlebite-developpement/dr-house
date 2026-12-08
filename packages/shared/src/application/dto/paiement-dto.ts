@@ -1,4 +1,4 @@
-import type { ModePaiement, StatutPaiement } from '../../domaine/entites/enums.js';
+import type { ModePaiement, StatutPaiement } from '../domaine/entites/enums.js';
 
 export interface CreatePaiementRequest {
   rdvId?: string;

@@ -1,8 +1,8 @@
-import type { IMedecinRepository } from '../../domaine/repositories/medecin-repository.js';
-import type { IUtilisateurRepository } from '../../domaine/repositories/utilisateur-repository.js';
+import type { IMedecinRepository } from '../domaine/repositories/medecin-repository.js';
+import type { IUtilisateurRepository } from '../domaine/repositories/utilisateur-repository.js';
 import type { IAuthPort } from '../ports/auth-port.js';
 import type { CreateMedecinRequest, UpdateMedecinRequest, MedecinResponse } from '../dto/medecin-dto.js';
-import { Role } from '../../domaine/entites/enums.js';
+import { Role } from '../domaine/entites/enums.js';
 
 export class MedecinUseCases {
   constructor(
