@@ -1,0 +1,21 @@
+{
+	"/": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/medical": [
+		"src/routes/+layout.ts"
+	],
+	"/messages": [
+		"src/routes/+layout.ts"
+	],
+	"/messages/[slug]": [
+		"src/routes/+layout.ts"
+	],
+	"/profile": [
+		"src/routes/+layout.ts"
+	],
+	"/routine": [
+		"src/routes/+layout.ts"
+	]
+}
