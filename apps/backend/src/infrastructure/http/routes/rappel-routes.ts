@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
-import { RappelUseCases } from '../../../application/cas-d-utilisation/rappel-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode,} from '../../../application/dto/api-response.js';
-import { RappelPriseService } from '../../../domaine/services/rappel-prise-service.js'
+import { RappelUseCases } from 'dr-house-shared/application/cas-d-utilisation/rappel-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode,} from 'dr-house-shared/application/dto/api-response.js';
+import { RappelPriseService } from 'dr-house-shared/domaine/services/rappel-prise-service.js'
 import { RappelPriseRepository } from '../../repositories/rappel-prise-repository.js';
 
 

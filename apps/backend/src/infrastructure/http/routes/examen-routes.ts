@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { ExamenUseCases } from '../../../application/cas-d-utilisation/examen-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { ExamenUseCases } from 'dr-house-shared/application/cas-d-utilisation/examen-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { ExamenRepository } from '../../repositories/examen-repository.js';
 
 export function createExamenRoutes() {

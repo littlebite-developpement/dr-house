@@ -1,9 +1,9 @@
 import { eq, and } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { rappelsPrise } from '../database/schema/index.js';
-import type { RappelPrise } from '../../domaine/entites/rappel-prise.js';
-import type { IRappelPriseRepository } from '../../domaine/repositories/rappel-prise-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { RappelPrise } from 'dr-house-shared/domaine/entites/rappel-prise.js';
+import type { IRappelPriseRepository } from 'dr-house-shared/domaine/repositories/rappel-prise-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
 
 function toDomain(row: typeof rappelsPrise.$inferSelect): RappelPrise {
   return {

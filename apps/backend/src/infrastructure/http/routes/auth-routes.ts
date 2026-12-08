@@ -1,9 +1,9 @@
 import { Hono } from 'hono';
 import { auth } from '../../auth/index.js';
-import { UserUseCases } from '../../../application/cas-d-utilisation/utilisateur-use-cases.js';
+import { UserUseCases } from 'dr-house-shared/application/cas-d-utilisation/utilisateur-use-cases.js';
 import { UtilisateurRepository } from '../../repositories/utilisateur-repository.js';
-import { createSuccessResponse,  HttpStatusCode, createErrorResponse } from '../../../application/dto/api-response.js';
-import { type RegisterRequest } from '../../../application/dto/auth-dto.js';
+import { createSuccessResponse,  HttpStatusCode, createErrorResponse } from 'dr-house-shared/application/dto/api-response.js';
+import { type RegisterRequest } from 'dr-house-shared/application/dto/auth-dto.js';
 
 
 export function createUserRoutes() {

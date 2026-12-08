@@ -1,8 +1,8 @@
 import type { MiddlewareHandler } from 'hono';
 import { auth } from '../../auth/index.js';
-import type { IUtilisateurRepository } from '../../../domaine/repositories/utilisateur-repository.js';
-import type { Role } from '../../../domaine/entites/enums.js';
-import { createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import type { IUtilisateurRepository } from 'dr-house-shared/domaine/repositories/utilisateur-repository.js';
+import type { Role } from 'dr-house-shared/domaine/entites/enums.js';
+import { createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 
 export type AuthVariables = { userId: string; userRole: Role };
 

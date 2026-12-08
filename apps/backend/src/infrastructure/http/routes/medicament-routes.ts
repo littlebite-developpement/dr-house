@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { MedicamentUseCases } from '../../../application/cas-d-utilisation/medicament-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { MedicamentUseCases } from 'dr-house-shared/application/cas-d-utilisation/medicament-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { MedicamentRepository } from '../../repositories/medicament-repository.js';
 
 

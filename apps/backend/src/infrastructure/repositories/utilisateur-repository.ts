@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { utilisateurs } from '../database/schema/index.js';
-import type { Utilisateur } from '../../domaine/entites/utilisateur.js';
-import type { IUtilisateurRepository } from '../../domaine/repositories/utilisateur-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
-import { Role } from '../../domaine/entites/enums.js';
+import type { Utilisateur } from 'dr-house-shared/domaine/entites/utilisateur.js';
+import type { IUtilisateurRepository } from 'dr-house-shared/domaine/repositories/utilisateur-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
+import { Role } from 'dr-house-shared/domaine/entites/enums.js';
 
 function toDomain(row: typeof utilisateurs.$inferSelect): Utilisateur {
   return {
