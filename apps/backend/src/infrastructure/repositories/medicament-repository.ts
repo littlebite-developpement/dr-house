@@ -1,9 +1,9 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { medicaments } from '../database/schema/index.js';
-import type { Medicament } from '../../domaine/entites/medicament.js';
-import type { IMedicamentRepository } from '../../domaine/repositories/medicament-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { Medicament } from 'dr-house-shared/domaine/entites/medicament.js';
+import type { IMedicamentRepository } from 'dr-house-shared/domaine/repositories/medicament-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
 
 export class MedicamentRepository implements IMedicamentRepository {
   async findById(id: string): Promise<Medicament | string> {

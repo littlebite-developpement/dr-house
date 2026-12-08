@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { ConsultationUseCases } from '../../../application/cas-d-utilisation/consultation-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { ConsultationUseCases } from 'dr-house-shared/application/cas-d-utilisation/consultation-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { ConsultationRepository } from '../../repositories/consultation-repository.js';
 
 export function createConsultationRoutes() {

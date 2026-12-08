@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { OrdonnanceUseCases } from '../../../application/cas-d-utilisation/ordonnance-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { OrdonnanceUseCases } from 'dr-house-shared/application/cas-d-utilisation/ordonnance-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { OrdonnanceRepository } from '../../repositories/ordonnance-repository.js';
 
 export function createOrdonnanceRoutes() {

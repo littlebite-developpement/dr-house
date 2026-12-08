@@ -1,8 +1,8 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { dossiersMedicaux } from '../database/schema/index.js';
-import type { DossierMedical } from '../../domaine/entites/dossier-medical.js';
-import type { IDossierMedicalRepository } from '../../domaine/repositories/dossier-medical-repository.js';
+import type { DossierMedical } from 'dr-house-shared/domaine/entites/dossier-medical.js';
+import type { IDossierMedicalRepository } from 'dr-house-shared/domaine/repositories/dossier-medical-repository.js';
 
 function toDomain(row: typeof dossiersMedicaux.$inferSelect): DossierMedical {
   return {

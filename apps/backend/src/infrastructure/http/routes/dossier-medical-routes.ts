@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { DossierMedicalUseCases } from '../../../application/cas-d-utilisation/dossier-medical-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { DossierMedicalUseCases } from 'dr-house-shared/application/cas-d-utilisation/dossier-medical-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { DossierMedicalRepository } from '../../repositories/dossier-medical-repository.js';
 
 export function createDossierMedicalRoutes() {

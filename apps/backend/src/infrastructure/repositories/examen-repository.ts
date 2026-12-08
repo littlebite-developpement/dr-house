@@ -1,9 +1,9 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { examens, consultations, dossiersMedicaux } from '../database/schema/index.js';
-import type { Examen } from '../../domaine/entites/examen.js';
-import type { IExamenRepository } from '../../domaine/repositories/examen-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { Examen } from 'dr-house-shared/domaine/entites/examen.js';
+import type { IExamenRepository } from 'dr-house-shared/domaine/repositories/examen-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
 
 function toDomain(row: typeof examens.$inferSelect): Examen {
   return {

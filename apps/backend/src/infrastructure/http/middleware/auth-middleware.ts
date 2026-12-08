@@ -1,5 +1,5 @@
 import type { Context, Next } from 'hono';
-import type { IAuthPort } from '../../../application/ports/auth-port.js';
+import type { IAuthPort } from 'dr-house-shared/application/ports/auth-port.js';
 
 export function authMiddleware(authPort: IAuthPort) {
   return async (c: Context, next: Next) => {

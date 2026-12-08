@@ -1,9 +1,9 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { pharmacies } from '../database/schema/index.js';
-import type { Pharmacie } from '../../domaine/entites/pharmacie.js';
-import type { IPharmacieRepository } from '../../domaine/repositories/pharmacie-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { Pharmacie } from 'dr-house-shared/domaine/entites/pharmacie.js';
+import type { IPharmacieRepository } from 'dr-house-shared/domaine/repositories/pharmacie-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
 
 function toDomain(row: typeof pharmacies.$inferSelect): Pharmacie {
   return {

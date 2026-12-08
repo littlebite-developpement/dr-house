@@ -1,10 +1,10 @@
 import { eq, and, gte, asc } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { rendezVous } from '../database/schema/index.js';
-import type { RendezVous } from '../../domaine/entites/rendez-vous.js';
-import type { IRendezVousRepository } from '../../domaine/repositories/rendez-vous-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
-import { StatutRendezVous } from '../../domaine/entites/enums.js';
+import type { RendezVous } from 'dr-house-shared/domaine/entites/rendez-vous.js';
+import type { IRendezVousRepository } from 'dr-house-shared/domaine/repositories/rendez-vous-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
+import { StatutRendezVous } from 'dr-house-shared/domaine/entites/enums.js';
 import { count } from 'drizzle-orm';
 
 function toDomain(row: typeof rendezVous.$inferSelect): RendezVous {

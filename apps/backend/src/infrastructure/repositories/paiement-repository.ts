@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { paiements, rendezVous, consultations } from '../database/schema/index.js';
-import type { Paiement } from '../../domaine/entites/paiement.js';
-import type { IPaiementRepository } from '../../domaine/repositories/paiement-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
-import { ModePaiement, StatutPaiement } from '../../domaine/entites/enums.js';
+import type { Paiement } from 'dr-house-shared/domaine/entites/paiement.js';
+import type { IPaiementRepository } from 'dr-house-shared/domaine/repositories/paiement-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
+import { ModePaiement, StatutPaiement } from 'dr-house-shared/domaine/entites/enums.js';
 
 function toDomain(row: typeof paiements.$inferSelect): Paiement {
   return {

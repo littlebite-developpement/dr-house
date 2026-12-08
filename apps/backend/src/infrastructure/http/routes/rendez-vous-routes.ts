@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
-import { RendezVousUseCases } from '../../../application/cas-d-utilisation/rendez-vous-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
-import type { RendezVousResponse, CreateRendezVousRequest, UpdateRendezVousRequest } from '../../../application/dto/rendez-vous-dto.js';
-import { RendezVousService } from '../../../domaine/services/rendez-vous-service.js';
+import { RendezVousUseCases } from 'dr-house-shared/application/cas-d-utilisation/rendez-vous-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
+import type { RendezVousResponse, CreateRendezVousRequest, UpdateRendezVousRequest } from 'dr-house-shared/application/dto/rendez-vous-dto.js';
+import { RendezVousService } from 'dr-house-shared/domaine/services/rendez-vous-service.js';
 import { RendezVousRepository } from '../../repositories/rendez-vous-repository.js';
 
 export function createRendezVousRoutes() {

@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { patients, utilisateurs } from '../database/schema/index.js';
-import type { Patient } from '../../domaine/entites/patient.js';
-import type { IPatientRepository } from '../../domaine/repositories/patient-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
-import { Role, Sexe, GroupeSanguin } from '../../domaine/entites/enums.js';
+import type { Patient } from 'dr-house-shared/domaine/entites/patient.js';
+import type { IPatientRepository } from 'dr-house-shared/domaine/repositories/patient-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
+import { Role, Sexe, GroupeSanguin } from 'dr-house-shared/domaine/entites/enums.js';
 
 function toDomain(patient: typeof patients.$inferSelect & { utilisateur: typeof utilisateurs.$inferSelect }): Patient {
   return {
@@ -66,7 +66,7 @@ export class PatientRepository implements IPatientRepository {
     };
   }
 
-  async create(patient: Omit<Patient, 'id' | 'utilisateur'> & { utilisateur: Omit<import('../../domaine/entites/utilisateur.js').Utilisateur, 'id' | 'createdAt' | 'updatedAt'> }): Promise<Patient | string> {
+  async create(patient: Omit<Patient, 'id' | 'utilisateur'> & { utilisateur: Omit<import('dr-house-shared/domaine/entites/utilisateur.js').Utilisateur, 'id' | 'createdAt' | 'updatedAt'> }): Promise<Patient | string> {
     const result = await db.transaction(async (tx) => {
       const [utilisateur] = await tx.insert(utilisateurs).values(patient.utilisateur).returning();
       const [patientResult] = await tx.insert(patients).values({

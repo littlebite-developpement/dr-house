@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
-import { PharmacieUseCases } from '../../../application/cas-d-utilisation/pharmacie-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
-import { PharmacieService } from '../../../domaine/services/pharmacie-service.js';
+import { PharmacieUseCases } from 'dr-house-shared/application/cas-d-utilisation/pharmacie-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
+import { PharmacieService } from 'dr-house-shared/domaine/services/pharmacie-service.js';
 import { PharmacieRepository } from '../../repositories/pharmacie-repository.js';
 
 export function createPharmacieRoutes() {

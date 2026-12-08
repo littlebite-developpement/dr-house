@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { HopitalUseCases } from '../../../application/cas-d-utilisation/hopital-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { HopitalUseCases } from 'dr-house-shared/application/cas-d-utilisation/hopital-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { HopitalRepository } from '../../repositories/hopital-repository.js';
 
 export function createHopitalRoutes() {

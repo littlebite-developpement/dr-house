@@ -1,6 +1,6 @@
 import type { Context } from 'hono';
-import { RequeteInvalideError } from '../../domaine/erreurs.js';
-import type { PaginationParams } from '../../domaine/repositories/types.js';
+import { RequeteInvalideError } from 'dr-house-shared/domaine/erreurs.js';
+import type { PaginationParams } from 'dr-house-shared/domaine/repositories/types.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

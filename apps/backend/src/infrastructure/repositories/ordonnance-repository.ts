@@ -2,9 +2,9 @@ import { eq } from 'drizzle-orm';
 import { count } from 'drizzle-orm';
 import { db } from '../database/index.js';
 import { ordonnances, lignesOrdonnance } from '../database/schema/index.js';
-import type { Ordonnance, LigneOrdonnance } from '../../domaine/entites/ordonnance.js';
-import type { IOrdonnanceRepository } from '../../domaine/repositories/ordonnance-repository.js';
-import type { PaginationParams, PaginatedResult } from '../../domaine/repositories/types.js';
+import type { Ordonnance, LigneOrdonnance } from 'dr-house-shared/domaine/entites/ordonnance.js';
+import type { IOrdonnanceRepository } from 'dr-house-shared/domaine/repositories/ordonnance-repository.js';
+import type { PaginationParams, PaginatedResult } from 'dr-house-shared/domaine/repositories/types.js';
 
 function toDomain(ordonnance: typeof ordonnances.$inferSelect & { lignes: (typeof lignesOrdonnance.$inferSelect)[] }): Ordonnance {
   return {

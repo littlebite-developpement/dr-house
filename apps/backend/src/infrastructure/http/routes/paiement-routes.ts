@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { PaiementUseCases } from '../../../application/cas-d-utilisation/paiement-use-cases.js';
-import { createSuccessResponse, createErrorResponse, HttpStatusCode } from '../../../application/dto/api-response.js';
+import { PaiementUseCases } from 'dr-house-shared/application/cas-d-utilisation/paiement-use-cases.js';
+import { createSuccessResponse, createErrorResponse, HttpStatusCode } from 'dr-house-shared/application/dto/api-response.js';
 import { PaiementRepository } from '../../repositories/paiement-repository.js';
 
 export function createPaiementRoutes() {
