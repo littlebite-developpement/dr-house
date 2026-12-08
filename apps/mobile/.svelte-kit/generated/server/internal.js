@@ -26,7 +26,7 @@ export const options = {
 		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <link rel=\"icon\" href=\"" + assets + "/favicon.png\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"default\" />\n    <title>Tauri + SvelteKit + Typescript App</title>\n    <script>\n      // Set theme before first paint to avoid a flash of the wrong theme.\n      try {\n        var stored = localStorage.getItem('dr-house-theme');\n        var theme =\n          stored ||\n          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');\n        if (theme === 'dark') document.documentElement.dataset.theme = 'dark';\n        var meta = document.querySelector('meta[name=\"theme-color\"]');\n        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1c1c1e' : '#ffffff');\n      } catch (e) {}\n    </script>\n    " + head + "\n  </head>\n  <body data-sveltekit-preload-data=\"hover\">\n    <div style=\"display: contents\">" + body + "</div>\n  </body>\n</html>\n",
 		error
 	},
-	version_hash: "86di1p"
+	version_hash: "1u2nk8j"
 };
 
 export async function get_hooks() {
