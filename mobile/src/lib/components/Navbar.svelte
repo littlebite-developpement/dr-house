@@ -16,7 +16,7 @@
 	const ITEMS: Item[] = [
 		{ key: 'home', label: 'Accueil', href: '/', Icon: House },
 		{ key: 'messages', label: 'Messages', href: '/messages', Icon: MessageCircle },
-		{ key: 'routine', label: 'Routine', href: '/patient', Icon: HandHeart },
+		{ key: 'routine', label: 'Routine', href: '/routine', Icon: HandHeart },
 		{ key: 'medical', label: 'Hôpitaux', href: '/medical', Icon: Hospital },
 		{ key: 'profile', label: 'Profil', href: '/profile', Icon: CircleUserRound }
 	];
@@ -25,7 +25,7 @@
 	   deep links and back/forward keep the highlight honest */
 	const keyForPath = (path: string): string => {
 		if (path.startsWith('/messages')) return 'messages';
-		if (path.startsWith('/patient')) return 'routine';
+		if (path.startsWith('/routine')) return 'routine';
 		if (path.startsWith('/medical')) return 'medical';
 		if (path.startsWith('/profile')) return 'profile';
 		return 'home';
