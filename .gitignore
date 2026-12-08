@@ -63,3 +63,5 @@ mobile/.env.*
 mobile/!.env.example
 mobile/vite.config.js.timestamp-*
 mobile/vite.config.ts.timestamp-*
+apps/desktop/build/
+apps/mobile/build/
