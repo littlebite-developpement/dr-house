@@ -10,7 +10,7 @@
 	}: {
 		tasks: Task[];
 		onAdd?: () => void;
-		onSelectTask?: (task: Task) => void;
+		onSelectTask?: (task: Task | "addTask") => void;
 	} = $props();
 
 </script>
@@ -20,7 +20,7 @@
 		<h2 class="text-xl font-semibold text-primary">Tâches</h2>
 		<button
 			type="button"
-			onclick={onAdd}
+			onclick={() => onSelectTask?.("addTask")}
 			class="flex items-center gap-1 rounded-full bg-primary/20 px-3.5 py-1.5 text-sm font-medium text-primary transition active:scale-95 cursor-pointer hover:shadow-md hover:-translate-y-0.5"
 		>
 			<Plus size={14} strokeWidth={2.5} />
