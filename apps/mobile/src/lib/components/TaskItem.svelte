@@ -17,7 +17,7 @@
 
 <Row
     chevron={false}
-	className="flex items-center gap-2 justify-start p-1 rounded-2xl"
+	className="flex items-center gap-2 justify-start p-1.5"
 	onclick={() => onclick?.()}>
 	<span
 		class="h-full aspect-square flex items-center justify-center shrink-0 place-items-center rounded-2xl bg-base-content/15 text-base-content/70"

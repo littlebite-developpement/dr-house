@@ -8,15 +8,16 @@
     "packages/*"
   ],
   "scripts": {
+    "install:backend": "bun install --filter dr-house-backend",
+    "install:desktop": "bun install --filter dr-house-desktop",
+    "install:mobile": "bun install --filter dr-house-mobile",
     "dev:desktop": "bun run --filter dr-house-desktop tauri dev",
     "dev:mobile": "bun run --filter dr-house-mobile tauri dev",
     "dev:mobile:android": "bun run --filter dr-house-mobile tauri android dev",
     "dev:backend": "bun run --filter dr-house-backend dev",
     "build:desktop": "bun run --filter dr-house-desktop tauri build",
     "build:mobile": "bun run --filter dr-house-mobile tauri build",
-    "install:backend": "bun install --filter dr-house-backend",
-    "install:desktop": "bun install --filter dr-house-desktop",
-    "install:mobile": "bun install --filter dr-house-mobile"
+    "build:backend": "bun run --filter dr-house-backend build"
   },
   "devDependencies": {
     "cpy-cli": "^5.0.0",

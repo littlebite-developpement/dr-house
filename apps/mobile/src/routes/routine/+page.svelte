@@ -13,7 +13,7 @@
 	import NotebookPen from 'lucide-svelte/icons/notebook-pen';
 	import QuickAction from '$lib/components/QuickAction.svelte';
     import Hello from '$lib/components/sheets/Hello.svelte';
-    import type { Snippet, SvelteComponent } from 'svelte';
+    import AddTask from '$lib/components/sheets/AddTask.svelte';
 
 	let slide = $state(0);
 	let tasks = $state<Task[]>(routineTasks.map((task) => ({ ...task })));
@@ -39,10 +39,16 @@
 	}
 
 	let taskSheetOpen = $state(false);
-	let selectedTask = $state<Task | null>(null);
+	let selectedTask = $state<Task | null | "addTask">(null);
 
-	function openTaskSheet(task: Task) {
-		selectedTask = task;
+	function openTaskSheet(task: Task | "addTask") {
+		switch (task) {
+		  case "addTask":
+			selectedTask = "addTask";
+			break;
+		  default:
+			selectedTask = task as Task;
+		}
 		taskSheetOpen = true;
 	}
 
@@ -79,7 +85,7 @@
 
 	<div class="h-px w-full bg-base-content/10"></div>
 
-	<TasksSection {tasks} onAdd={addTask} onSelectTask={openTaskSheet} />
+	<TasksSection {tasks} onSelectTask={openTaskSheet} />
 </Page>
 
 <SheetX open={sheetFlagx} onClose={closeSheetX} >
@@ -91,7 +97,9 @@
 </SheetX>
 
 <SheetY open={taskSheetOpen} onClose={closeTaskSheet}>
-	{#if selectedTask}
+	{#if selectedTask !== null && selectedTask !== "addTask"}
 		<TaskDetails task={selectedTask} onToggleDone={toggleTask} />
+	{:else if selectedTask === "addTask"}
+		<AddTask />
 	{/if}
 </SheetY>
