@@ -1,8 +1,10 @@
-import type { Utilisateur } from "$lib/domaine";
 import type { LoginRequest, LoginResponse, RegisterRequest } from "dr-house-shared/application/dto/auth-dto.js";
 import type { UserService } from "$lib/domaine/service/user.service";
+import type { Fetch } from "$lib/utils/fetch";
 
 class UserUseCase implements UserService {
+  constructor() {}
+
   async login(data: LoginRequest): Promise<LoginResponse | string> {
     //todo
   }
@@ -11,7 +13,7 @@ class UserUseCase implements UserService {
     // todo
   }
 
-  logout(): void {
+  async logout(): Promise<void> {
     // todo
   }
 }
