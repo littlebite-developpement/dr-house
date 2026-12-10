@@ -2,18 +2,21 @@ import type { LoginRequest, LoginResponse, RegisterRequest } from "dr-house-shar
 import type { UserService } from "$lib/domaine/service/user.service";
 import type { Fetch } from "$lib/utils/fetch";
 
-class UserUseCase implements UserService {
+export class UserUseCase implements UserService {
   constructor(private readonly fetch: Fetch) {}
 
   async login(data: LoginRequest): Promise<LoginResponse | string> {
-    //todo
+    // TODO: POST /user/login
+    throw new Error('Non implémenté');
   }
 
   async register(data: RegisterRequest): Promise<LoginResponse | string> {
-    // todo
+    // TODO: POST /user/subscribe
+    throw new Error('Non implémenté');
   }
 
   async logout(): Promise<void> {
-    // todo
+    // TODO: POST /user/logout
+    throw new Error('Non implémenté');
   }
 }
