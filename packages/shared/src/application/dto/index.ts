@@ -7,6 +7,7 @@ export * from './consultation-dto.js';
 export * from './ordonnance-dto.js';
 export * from './paiement-dto.js';
 export * from './rappel-dto.js';
+export * from './tache-dto.js';
 export * from './hopital-dto.js';
 export * from './pharmacie-dto.js';
 export * from './examen-dto.js';

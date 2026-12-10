@@ -10,4 +10,5 @@ export * from './patient';
 export * from './utilisateur';
 export * from './hopital';
 export * from './rappel-prise';
+export * from './tache';
 export * from './enums';

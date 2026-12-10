@@ -6,6 +6,7 @@ export * from './consultation-use-cases.js';
 export * from './ordonnance-use-cases.js';
 export * from './paiement-use-cases.js';
 export * from './rappel-use-cases.js';
+export * from './tache-use-cases.js';
 export * from './hopital-use-cases.js';
 export * from './pharmacie-use-cases.js';
 export * from './examen-use-cases.js';

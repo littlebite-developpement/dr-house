@@ -11,6 +11,7 @@ import { ordonnances, lignesOrdonnance } from './ordonnance.js';
 import { examens } from './examen.js';
 import { pharmacies } from './pharmacie.js';
 import { rappelsPrise } from './rappel-prise.js';
+import { taches } from './tache.js';
 import { paiements } from './paiement.js';
 
 export const utilisateursRelations = relations(utilisateurs, ({ one }) => ({
@@ -51,6 +52,7 @@ export const patientsRelations = relations(patients, ({ one, many }) => ({
   consultations: many(consultations),
   ordonnances: many(ordonnances),
   rappelsPrise: many(rappelsPrise),
+  taches: many(taches),
 }));
 
 export const hopitauxRelations = relations(hopitaux, ({ many }) => ({
@@ -161,6 +163,13 @@ export const rappelsPriseRelations = relations(rappelsPrise, ({ one }) => ({
   ligneOrdonnance: one(lignesOrdonnance, {
     fields: [rappelsPrise.ligneOrdonnanceId],
     references: [lignesOrdonnance.id],
+  }),
+}));
+
+export const tachesRelations = relations(taches, ({ one }) => ({
+  patient: one(patients, {
+    fields: [taches.patientId],
+    references: [patients.id],
   }),
 }));
 

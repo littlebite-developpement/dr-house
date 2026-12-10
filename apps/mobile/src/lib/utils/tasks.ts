@@ -1,21 +1,51 @@
 import Apple from 'lucide-svelte/icons/apple';
 import Dumbbell from 'lucide-svelte/icons/dumbbell';
-import GlassWater from 'lucide-svelte/icons/glass-water';
-import Pill from 'lucide-svelte/icons/pill';
 
 /** One entry of the "Tâches" list on the patient/routine screen. */
+export enum TaskCategory {
+		Sport = 'sport',
+		Nutrition = 'nutrition',
+		Traitement = 'traitement',
+		Soins = 'soins',
+		Autre = 'autre'
+}
+
+export enum TaskImportance {
+		Obligatoire = 'obligatoire',
+		Recommande = 'recommande',
+		Optionnel = 'optionnel'
+}
+
+export enum JourSemaine {
+		Lundi = 'lundi',
+		Mardi = 'mardi',
+		Mercredi = 'mercredi',
+		Jeudi = 'jeudi',
+		Vendredi = 'vendredi',
+		Samedi = 'samedi',
+		Dimanche = 'dimanche'
+}
+
+export type Recurrence =
+		| { frequence: 'unique' }
+		| { frequence: 'quotidien' }
+		| { frequence: 'hebdomadaire'; jours: JourSemaine[] }
+		| { frequence: 'intervalle'; toutes: number; unite: 'jour' | 'semaine' | 'mois' };
+
 export type Task = {
 	id: string;
+	sourceId: string;
 	title: string;
 	subtitle?: string;
-	done?: boolean;
+	categories: TaskCategory;
+	importance: TaskImportance;
+	done: boolean;
+	dateDebut: Date;        // commencement
+	echeance?: Date;        // dernier jour pour le faire
+	heureCible?: string;    // ex '08:00'
+	repetition: Recurrence;
 	/** Glyph shown in the square thumbnail. */
 	Icon?: typeof Dumbbell;
 };
 
-export const routineTasks: Task[] = [
-	{ id: 't1', title: 'Marche 30 min', subtitle: 'Sport · 18:00', Icon: Dumbbell },
-	{ id: 't2', title: 'Boire 1,5 L', subtitle: 'Hydratation · toute la journée', Icon: GlassWater },
-	{ id: 't3', title: 'Metformine', subtitle: 'Traitement · 08:00', Icon: Pill },
-	{ id: 't4', title: 'Petit-déjeuner équilibré', subtitle: 'Nutrition · 07:30', Icon: Apple }
-];
+export const routineTasks: Task[] = [];

@@ -11,6 +11,7 @@ export * from './ordonnance.js';
 export * from './examen.js';
 export * from './pharmacie.js';
 export * from './rappel-prise.js';
+export * from './tache.js';
 export * from './paiement.js';
 export * from './relations.js';
 export * from './auth.js';
