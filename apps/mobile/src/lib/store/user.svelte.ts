@@ -1,19 +1,13 @@
-import type { LoginRequest, LoginResponse, RegisterRequest } from "dr-house-shared/application/dto/auth-dto.js";
-import type { UserService } from "$lib/domaine/service/user.service";
-import type { Fetch } from "$lib/utils/fetch";
+import { type Utilisateur } from "$lib/domaine";
 
-class UserUseCase implements UserService {
-  constructor() {}
+export class UserState {
+  private _user = $state<Utilisateur | null>(null);
 
-  async login(data: LoginRequest): Promise<LoginResponse | string> {
-    //todo
+  get user(): Utilisateur | null {
+    return this._user;
   }
 
-  async register(data: RegisterRequest): Promise<LoginResponse | string> {
-    // todo
-  }
-
-  async logout(): Promise<void> {
-    // todo
+  set user(user: Utilisateur | null) {
+    this._user = user;
   }
 }

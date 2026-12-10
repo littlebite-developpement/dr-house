@@ -11,4 +11,5 @@ export * from './ordonnance-repository.js';
 export * from './examen-repository.js';
 export * from './pharmacie-repository.js';
 export * from './rappel-prise-repository.js';
+export * from './tache-repository.js';
 export * from './paiement-repository.js';
