@@ -36,6 +36,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@tauri-apps/plugin-store": "~2",
     "dr-house-shared": "workspace:*"
   }
 }
