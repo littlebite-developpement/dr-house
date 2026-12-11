@@ -15,6 +15,11 @@ export class UserUseCase implements UserService {
     throw new Error('Non implémenté');
   }
 
+  async refreshToken(): Promise<LoginResponse | string> {
+    // TODO: POST /user/refresh
+    throw new Error('Non implémenté');
+  }
+
   async logout(): Promise<void> {
     // TODO: POST /user/logout
     throw new Error('Non implémenté');

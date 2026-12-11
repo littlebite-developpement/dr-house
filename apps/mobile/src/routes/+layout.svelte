@@ -5,20 +5,22 @@
 	import Sun from 'lucide-svelte/icons/sun';
 	import { LoaderCircle } from 'lucide-svelte';
 	import Navbar from '#lib/components/Navbar.svelte';
+	import { settingsStore } from '#lib/states/settings.svelte.ts';
 
 	let { children } = $props();
 
-	let dark = $state(false);
 	/* real header height (safe-area included) is published as a CSS variable
 	   so overlays such as Sheet can stop right below it */
 	let headerHeight = $state(0);
 
+	const dark = $derived(settingsStore.resolvedTheme === 'dark');
+
+	$effect(() => {
+		settingsStore.init();
+	});
+
 	function toggleTheme() {
-		dark = !dark;
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-		try {
-			localStorage.setItem('dr-house-theme', dark ? 'dark' : 'light');
-		} catch {}
+		settingsStore.setTheme(dark ? 'light' : 'dark');
 	}
 </script>
 

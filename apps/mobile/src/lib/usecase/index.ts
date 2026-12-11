@@ -8,3 +8,6 @@ export * from './examen.useCase';
 export * from './consultation.useCase';
 export * from './dossierMedical.useCase';
 export * from './paiement.useCase';
+export * from './hopital.useCase';
+export * from './pharmacie.useCase';
+export * from './medicament.useCase';

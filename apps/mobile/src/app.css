@@ -46,6 +46,20 @@ body {
 	height: 100%;
 }
 
+/* ── préférences d'accessibilité (paramètres de l'app) ─────────── */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+	scroll-behavior: auto !important;
+}
+
+html[data-text-size='large'] {
+	font-size: 112.5%;
+}
+
 
 @plugin "daisyui/theme" {
   name: "light";

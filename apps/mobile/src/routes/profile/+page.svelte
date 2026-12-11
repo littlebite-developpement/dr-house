@@ -2,7 +2,10 @@
 	import Page from '#lib/components/Page.svelte';
 	import SheetX from '#lib/components/SheetX.svelte';
 	import Row from '#lib/components/Row.svelte';
-	import AcountSheet from '#lib/components/sheets/AcountSheet.svelte'
+	import AcountSheet from '#lib/components/sheets/profile/AcountSheet.svelte'
+	import PersonalSheet from '#lib/components/sheets/profile/PersonalSheet.svelte'
+	import AppSettings from '#lib/components/sheets/profile/AppSettings.svelte'
+	import AppUsage from '#lib/components/sheets/profile/AppUsage.svelte'
 
 	// À remplacer par les vraies données lors du branchement
 	const utilisateur = {
@@ -34,9 +37,9 @@
 
 	const menu = [
 		{ label: 'compte', title: 'Compte', onClick: openSheet, component:  AcountSheet },
-		{ label: 'infos', title: 'Information personnelle', onClick: openSheet, component: AcountSheet },
-		{ label: 'setting', title: "Paramètre de l'application", onClick: openSheet, component: AcountSheet },
-		{ label: 'usage', title: "Conditions d'utilisateur", onClick: openSheet, component: AcountSheet }
+		{ label: 'infos', title: 'Information personnelle', onClick: openSheet, component: PersonalSheet },
+		{ label: 'setting', title: "Paramètre de l'application", onClick: openSheet, component: AppSettings },
+		{ label: 'usage', title: "Conditions d'utilisateur", onClick: openSheet, component: AppUsage }
 	];
 </script>
 
@@ -87,6 +90,9 @@
 
 		<!-- Sheet Compte -->
 		<SheetX open={sideXFlag} onClose={closeSheet}>
+            {#snippet header()}
+                <h2 class="font-semibold text-xl">{sideRoute}</h2>
+            {/snippet}
 		    {#each menu as item (item.label) }
 				{#if item.label === sideRoute}
 					<item.component close={closeSheet} />
