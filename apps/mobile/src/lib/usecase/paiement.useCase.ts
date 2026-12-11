@@ -6,8 +6,8 @@ import type {
 	PaginatedResult,
 	PaginationParams,
 } from 'dr-house-shared/domaine/repositories/types.js';
-import type { PaiementService } from '$lib/domaine/service/paiement.service';
-import type { Fetch } from '$lib/utils/fetch';
+import type { PaiementService } from '#lib/domaine/service/paiement.service.ts';
+import type { Fetch } from '#lib/utils/fetch.ts';
 
 type PaiementUseCaseContract = Pick<
 	PaiementService,

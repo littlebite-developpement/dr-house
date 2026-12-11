@@ -7,7 +7,7 @@ import type {
 	PaginatedResult,
 	PaginationParams,
 } from 'dr-house-shared/domaine/repositories/types.js';
-import type { Fetch } from '$lib/utils/fetch';
+import type { Fetch } from '#lib/utils/fetch.ts';
 
 export interface TacheService {
 	getTache(id: string): Promise<TacheResponse | string>;

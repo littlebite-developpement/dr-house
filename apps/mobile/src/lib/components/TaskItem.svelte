@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Circle from 'lucide-svelte/icons/circle';
-	import type { Task } from '$lib/utils/tasks';
-	import Row from '$lib/components/Row.svelte'
-	import { cn } from '$lib/utils/cn';
+	import type { Task } from '#lib/utils/tasks.ts';
+	import Row from '#lib/components/Row.svelte'
+	import { cn } from '#lib/utils/cn.ts';
 
 	let {
 		task,

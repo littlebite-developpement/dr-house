@@ -3,8 +3,8 @@ import type {
 	PaginatedResult,
 	PaginationParams,
 } from 'dr-house-shared/domaine/repositories/types.js';
-import type { OrdonnanceService } from '$lib/domaine/service/ordonnance.service';
-import type { Fetch } from '$lib/utils/fetch';
+import type { OrdonnanceService } from '#lib/domaine/service/ordonnance.service.ts';
+import type { Fetch } from '#lib/utils/fetch.ts';
 
 type OrdonnanceUseCaseContract = Pick<
 	OrdonnanceService,

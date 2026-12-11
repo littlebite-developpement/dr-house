@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { tick, untrack } from 'svelte';
 	import { ArrowLeft, SendHorizontal } from 'lucide-svelte';
-	import { chatStore } from '$lib/store/chat.svelte';
+	import { chatStore } from '#lib/states/chat.svelte.ts';
 
 	const slugId = $derived(page.params.slug ?? '');
 	const currentDiscussion = $derived(chatStore.discussions.find((d) => d.id === slugId));

@@ -1,9 +1,8 @@
 <script lang="ts">
-	import Page from '$lib/components/Page.svelte';
-	import SheetX from '$lib/components/SheetX.svelte';
-	import SquarePen from 'lucide-svelte/icons/square-pen';
-	import Row from '$lib/components/Row.svelte';
-	import AcountSheet from '$lib/components/sheets/AcountSheet.svelte'
+	import Page from '#lib/components/Page.svelte';
+	import SheetX from '#lib/components/SheetX.svelte';
+	import Row from '#lib/components/Row.svelte';
+	import AcountSheet from '#lib/components/sheets/AcountSheet.svelte'
 
 	// À remplacer par les vraies données lors du branchement
 	const utilisateur = {
