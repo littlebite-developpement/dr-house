@@ -56,7 +56,7 @@ apps/mobile/.DS_Store
 apps/mobile/node_modules
 apps/mobile/src-tauri/gen
 apps/mobile/build/
-apps/mobile/.svelte-kit/
+apps/mobile/.svelte-kit/*
 apps/mobile/package/
 apps/mobile/.env
 apps/mobile/.env.*
