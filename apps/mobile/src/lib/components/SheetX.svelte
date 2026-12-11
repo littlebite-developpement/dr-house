@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { ChevronLeft } from 'lucide-svelte';
+	import { LogOut } from 'lucide-svelte';
 	import { pushState } from '$app/navigation';
 	import { cn } from '#lib/utils/cn.ts';
 
@@ -162,25 +162,24 @@
 			<div
 				class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"
 				style="touch-action: pan-y; transform: translateX({dragOffset}px); transition: {pageTransition}"
-				in:fly={{ x: pageWidth || -300, duration: 320, easing: cubicOut }}
-				out:fly={{ x: pageWidth || -300, duration: 220, easing: cubicInOut }}
+				in:fly={{ x: pageWidth || 300, duration: 320, easing: cubicOut }}
+				out:fly={{ x: pageWidth || 300, duration: 220, easing: cubicInOut }}
 				onpointerdown={handleDragStart}
 				role="presentation"
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
-							<button
-								class="btn btn-sm btn-primary btn-soft"
-								onclick={() => { onClose() }}
-								aria-label="Retour"
-							>
-								<ChevronLeft />
-								<span>Fermer</span>
-							</button>
 						    {#if header }
 								<div>
 						            {@render header()}
 						        </div>
 							{/if}
+							<button
+								class="btn btn-square btn-circle bg-base-content/50 shadow-lg"
+								onclick={() => { onClose() }}
+								aria-label="Retour"
+							>
+								<LogOut class={`text-base-200`} />
+							</button>
 						</header>
 				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
 					{@render children?.()}

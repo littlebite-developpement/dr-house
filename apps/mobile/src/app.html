@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%sveltekit.assets%/favicon.png" />
@@ -9,13 +9,27 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Tauri + SvelteKit + Typescript App</title>
     <script>
-      // Set theme before first paint to avoid a flash of the wrong theme.
+      // Applique les préférences avant le premier rendu (évite un flash de thème).
       try {
-        var stored = localStorage.getItem('dr-house-theme');
+        var storedTheme = localStorage.getItem('dr-house-theme');
         var theme =
-          stored ||
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+          storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+
+        var storedMotion = localStorage.getItem('dr-house-reduce-motion');
+        var reduceMotion =
+          storedMotion === null
+            ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            : storedMotion === 'true';
+        document.documentElement.dataset.reduceMotion = reduceMotion ? 'true' : 'false';
+
+        var textSize = localStorage.getItem('dr-house-text-size');
+        if (textSize === 'large') document.documentElement.dataset.textSize = 'large';
+
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#1c1c1e' : '#ffffff');
       } catch (e) {}
