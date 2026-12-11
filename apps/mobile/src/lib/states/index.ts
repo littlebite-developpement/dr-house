@@ -7,3 +7,7 @@ export * from './examen.svelte.js';
 export * from './consultation.svelte.js';
 export * from './dossierMedical.svelte.js';
 export * from './paiement.svelte.js';
+export * from './hopital.svelte.js';
+export * from './pharmacie.svelte.js';
+export * from './medicament.svelte.js';
+export * from './settings.svelte.js';

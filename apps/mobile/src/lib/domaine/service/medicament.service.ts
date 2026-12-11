@@ -12,7 +12,4 @@ export interface MedicamentService {
   getMedicament(id: string): Promise<MedicamentResponse | string>;
   getByNom(nom: string): Promise<MedicamentResponse | string>;
   getMedicaments(params?: PaginationParams): Promise<PaginatedResult<MedicamentResponse> | string>;
-  creer(data: CreateMedicamentRequest): Promise<MedicamentResponse | string>;
-  modifier(id: string, data: UpdateMedicamentRequest): Promise<MedicamentResponse | string>;
-  supprimer(id: string): Promise<void | string>;
 }
