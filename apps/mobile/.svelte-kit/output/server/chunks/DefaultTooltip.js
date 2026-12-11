@@ -1,361 +1,359 @@
-import { u as attributes, v as clsx, d as attr_class, h as attr_style, f as escape_html, w as bind_props, a as spread_props, e as ensure_array_like, g as derived } from "./root.js";
-import { Q as format, E as asAny, g as getChartContext, ai as Tooltip, aj as TooltipItem, ak as TooltipList, s as sum, al as isSinglePointMode, o as accessor, am as chartDataArray, an as isEqualValue } from "./_page.js";
-import { clsx as clsx$1 } from "clsx";
+import { Ht as escape_html, Nt as clsx$1, a as bind_props, c as ensure_array_like, m as spread_props, n as attr_style, o as derived, r as attributes, t as attr_class } from "./server.js";
+import { B as TooltipList, Dt as format, H as asAny, Rt as sum, U as isSinglePointMode, V as TooltipItem, _t as isEqualValue, gt as chartDataArray, ht as accessor, pt as getChartContext, z as Tooltip } from "./ActivityChart.js";
+import { clsx } from "clsx";
+// ../../node_modules/.bun/layerchart@2.15.0+0bd1a945eeae763b/node_modules/layerchart/dist/components/tooltip/TooltipHeader.svelte
 function TooltipHeader($$renderer, $$props) {
-  $$renderer.component(($$renderer2) => {
-    let {
-      ref: refProp = void 0,
-      colorRef: colorRefProp = void 0,
-      value,
-      format: format$1,
-      color,
-      classes = { root: "", color: "" },
-      props = { root: {}, color: {} },
-      class: className,
-      children,
-      $$slots,
-      $$events,
-      ...restProps
-    } = $$props;
-    $$renderer2.push(`<div${attributes(
-      {
-        class: clsx(clsx$1("lc-tooltip-header", classes.root, props.root?.class, className)),
-        ...restProps
-      },
-      "svelte-qvhfbk"
-    )}>`);
-    if (color) {
-      $$renderer2.push(`<!--[0--><div${attr_class(clsx(clsx$1("lc-tooltip-header-color", classes.color)), "svelte-qvhfbk")}${attr_style("", { "--color": color })}></div>`);
-    } else {
-      $$renderer2.push("<!--[-1-->");
-    }
-    $$renderer2.push(`<!--]--> `);
-    if (children) {
-      $$renderer2.push("<!--[0-->");
-      children?.($$renderer2);
-      $$renderer2.push(`<!---->`);
-    } else {
-      $$renderer2.push(`<!--[-1-->${escape_html(format$1 ? format(value, asAny(format$1)) : value)}`);
-    }
-    $$renderer2.push(`<!--]--></div>`);
-    bind_props($$props, { ref: refProp, colorRef: colorRefProp });
-  });
+	$$renderer.component(($$renderer) => {
+		let { ref: refProp = void 0, colorRef: colorRefProp = void 0, value, format: format$1, color, classes = {
+			root: "",
+			color: ""
+		}, props = {
+			root: {},
+			color: {}
+		}, class: className, children, $$slots, $$events, ...restProps } = $$props;
+		$$renderer.push(`<div${attributes({
+			class: clsx$1(clsx("lc-tooltip-header", classes.root, props.root?.class, className)),
+			...restProps
+		}, "svelte-qvhfbk")}>`);
+		if (color) $$renderer.push(`<!--[0--><div${attr_class(clsx$1(clsx("lc-tooltip-header-color", classes.color)), "svelte-qvhfbk")}${attr_style("", { "--color": color })}></div>`);
+		else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--> `);
+		if (children) {
+			$$renderer.push("<!--[0-->");
+			children?.($$renderer);
+			$$renderer.push(`<!---->`);
+		} else $$renderer.push(`<!--[-1-->${escape_html(format$1 ? format(value, asAny(format$1)) : value)}`);
+		$$renderer.push(`<!--]--></div>`);
+		bind_props($$props, {
+			ref: refProp,
+			colorRef: colorRefProp
+		});
+	});
 }
+// ../../node_modules/.bun/layerchart@2.15.0+0bd1a945eeae763b/node_modules/layerchart/dist/components/tooltip/TooltipSeparator.svelte
 function TooltipSeparator($$renderer, $$props) {
-  $$renderer.component(($$renderer2) => {
-    let {
-      ref: refProp = void 0,
-      class: className,
-      children,
-      $$slots,
-      $$events,
-      ...restProps
-    } = $$props;
-    $$renderer2.push(`<div${attributes(
-      {
-        class: clsx(clsx$1("lc-tooltip-separator", className)),
-        ...restProps
-      },
-      "svelte-1nja9vs"
-    )}>`);
-    children?.($$renderer2);
-    $$renderer2.push(`<!----></div>`);
-    bind_props($$props, { ref: refProp });
-  });
+	$$renderer.component(($$renderer) => {
+		let { ref: refProp = void 0, class: className, children, $$slots, $$events, ...restProps } = $$props;
+		$$renderer.push(`<div${attributes({
+			class: clsx$1(clsx("lc-tooltip-separator", className)),
+			...restProps
+		}, "svelte-1nja9vs")}>`);
+		children?.($$renderer);
+		$$renderer.push(`<!----></div>`);
+		bind_props($$props, { ref: refProp });
+	});
 }
+// ../../node_modules/.bun/layerchart@2.15.0+0bd1a945eeae763b/node_modules/layerchart/dist/components/charts/DefaultTooltip.svelte
 function DefaultTooltip($$renderer, $$props) {
-  $$renderer.component(($$renderer2) => {
-    const Tooltip$1 = { Root: Tooltip, Header: TooltipHeader, List: TooltipList, Item: TooltipItem, Separator: TooltipSeparator };
-    let { tooltipProps, canHaveTotal = false } = $$props;
-    const context = getChartContext();
-    const visibleSeries = derived(() => context.tooltip.series.filter((s) => s.visible));
-    function bandData(data) {
-      if (context.facetBand) {
-        return context.facet.panels.find((panel) => panel.has(data))?.data ?? [data];
-      }
-      const banded = context.props.x1 != null ? context.x : context.props.y1 != null ? context.y : context.cKey(data) != null ? context.valueAxis === "y" ? context.x : context.y : null;
-      if (!banded) return [data];
-      const value = banded(data);
-      const source = context.facet.enabled ? context.facet.panels.find((panel) => panel.has(data))?.data ?? chartDataArray(context.data) : chartDataArray(context.data);
-      return source.filter((d) => isEqualValue(banded(d), value));
-    }
-    function seriesFor(data) {
-      const d = bandData(data);
-      if (d.length > 1 && context.series.isDefaultSeries) {
-        const value = context.valueAxis === "y" ? context.y : context.x;
-        const subBand = context.facetBand ? context.valueAxis === "y" ? context.x : context.y : context.props.x1 != null ? context.x1 : context.props.y1 != null ? context.y1 : context.c;
-        return d.map((row, i) => ({
-          // The sub-band alone doesn't identify a row when `c` names layers stacked within it —
-          // `x1="basket"` with `c="fruit"` puts several fruit in each basket.  Only the `{#each}`
-          // key; what's shown comes from `label` / `value` / `color`.
-          key: [subBand(row), context.cKey(row) ?? i].join("\0"),
-          // The rows are sub-bands rather than series — hovering one highlights the `c` category
-          // it carries, when the legend names those, and nothing otherwise
-          seriesKey: context.cKey(row) ?? null,
-          // The category when `c` names one — it's what the colour and the legend already say, and
-          // what the equivalent `series` chart lists.  The sub-band otherwise.
-          label: context.cKey(row) ?? subBand(row),
-          value: value(row),
-          color: context.cChannel ? context.cGet(row) : void 0
-        }));
-      }
-      const series = d.length === 1 && data === context.tooltip.data ? visibleSeries() : visibleSeries().map((s) => {
-        const config = s.config;
-        const valueAcc = accessor(config?.value ?? (config?.data ? context.props.y ?? context.props.x : config?.key));
-        const match = d.find((row) => valueAcc(row) != null);
-        return { ...s, value: match != null ? valueAcc(match) : void 0 };
-      });
-      return series.filter((s) => s.value != null).map((s) => ({
-        key: s.key,
-        seriesKey: s.key,
-        label: s.label,
-        value: s.value,
-        color: s.color
-      }));
-    }
-    const singlePointMode = derived(() => isSinglePointMode(context.tooltip.mode));
-    const activeSeries = derived(() => singlePointMode() ? context.tooltip.series.find((s) => s.key === context.tooltip.data?.seriesKey) ?? context.tooltip.series[0] : null);
-    function headerLabelFor(data) {
-      if (!data) return void 0;
-      if (context.facetBand) {
-        return context.facet.tooltipLabel(data);
-      }
-      return context.valueAxis === "y" ? context.x(data) : context.y(data);
-    }
-    function facetLabelFor(data) {
-      if (!data || context.facetBand || !context.facet.enabled) return void 0;
-      return context.facet.tooltipLabel(data);
-    }
-    function facetHeaderLabelFor(data) {
-      const facetLabel = facetLabelFor(data);
-      return facetLabel != null ? `${facetLabel} · ${format(headerLabelFor(data), tooltipProps?.header?.format)}` : void 0;
-    }
-    function isSeriesItemHighlighted(seriesKey) {
-      return seriesKey ? context.series.isHighlighted(seriesKey, true) : void 0;
-    }
-    function activeKey(data) {
-      return context.cKey(data) ?? activeSeries()?.key ?? null;
-    }
-    {
-      let children = function($$renderer3, { data }) {
-        if (singlePointMode()) {
-          $$renderer3.push("<!--[0-->");
-          if (activeSeries() && activeSeries().key !== "default") {
-            $$renderer3.push("<!--[0-->");
-            if (Tooltip$1.Header) {
-              $$renderer3.push("<!--[-->");
-              Tooltip$1.Header($$renderer3, spread_props([
-                {
-                  value: activeSeries().label ?? activeSeries().key,
-                  color: activeSeries().color
-                },
-                tooltipProps?.header
-              ]));
-              $$renderer3.push("<!--]-->");
-            } else {
-              $$renderer3.push("<!--[!-->");
-              $$renderer3.push("<!--]-->");
-            }
-          } else {
-            $$renderer3.push("<!--[-1-->");
-          }
-          $$renderer3.push(`<!--]--> `);
-          if (Tooltip$1.List) {
-            $$renderer3.push("<!--[-->");
-            Tooltip$1.List($$renderer3, spread_props([
-              tooltipProps?.list,
-              {
-                children: ($$renderer4) => {
-                  if (Tooltip$1.Item) {
-                    $$renderer4.push("<!--[-->");
-                    Tooltip$1.Item($$renderer4, spread_props([
-                      {
-                        label: typeof context.config.x === "string" ? context.config.x : "x",
-                        value: context.x(data),
-                        "data-highlighted": isSeriesItemHighlighted(activeKey(data)),
-                        format,
-                        onpointerenter: () => context.series.highlightKey = activeKey(data),
-                        onpointerleave: () => context.series.highlightKey = null
-                      },
-                      tooltipProps?.item
-                    ]));
-                    $$renderer4.push("<!--]-->");
-                  } else {
-                    $$renderer4.push("<!--[!-->");
-                    $$renderer4.push("<!--]-->");
-                  }
-                  $$renderer4.push(` `);
-                  if (Tooltip$1.Item) {
-                    $$renderer4.push("<!--[-->");
-                    Tooltip$1.Item($$renderer4, spread_props([
-                      {
-                        label: typeof context.config.y === "string" ? context.config.y : "y",
-                        value: context.y(data),
-                        "data-highlighted": isSeriesItemHighlighted(activeKey(data)),
-                        format,
-                        onpointerenter: () => context.series.highlightKey = activeKey(data),
-                        onpointerleave: () => context.series.highlightKey = null
-                      },
-                      tooltipProps?.item
-                    ]));
-                    $$renderer4.push("<!--]-->");
-                  } else {
-                    $$renderer4.push("<!--[!-->");
-                    $$renderer4.push("<!--]-->");
-                  }
-                  $$renderer4.push(` `);
-                  if (context.config.r) {
-                    $$renderer4.push("<!--[0-->");
-                    if (Tooltip$1.Item) {
-                      $$renderer4.push("<!--[-->");
-                      Tooltip$1.Item($$renderer4, spread_props([
-                        {
-                          label: typeof context.config.r === "string" ? context.config.r : "r",
-                          value: context.r(data),
-                          "data-highlighted": isSeriesItemHighlighted(activeKey(data)),
-                          format,
-                          onpointerenter: () => context.series.highlightKey = activeKey(data),
-                          onpointerleave: () => context.series.highlightKey = null
-                        },
-                        tooltipProps?.item
-                      ]));
-                      $$renderer4.push("<!--]-->");
-                    } else {
-                      $$renderer4.push("<!--[!-->");
-                      $$renderer4.push("<!--]-->");
-                    }
-                  } else {
-                    $$renderer4.push("<!--[-1-->");
-                  }
-                  $$renderer4.push(`<!--]-->`);
-                },
-                $$slots: { default: true }
-              }
-            ]));
-            $$renderer3.push("<!--]-->");
-          } else {
-            $$renderer3.push("<!--[!-->");
-            $$renderer3.push("<!--]-->");
-          }
-        } else {
-          $$renderer3.push("<!--[-1-->");
-          const facetHeaderLabel = facetHeaderLabelFor(data);
-          if (facetHeaderLabel != null) {
-            $$renderer3.push("<!--[0-->");
-            if (Tooltip$1.Header) {
-              $$renderer3.push("<!--[-->");
-              Tooltip$1.Header($$renderer3, spread_props([
-                tooltipProps?.header,
-                { value: facetHeaderLabel, format: void 0 }
-              ]));
-              $$renderer3.push("<!--]-->");
-            } else {
-              $$renderer3.push("<!--[!-->");
-              $$renderer3.push("<!--]-->");
-            }
-          } else {
-            $$renderer3.push("<!--[-1-->");
-            if (Tooltip$1.Header) {
-              $$renderer3.push("<!--[-->");
-              Tooltip$1.Header($$renderer3, spread_props([
-                { value: headerLabelFor(data), format },
-                tooltipProps?.header
-              ]));
-              $$renderer3.push("<!--]-->");
-            } else {
-              $$renderer3.push("<!--[!-->");
-              $$renderer3.push("<!--]-->");
-            }
-          }
-          $$renderer3.push(`<!--]--> `);
-          if (Tooltip$1.List) {
-            $$renderer3.push("<!--[-->");
-            Tooltip$1.List($$renderer3, spread_props([
-              tooltipProps?.list,
-              {
-                children: ($$renderer4) => {
-                  $$renderer4.push(`<!--[-->`);
-                  const each_array = ensure_array_like(seriesFor(data));
-                  for (let i = 0, $$length = each_array.length; i < $$length; i++) {
-                    let s = each_array[i];
-                    if (Tooltip$1.Item) {
-                      $$renderer4.push("<!--[-->");
-                      Tooltip$1.Item($$renderer4, spread_props([
-                        {
-                          seriesKey: s.seriesKey ?? void 0,
-                          label: s.label,
-                          value: s.value,
-                          color: s.color,
-                          format,
-                          valueAlign: "right"
-                        },
-                        tooltipProps?.item
-                      ]));
-                      $$renderer4.push("<!--]-->");
-                    } else {
-                      $$renderer4.push("<!--[!-->");
-                      $$renderer4.push("<!--]-->");
-                    }
-                  }
-                  $$renderer4.push(`<!--]--> `);
-                  if (canHaveTotal && seriesFor(data).length > 1 && !tooltipProps?.hideTotal) {
-                    $$renderer4.push("<!--[0-->");
-                    if (Tooltip$1.Separator) {
-                      $$renderer4.push("<!--[-->");
-                      Tooltip$1.Separator($$renderer4, spread_props([tooltipProps?.separator, { children: void 0 }]));
-                      $$renderer4.push("<!--]-->");
-                    } else {
-                      $$renderer4.push("<!--[!-->");
-                      $$renderer4.push("<!--]-->");
-                    }
-                    $$renderer4.push(` `);
-                    if (Tooltip$1.Item) {
-                      $$renderer4.push("<!--[-->");
-                      Tooltip$1.Item($$renderer4, spread_props([
-                        {
-                          label: "total",
-                          value: sum(seriesFor(data), (s) => s.value ?? 0),
-                          format: "integer",
-                          valueAlign: "right"
-                        },
-                        tooltipProps?.item
-                      ]));
-                      $$renderer4.push("<!--]-->");
-                    } else {
-                      $$renderer4.push("<!--[!-->");
-                      $$renderer4.push("<!--]-->");
-                    }
-                  } else {
-                    $$renderer4.push("<!--[-1-->");
-                  }
-                  $$renderer4.push(`<!--]-->`);
-                },
-                $$slots: { default: true }
-              }
-            ]));
-            $$renderer3.push("<!--]-->");
-          } else {
-            $$renderer3.push("<!--[!-->");
-            $$renderer3.push("<!--]-->");
-          }
-        }
-        $$renderer3.push(`<!--]-->`);
-      };
-      if (Tooltip$1.Root) {
-        $$renderer2.push("<!--[-->");
-        Tooltip$1.Root($$renderer2, spread_props([
-          { context },
-          tooltipProps?.root,
-          { children, $$slots: { default: true } }
-        ]));
-        $$renderer2.push("<!--]-->");
-      } else {
-        $$renderer2.push("<!--[!-->");
-        $$renderer2.push("<!--]-->");
-      }
-    }
-  });
+	$$renderer.component(($$renderer) => {
+		const Tooltip$1 = {
+			Root: Tooltip,
+			Header: TooltipHeader,
+			List: TooltipList,
+			Item: TooltipItem,
+			Separator: TooltipSeparator
+		};
+		let { tooltipProps, canHaveTotal = false } = $$props;
+		const context = getChartContext();
+		/**
+		* One row of the tooltip's list.  `seriesKey` is the series it highlights on hover, or `null`
+		* when the item is a sub-band of the data rather than a series.
+		*/
+		const visibleSeries = derived(() => context.tooltip.series.filter((s) => s.visible));
+		/**
+		* The rows the hovered band covers.
+		*
+		* Data-driven sub-bands (`x1` / `y1`) split one band across a row each, holding only that
+		* sub-band's series — so the band's values live across the rows rather than in the single one
+		* the pointer resolved to, and a tooltip for the band has to read all of them.
+		*
+		* A facet panel groups the same way, with the scale inside it as the sub-band, so its rows are
+		* read back off the panel instead of matched on a value.
+		*/
+		function bandData(data) {
+			if (context.facetBand) return context.facet.panels.find((panel) => panel.has(data))?.data ?? [data];
+			const banded = context.props.x1 != null ? context.x : context.props.y1 != null ? context.y : context.cKey(data) != null ? context.valueAxis === "y" ? context.x : context.y : null;
+			if (!banded) return [data];
+			const value = banded(data);
+			return (context.facet.enabled ? context.facet.panels.find((panel) => panel.has(data))?.data ?? chartDataArray(context.data) : chartDataArray(context.data)).filter((d) => isEqualValue(banded(d), value));
+		}
+		/**
+		* The series values for the row being shown.
+		*
+		* `Tooltip.Root facetAll` renders one tooltip per facet panel, each for a *different* row, so
+		* the values resolved for the hovered row can't be reused — they're re-read with the same
+		* accessor rule `TooltipContext` uses.
+		*/
+		function seriesFor(data) {
+			const d = bandData(data);
+			if (d.length > 1 && context.series.isDefaultSeries) {
+				const value = context.valueAxis === "y" ? context.y : context.x;
+				const subBand = context.facetBand ? context.valueAxis === "y" ? context.x : context.y : context.props.x1 != null ? context.x1 : context.props.y1 != null ? context.y1 : context.c;
+				return d.map((row, i) => ({
+					key: [subBand(row), context.cKey(row) ?? i].join("\0"),
+					seriesKey: context.cKey(row) ?? null,
+					label: context.cKey(row) ?? subBand(row),
+					value: value(row),
+					color: context.cChannel ? context.cGet(row) : void 0
+				}));
+			}
+			return (d.length === 1 && data === context.tooltip.data ? visibleSeries() : visibleSeries().map((s) => {
+				const config = s.config;
+				const valueAcc = accessor(config?.value ?? (config?.data ? context.props.y ?? context.props.x : config?.key));
+				const match = d.find((row) => valueAcc(row) != null);
+				return {
+					...s,
+					value: match != null ? valueAcc(match) : void 0
+				};
+			})).filter((s) => s.value != null).map((s) => ({
+				key: s.key,
+				seriesKey: s.key,
+				label: s.label,
+				value: s.value,
+				color: s.color
+			}));
+		}
+		const singlePointMode = derived(() => isSinglePointMode(context.tooltip.mode));
+		const activeSeries = derived(() => singlePointMode() ? context.tooltip.series.find((s) => s.key === context.tooltip.data?.seriesKey) ?? context.tooltip.series[0] : null);
+		/**
+		* The header for the row being shown — the x-axis value (or the y-axis one for horizontal and
+		* vertical charts), or the facet when the panel is the band, since the scale inside it labels
+		* the items instead.
+		*
+		* Taken from the row it's passed for the same reason `seriesFor` is: with `facetAll` each panel
+		* shows a *different* row, and a header read off the hovered one would name that panel in all of
+		* them.
+		*/
+		function headerLabelFor(data) {
+			if (!data) return void 0;
+			if (context.facetBand) return context.facet.tooltipLabel(data);
+			return context.valueAxis === "y" ? context.x(data) : context.y(data);
+		}
+		/**
+		* The panel the row sits in, for charts where the panel *isn't* the band.
+		*
+		* The band value alone names a row in every panel — three panels each have a `Torgersen` — so it
+		* only identifies the row once the panel is in front of it.  Empty when the panel is the band,
+		* since the header is already the facet value there.
+		*
+		* What the panel is called is `facet.tooltip`'s to say, so both paths ask it.
+		*/
+		function facetLabelFor(data) {
+			if (!data || context.facetBand || !context.facet.enabled) return void 0;
+			return context.facet.tooltipLabel(data);
+		}
+		/**
+		* The header with its facet in front, formatted here rather than by `Tooltip.Header` — the band
+		* value still needs its own format applied before anything is joined to it, or a date or a
+		* number would land in the header raw.
+		*/
+		function facetHeaderLabelFor(data) {
+			const facetLabel = facetLabelFor(data);
+			return facetLabel != null ? `${facetLabel} · ${format(headerLabelFor(data), tooltipProps?.header?.format)}` : void 0;
+		}
+		function isSeriesItemHighlighted(seriesKey) {
+			return seriesKey ? context.series.isHighlighted(seriesKey, true) : void 0;
+		}
+		/**
+		* What hovering the row's items highlights — its `c` category when the legend names those, and
+		* the series the point belongs to otherwise.
+		*/
+		function activeKey(data) {
+			return context.cKey(data) ?? activeSeries()?.key ?? null;
+		}
+		{
+			function children($$renderer, { data }) {
+				if (singlePointMode()) {
+					$$renderer.push("<!--[0-->");
+					if (activeSeries() && activeSeries().key !== "default") {
+						$$renderer.push("<!--[0-->");
+						if (Tooltip$1.Header) {
+							$$renderer.push("<!--[-->");
+							Tooltip$1.Header($$renderer, spread_props([{
+								value: activeSeries().label ?? activeSeries().key,
+								color: activeSeries().color
+							}, tooltipProps?.header]));
+							$$renderer.push("<!--]-->");
+						} else {
+							$$renderer.push("<!--[!-->");
+							$$renderer.push("<!--]-->");
+						}
+					} else $$renderer.push("<!--[-1-->");
+					$$renderer.push(`<!--]--> `);
+					if (Tooltip$1.List) {
+						$$renderer.push("<!--[-->");
+						Tooltip$1.List($$renderer, spread_props([tooltipProps?.list, {
+							children: ($$renderer) => {
+								if (Tooltip$1.Item) {
+									$$renderer.push("<!--[-->");
+									Tooltip$1.Item($$renderer, spread_props([{
+										label: typeof context.config.x === "string" ? context.config.x : "x",
+										value: context.x(data),
+										"data-highlighted": isSeriesItemHighlighted(activeKey(data)),
+										format,
+										onpointerenter: () => context.series.highlightKey = activeKey(data),
+										onpointerleave: () => context.series.highlightKey = null
+									}, tooltipProps?.item]));
+									$$renderer.push("<!--]-->");
+								} else {
+									$$renderer.push("<!--[!-->");
+									$$renderer.push("<!--]-->");
+								}
+								$$renderer.push(` `);
+								if (Tooltip$1.Item) {
+									$$renderer.push("<!--[-->");
+									Tooltip$1.Item($$renderer, spread_props([{
+										label: typeof context.config.y === "string" ? context.config.y : "y",
+										value: context.y(data),
+										"data-highlighted": isSeriesItemHighlighted(activeKey(data)),
+										format,
+										onpointerenter: () => context.series.highlightKey = activeKey(data),
+										onpointerleave: () => context.series.highlightKey = null
+									}, tooltipProps?.item]));
+									$$renderer.push("<!--]-->");
+								} else {
+									$$renderer.push("<!--[!-->");
+									$$renderer.push("<!--]-->");
+								}
+								$$renderer.push(` `);
+								if (context.config.r) {
+									$$renderer.push("<!--[0-->");
+									if (Tooltip$1.Item) {
+										$$renderer.push("<!--[-->");
+										Tooltip$1.Item($$renderer, spread_props([{
+											label: typeof context.config.r === "string" ? context.config.r : "r",
+											value: context.r(data),
+											"data-highlighted": isSeriesItemHighlighted(activeKey(data)),
+											format,
+											onpointerenter: () => context.series.highlightKey = activeKey(data),
+											onpointerleave: () => context.series.highlightKey = null
+										}, tooltipProps?.item]));
+										$$renderer.push("<!--]-->");
+									} else {
+										$$renderer.push("<!--[!-->");
+										$$renderer.push("<!--]-->");
+									}
+								} else $$renderer.push("<!--[-1-->");
+								$$renderer.push(`<!--]-->`);
+							},
+							$$slots: { default: true }
+						}]));
+						$$renderer.push("<!--]-->");
+					} else {
+						$$renderer.push("<!--[!-->");
+						$$renderer.push("<!--]-->");
+					}
+				} else {
+					$$renderer.push("<!--[-1-->");
+					const facetHeaderLabel = facetHeaderLabelFor(data);
+					if (facetHeaderLabel != null) {
+						$$renderer.push("<!--[0-->");
+						if (Tooltip$1.Header) {
+							$$renderer.push("<!--[-->");
+							Tooltip$1.Header($$renderer, spread_props([tooltipProps?.header, {
+								value: facetHeaderLabel,
+								format: void 0
+							}]));
+							$$renderer.push("<!--]-->");
+						} else {
+							$$renderer.push("<!--[!-->");
+							$$renderer.push("<!--]-->");
+						}
+					} else {
+						$$renderer.push("<!--[-1-->");
+						if (Tooltip$1.Header) {
+							$$renderer.push("<!--[-->");
+							Tooltip$1.Header($$renderer, spread_props([{
+								value: headerLabelFor(data),
+								format
+							}, tooltipProps?.header]));
+							$$renderer.push("<!--]-->");
+						} else {
+							$$renderer.push("<!--[!-->");
+							$$renderer.push("<!--]-->");
+						}
+					}
+					$$renderer.push(`<!--]--> `);
+					if (Tooltip$1.List) {
+						$$renderer.push("<!--[-->");
+						Tooltip$1.List($$renderer, spread_props([tooltipProps?.list, {
+							children: ($$renderer) => {
+								$$renderer.push(`<!--[-->`);
+								const each_array = ensure_array_like(seriesFor(data));
+								for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+									let s = each_array[i];
+									if (Tooltip$1.Item) {
+										$$renderer.push("<!--[-->");
+										Tooltip$1.Item($$renderer, spread_props([{
+											seriesKey: s.seriesKey ?? void 0,
+											label: s.label,
+											value: s.value,
+											color: s.color,
+											format,
+											valueAlign: "right"
+										}, tooltipProps?.item]));
+										$$renderer.push("<!--]-->");
+									} else {
+										$$renderer.push("<!--[!-->");
+										$$renderer.push("<!--]-->");
+									}
+								}
+								$$renderer.push(`<!--]--> `);
+								if (canHaveTotal && seriesFor(data).length > 1 && !tooltipProps?.hideTotal) {
+									$$renderer.push("<!--[0-->");
+									if (Tooltip$1.Separator) {
+										$$renderer.push("<!--[-->");
+										Tooltip$1.Separator($$renderer, spread_props([tooltipProps?.separator, { children: void 0 }]));
+										$$renderer.push("<!--]-->");
+									} else {
+										$$renderer.push("<!--[!-->");
+										$$renderer.push("<!--]-->");
+									}
+									$$renderer.push(` `);
+									if (Tooltip$1.Item) {
+										$$renderer.push("<!--[-->");
+										Tooltip$1.Item($$renderer, spread_props([{
+											label: "total",
+											value: sum(seriesFor(data), (s) => s.value ?? 0),
+											format: "integer",
+											valueAlign: "right"
+										}, tooltipProps?.item]));
+										$$renderer.push("<!--]-->");
+									} else {
+										$$renderer.push("<!--[!-->");
+										$$renderer.push("<!--]-->");
+									}
+								} else $$renderer.push("<!--[-1-->");
+								$$renderer.push(`<!--]-->`);
+							},
+							$$slots: { default: true }
+						}]));
+						$$renderer.push("<!--]-->");
+					} else {
+						$$renderer.push("<!--[!-->");
+						$$renderer.push("<!--]-->");
+					}
+				}
+				$$renderer.push(`<!--]-->`);
+			}
+			if (Tooltip$1.Root) {
+				$$renderer.push("<!--[-->");
+				Tooltip$1.Root($$renderer, spread_props([
+					{ context },
+					tooltipProps?.root,
+					{
+						children,
+						$$slots: { default: true }
+					}
+				]));
+				$$renderer.push("<!--]-->");
+			} else {
+				$$renderer.push("<!--[!-->");
+				$$renderer.push("<!--]-->");
+			}
+		}
+	});
 }
-export {
-  DefaultTooltip as default
-};
+export { DefaultTooltip as default };
+
+//# sourceMappingURL=DefaultTooltip.js.map

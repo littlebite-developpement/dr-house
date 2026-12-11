@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { createUserRoutes } from "./infrastructure/http/routes/auth-routes";
-import { createConsultationRoutes, createDossierMedicalRoutes, createExamenRoutes, createHopitalRoutes, createMedecinRoutes, createMedicamentRoutes, createOrdonnanceRoutes, createPaiementRoutes, createPatientRoutes, createPharmacieRoutes, createRendezVousRoutes } from "./infrastructure/http";
+import { createConsultationRoutes, createDossierMedicalRoutes, createExamenRoutes, createHopitalRoutes, createMedecinRoutes, createMedicamentRoutes, createOrdonnanceRoutes, createPaiementRoutes, createPatientRoutes, createPharmacieRoutes, createRendezVousRoutes, createTacheRoutes } from "./infrastructure/http";
 
 const app = new Hono();
 
@@ -23,6 +23,7 @@ app.route("/paiement", createPaiementRoutes());
 app.route("/patient", createPatientRoutes());
 app.route("/pharmacie", createPharmacieRoutes())
 app.route("/rdv", createRendezVousRoutes());
+app.route("/tache", createTacheRoutes());
 app.route("/user", createUserRoutes());
 
 const port = process.env.PORT ?? 3000;

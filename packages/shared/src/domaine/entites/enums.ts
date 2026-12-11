@@ -40,3 +40,40 @@ export enum StatutPaiement {
   ECHOUE = 'ECHOUE',
   REMBOURSE = 'REMBOURSE',
 }
+
+export enum CategorieTache {
+  SPORT = 'sport',
+  NUTRITION = 'nutrition',
+  TRAITEMENT = 'traitement',
+  SOINS = 'soins',
+  AUTRE = 'autre',
+}
+
+export enum ImportanceTache {
+  OBLIGATOIRE = 'obligatoire',
+  RECOMMANDE = 'recommande',
+  OPTIONNEL = 'optionnel',
+}
+
+export enum FrequenceTache {
+  UNIQUE = 'unique',
+  QUOTIDIEN = 'quotidien',
+  HEBDOMADAIRE = 'hebdomadaire',
+  INTERVALLE = 'intervalle',
+}
+
+export enum UniteIntervalle {
+  JOUR = 'jour',
+  SEMAINE = 'semaine',
+  MOIS = 'mois',
+}
+
+export enum JourSemaine {
+  LUNDI = 'lundi',
+  MARDI = 'mardi',
+  MERCREDI = 'mercredi',
+  JEUDI = 'jeudi',
+  VENDREDI = 'vendredi',
+  SAMEDI = 'samedi',
+  DIMANCHE = 'dimanche',
+}

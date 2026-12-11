@@ -1,10 +1,10 @@
 <script lang="ts">
-	import RoutineBanner from '$lib/components/RoutineBanner.svelte';
-	import Page from '$lib/components/Page.svelte';
-	import SheetY from '$lib/components/SheetY.svelte';
-	import SheetX from '$lib/components/SheetX.svelte';
-	import Row from '$lib/components/Row.svelte';
-	import Hello from '$lib/components/sheets/Hello.svelte';
+	import RoutineBanner from '#lib/components/RoutineBanner.svelte';
+	import Page from '#lib/components/Page.svelte';
+	import SheetY from '#lib/components/SheetY.svelte';
+	import SheetX from '#lib/components/SheetX.svelte';
+	import Row from '#lib/components/Row.svelte';
+	import Hello from '#lib/components/sheets/Hello.svelte';
 
 	const raccourcis = [
 		{
