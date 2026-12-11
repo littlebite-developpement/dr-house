@@ -65,3 +65,4 @@ apps/mobile/vite.config.js.timestamp-*
 apps/mobile/vite.config.ts.timestamp-*
 apps/desktop/build/
 apps/mobile/build/
+/.kilo/
