@@ -1,9 +1,8 @@
 <script lang="ts">
-	import Page from '$lib/components/Page.svelte';
-	import SheetX from '$lib/components/SheetX.svelte';
-	import SquarePen from 'lucide-svelte/icons/square-pen';
-	import Row from '$lib/components/Row.svelte';
-	import AcountSheet from '$lib/components/sheets/AcountSheet.svelte'
+	import Page from '#lib/components/Page.svelte';
+	import SheetX from '#lib/components/SheetX.svelte';
+	import Row from '#lib/components/Row.svelte';
+	import AcountSheet from '#lib/components/sheets/AcountSheet.svelte'
 
 	// À remplacer par les vraies données lors du branchement
 	const utilisateur = {
@@ -43,13 +42,6 @@
 
 <Page title="Profil" maxWidth="md" padding="md" bottomNav={true}>
 	<section class="flex min-h-full flex-col pt-2 gap-8">
-		<!-- Bouton modifier -->
-		<div class="flex items-center justify-between">
-			<h1 class="text-2xl font-bold">Profile</h1>
-			<button type="button" class="btn btn-ghost btn-circle btn-sm" aria-label="Modifier le profil">
-				<SquarePen class="size-6" />
-			</button>
-		</div>
 
 		<!-- Identité -->
 		<header class="mt-2 flex flex-col gap-4 items-center text-center">
@@ -73,13 +65,14 @@
 			<p class="text-base text-base-content/70">{utilisateur.email}</p>
 			<p class="text-base text-base-content/70">{utilisateur.location}</p>
 		</div>
-		<!-- Bio -->
+		<!-- Bio
 		<div
 		contenteditable="true"
 			class="flex min-h-28  w-full items-start justify-start rounded-xl bg-base-200 border border-base-300 p-2 text-md"
 		>
 			{utilisateur.bio?.trim() ? utilisateur.bio : 'Bios'}
 		</div>
+		-->
 		</header>
 
 

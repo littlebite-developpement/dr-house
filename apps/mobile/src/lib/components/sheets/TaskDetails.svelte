@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Circle from 'lucide-svelte/icons/circle';
-	import type { Task } from '$lib/utils/tasks';
+	import type { Task } from '#lib/utils/tasks.ts';
 
 	let {
 		task,

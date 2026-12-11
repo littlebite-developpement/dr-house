@@ -6,6 +6,7 @@ export * from './consultation-routes.js';
 export * from './ordonnance-routes.js';
 export * from './paiement-routes.js';
 export * from './rappel-routes.js';
+export * from './tache-routes.js';
 export * from './hopital-routes.js';
 export * from './pharmacie-routes.js';
 export * from './examen-routes.js';

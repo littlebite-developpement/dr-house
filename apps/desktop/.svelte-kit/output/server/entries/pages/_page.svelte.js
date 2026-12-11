@@ -1,4 +1,4 @@
-import { m as escape_html, p as attr } from "../../chunks/server.js";
+import { a as escape_html, i as attr } from "../../chunks/server.js";
 import "@tauri-apps/api/core";
 // src/routes/+page.svelte
 function _page($$renderer, $$props) {
@@ -7,3 +7,5 @@ function _page($$renderer, $$props) {
 	});
 }
 export { _page as default };
+
+//# sourceMappingURL=_page.svelte.js.map

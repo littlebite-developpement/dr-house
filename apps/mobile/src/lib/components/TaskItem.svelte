@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Circle from 'lucide-svelte/icons/circle';
-	import type { Task } from '$lib/utils/tasks';
-	import Row from '$lib/components/Row.svelte'
-	import { cn } from '$lib/utils/cn';
+	import type { Task } from '#lib/utils/tasks.ts';
+	import Row from '#lib/components/Row.svelte'
+	import { cn } from '#lib/utils/cn.ts';
 
 	let {
 		task,
@@ -17,7 +17,7 @@
 
 <Row
     chevron={false}
-	className="flex items-center gap-2 justify-start p-1 rounded-2xl"
+	className="flex items-center gap-2 justify-start p-1.5"
 	onclick={() => onclick?.()}>
 	<span
 		class="h-full aspect-square flex items-center justify-center shrink-0 place-items-center rounded-2xl bg-base-content/15 text-base-content/70"
