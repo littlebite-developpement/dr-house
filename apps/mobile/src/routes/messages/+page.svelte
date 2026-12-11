@@ -1,7 +1,7 @@
 <script lang="ts">
 	import MessageCircle from 'lucide-svelte/icons/message-circle';
-	import Discussion from '$lib/components/Discussion.svelte';
-	import Page from '$lib/components/Page.svelte'
+	import Discussion from '#lib/components/Discussion.svelte';
+	import Page from '#lib/components/Page.svelte'
 </script>
 
 <Page >

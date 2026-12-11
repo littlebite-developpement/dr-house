@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Plus from 'lucide-svelte/icons/plus';
 	import TaskItem from './TaskItem.svelte';
-	import type { Task } from '$lib/utils/tasks';
+	import type { Task } from '#lib/utils/tasks.ts';
 
 	let {
 		tasks,

@@ -39,7 +39,6 @@
  */
 declare module '$env/static/private' {
 	export const SHELL: string;
-	export const npm_command: string;
 	export const WINDOWID: string;
 	export const QT_ACCESSIBILITY: string;
 	export const COLORTERM: string;
@@ -56,8 +55,8 @@ declare module '$env/static/private' {
 	export const DESKTOP_SESSION: string;
 	export const XDG_SEAT: string;
 	export const PWD: string;
-	export const XDG_SESSION_DESKTOP: string;
 	export const LOGNAME: string;
+	export const XDG_SESSION_DESKTOP: string;
 	export const QT_QPA_PLATFORMTHEME: string;
 	export const XDG_SESSION_TYPE: string;
 	export const GPG_AGENT_INFO: string;
@@ -81,7 +80,6 @@ declare module '$env/static/private' {
 	export const DISPLAY: string;
 	export const npm_lifecycle_event: string;
 	export const SHLVL: string;
-	export const TAURI_CLI_VERBOSITY: string;
 	export const LC_MESSAGES: string;
 	export const XDG_VTNR: string;
 	export const XDG_SESSION_ID: string;
@@ -190,7 +188,6 @@ declare module '$env/static/public' {
 declare module '$env/dynamic/private' {
 	export const env: {
 		SHELL: string;
-		npm_command: string;
 		WINDOWID: string;
 		QT_ACCESSIBILITY: string;
 		COLORTERM: string;
@@ -207,8 +204,8 @@ declare module '$env/dynamic/private' {
 		DESKTOP_SESSION: string;
 		XDG_SEAT: string;
 		PWD: string;
-		XDG_SESSION_DESKTOP: string;
 		LOGNAME: string;
+		XDG_SESSION_DESKTOP: string;
 		QT_QPA_PLATFORMTHEME: string;
 		XDG_SESSION_TYPE: string;
 		GPG_AGENT_INFO: string;
@@ -232,7 +229,6 @@ declare module '$env/dynamic/private' {
 		DISPLAY: string;
 		npm_lifecycle_event: string;
 		SHLVL: string;
-		TAURI_CLI_VERBOSITY: string;
 		LC_MESSAGES: string;
 		XDG_VTNR: string;
 		XDG_SESSION_ID: string;

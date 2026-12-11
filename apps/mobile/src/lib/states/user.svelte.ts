@@ -1,4 +1,4 @@
-import { type Utilisateur } from "$lib/domaine";
+import { type Utilisateur } from "#lib/domaine";
 import type { PatientResponse } from "dr-house-shared/application/dto/patient-dto.js";
 
 export class UserStore {

@@ -3,8 +3,8 @@ import type {
 	PaginatedResult,
 	PaginationParams,
 } from 'dr-house-shared/domaine/repositories/types.js';
-import type { RappelPriseService } from '$lib/domaine/service/rappel.service';
-import type { Fetch } from '$lib/utils/fetch';
+import type { RappelPriseService } from '#lib/domaine/service/rappel.service.ts';
+import type { Fetch } from '#lib/utils/fetch.ts';
 
 type RappelUseCaseContract = Pick<
 	RappelPriseService,

@@ -1,19 +1,17 @@
 <script lang="ts">
-	import ClipboardList from 'lucide-svelte/icons/clipboard-list';
-	import QuickActions from '$lib/components/QuickActions.svelte';
-	import RoutineBanner from '$lib/components/RoutineBanner.svelte';
-	import TasksSection from '$lib/components/TasksSection.svelte';
-	import TaskDetails from '$lib/components/sheets/TaskDetails.svelte';
-	import Page from '$lib/components/Page.svelte';
-	import SheetX from '$lib/components/SheetX.svelte';
-	import SheetY from '$lib/components/SheetY.svelte';
-	import { routineTasks, type Task } from '$lib/utils/tasks';
+	import RoutineBanner from '#lib/components/RoutineBanner.svelte';
+	import TasksSection from '#lib/components/TasksSection.svelte';
+	import TaskDetails from '#lib/components/sheets/TaskDetails.svelte';
+	import Page from '#lib/components/Page.svelte';
+	import SheetX from '#lib/components/SheetX.svelte';
+	import SheetY from '#lib/components/SheetY.svelte';
+	import { routineTasks, type Task } from '#lib/utils/tasks.ts';
 	import Apple from 'lucide-svelte/icons/apple';
 	import Dumbbell from 'lucide-svelte/icons/dumbbell';
 	import NotebookPen from 'lucide-svelte/icons/notebook-pen';
-	import QuickAction from '$lib/components/QuickAction.svelte';
-    import Hello from '$lib/components/sheets/Hello.svelte';
-    import AddTask from '$lib/components/sheets/AddTask.svelte';
+	import QuickAction from '#lib/components/QuickAction.svelte';
+    import Hello from '#lib/components/sheets/Hello.svelte';
+    import AddTask from '#lib/components/sheets/AddTask.svelte';
 
 	let slide = $state(0);
 	let tasks = $state<Task[]>(routineTasks.map((task) => ({ ...task })));
@@ -27,15 +25,6 @@
 	function closeSheetX() {
 		sheetFlagx = false;
 		activeKeyx = null;
-	}
-
-	function addTask() {
-		tasks.push({
-			id: crypto.randomUUID(),
-			title: 'Nouvelle tâche',
-			subtitle: 'À planifier',
-			Icon: ClipboardList
-		});
 	}
 
 	let taskSheetOpen = $state(false);

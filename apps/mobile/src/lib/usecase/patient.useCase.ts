@@ -1,6 +1,6 @@
 import type { PatientResponse, UpdatePatientRequest } from 'dr-house-shared/application/dto/patient-dto.js';
-import type { PatientService } from '$lib/domaine/service/patient.service';
-import type { Fetch } from '$lib/utils/fetch';
+import type { PatientService } from '#lib/domaine/service/patient.service.ts';
+import type { Fetch } from '#lib/utils/fetch.ts';
 
 type PatientUseCaseContract = Pick<PatientService, 'getPatient' | 'modifier'>;
 

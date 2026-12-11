@@ -5,7 +5,7 @@
 	import { cubicInOut, cubicOut } from 'svelte/easing';
 	import { ChevronLeft } from 'lucide-svelte';
 	import { pushState } from '$app/navigation';
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '#lib/utils/cn.ts';
 
 	let {
 		open = false,

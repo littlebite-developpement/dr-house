@@ -1,93 +1,8 @@
-import { Ct as noop, m as escape_html, s as getContext } from "../../chunks/server.js";
-import { r as index_server_exports } from "../../chunks/internal2.js";
-import "../../chunks/exports.js";
-import "../../chunks/internal.js";
-import "@sveltejs/kit/internal/server";
-import { O as noop$1 } from "../../chunks/shared.js";
-import "@sveltejs/kit/internal";
-var PRELOAD_PRIORITIES = {
-	tap: 1,
-	hover: 2,
-	viewport: 3,
-	eager: 4,
-	off: -1,
-	false: -1
-};
-({ ...PRELOAD_PRIORITIES }), PRELOAD_PRIORITIES.hover;
-var updated_listener = { v: noop$1 };
-var updated;
-var is_legacy = noop.toString().includes("$$") || /function \w+\(\) \{\}/.test(noop.toString());
-var placeholder_url = "a:";
-if (is_legacy) {
-	new URL(placeholder_url);
-	updated = { current: false };
-} else {
-	new class Page {
-		data = {};
-		form = null;
-		error = null;
-		params = {};
-		route = { id: null };
-		state = {};
-		status = -1;
-		url = new URL(placeholder_url);
-	}();
-	new class Navigating {
-		current = null;
-	}();
-	updated = new class Updated {
-		current = false;
-	}();
-	updated_listener.v = () => updated.current = true;
-}
-// ../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/client/client.js
-/** @import { RemoteFunctionDataNode, ServerNodesResponse, ServerRedirectNode } from 'types' */
-/** @import { CacheEntry } from './remote-functions/cache.svelte.js' */
-/** @import { Query } from './remote-functions/query/instance.svelte.js' */
-/** @import { LiveQuery } from './remote-functions/query-live/instance.svelte.js' */
-var { onMount, tick } = index_server_exports;
-// ../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/state/server.js
+import { a as escape_html, r as getContext } from "../../chunks/server.js";
+// ../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/state/server.js
 function context() {
 	return getContext("__request__");
 }
-// ../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/state/index.js
-/**
-* A read-only reactive object with information about the current page, serving several use cases:
-* - retrieving the combined `data` of all pages/layouts anywhere in your component tree (also see [loading data](https://svelte.dev/docs/kit/load))
-* - retrieving the current value of the `form` prop anywhere in your component tree (also see [form actions](https://svelte.dev/docs/kit/form-actions))
-* - retrieving the page state that was set through `goto`, `pushState` or `replaceState` (also see [goto](https://svelte.dev/docs/kit/$app-navigation#goto) and [shallow routing](https://svelte.dev/docs/kit/shallow-routing))
-* - retrieving metadata such as the URL you're on, the current route and its parameters, and whether or not there was an error
-*
-* ```svelte
-* <!--- file: +layout.svelte --->
-* <script>
-* 	import { page } from '$app/state';
-* <\/script>
-*
-* <p>Currently at {page.url.pathname}</p>
-*
-* {#if page.error}
-* 	<span class="red">Problem detected</span>
-* {:else}
-* 	<span class="small">All systems operational</span>
-* {/if}
-* ```
-*
-* Changes to `page` are available exclusively with runes. (The legacy reactivity syntax will not reflect any changes)
-*
-* ```svelte
-* <!--- file: +page.svelte --->
-* <script>
-* 	import { page } from '$app/state';
-* 	const id = $derived(page.params.id); // This will correctly update id for usage on this page
-* 	$: badId = page.params.id; // Do not use; will never update after initial load
-* <\/script>
-* ```
-*
-* On the server, values can only be read during rendering (in other words _not_ in e.g. `load` functions). In the browser, the values can be read at any time.
-*
-* @type {import('@sveltejs/kit').Page}
-*/
 var page = {
 	get data() {
 		return context().page.data;
@@ -104,6 +19,9 @@ var page = {
 	get route() {
 		return context().page.route;
 	},
+	get shallow() {
+		return context().page.shallow;
+	},
 	get state() {
 		return context().page.state;
 	},
@@ -114,10 +32,12 @@ var page = {
 		return context().page.url;
 	}
 };
-// ../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte
-function Error$1($$renderer, $$props) {
+// ../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/error.svelte
+function Error($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		$$renderer.push(`<h1>${escape_html(page.status)}</h1> <p>${escape_html(page.error?.message)}</p>`);
 	});
 }
-export { Error$1 as default };
+export { Error as default };
+
+//# sourceMappingURL=error.svelte.js.map

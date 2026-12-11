@@ -1,100 +1,78 @@
 {
-  "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+  "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
     "file": "remote-entry.js",
     "name": "remote-entry",
-    "src": "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "src": "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
     "isEntry": true,
     "imports": [
-      "_shared.js",
-      "_utils.js",
       "_internal.js"
     ]
   },
-  "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte": {
+  "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/error.svelte": {
     "file": "entries/fallbacks/error.svelte.js",
     "name": "entries/fallbacks/error.svelte",
-    "src": "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte",
+    "src": "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/error.svelte",
     "isEntry": true,
     "imports": [
-      "_server.js",
-      "_internal2.js",
-      "_exports.js",
-      "_internal.js",
-      "_shared.js"
+      "_server.js"
     ]
   },
-  "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/layout.svelte": {
+  "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/layout.svelte": {
     "file": "entries/fallbacks/layout.svelte.js",
     "name": "entries/fallbacks/layout.svelte",
-    "src": "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/layout.svelte",
+    "src": "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/components/layout.svelte",
     "isEntry": true,
     "imports": [
       "_server.js"
     ]
   },
-  "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+  "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/index.js": {
     "file": "index.js",
     "name": "index",
-    "src": "../../node_modules/.bun/@sveltejs+kit@2.70.4+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "src": "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/index.js",
     "isEntry": true,
     "imports": [
-      "_rolldown-runtime.js",
-      "_shared.js",
-      "_internal.js",
-      "_utils.js",
-      "_exports.js",
-      "_internal2.js",
-      "virtual:__sveltekit/env"
+      "_internal.js"
+    ],
+    "dynamicImports": [
+      "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/instance.js"
     ]
   },
-  ".svelte-kit/generated/server/internal.js": {
-    "file": "internal.js",
-    "name": "internal",
-    "src": ".svelte-kit/generated/server/internal.js",
-    "isEntry": true,
+  "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/instance.js": {
+    "file": "chunks/instance.js",
+    "name": "instance",
+    "src": "../../node_modules/.bun/@sveltejs+kit@3.5.2+777b7683257e6b3c/node_modules/@sveltejs/kit/src/runtime/server/instance.js",
+    "isDynamicEntry": true,
     "imports": [
       "_internal.js",
-      "_internal2.js"
-    ]
-  },
-  "_exports.js": {
-    "file": "chunks/exports.js",
-    "name": "exports",
-    "imports": [
+      "_uneval.js",
+      ".svelte-kit/generated/build/env/config.js",
       "_server.js"
     ]
+  },
+  ".svelte-kit/generated/build/env/config.js": {
+    "file": "env.js",
+    "name": "env",
+    "src": ".svelte-kit/generated/build/env/config.js",
+    "isEntry": true
   },
   "_internal.js": {
     "file": "chunks/internal.js",
-    "name": "internal"
-  },
-  "_internal2.js": {
-    "file": "chunks/internal2.js",
     "name": "internal",
     "imports": [
-      "_rolldown-runtime.js",
-      "_server.js",
-      "_internal.js"
+      "_uneval.js"
     ]
-  },
-  "_rolldown-runtime.js": {
-    "file": "chunks/rolldown-runtime.js",
-    "name": "rolldown-runtime"
   },
   "_server.js": {
     "file": "chunks/server.js",
-    "name": "server"
-  },
-  "_shared.js": {
-    "file": "chunks/shared.js",
-    "name": "shared"
-  },
-  "_utils.js": {
-    "file": "chunks/utils.js",
-    "name": "utils",
+    "name": "server",
     "imports": [
-      "_shared.js"
+      "_uneval.js"
     ]
+  },
+  "_uneval.js": {
+    "file": "chunks/uneval.js",
+    "name": "uneval"
   },
   "src/routes/+layout.ts": {
     "file": "entries/pages/_layout.ts.js",
@@ -111,13 +89,7 @@
       "_server.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.hp4y1eOt.css"
+      "_app/immutable/assets/_page.BTRr8EyK.css"
     ]
-  },
-  "virtual:__sveltekit/env": {
-    "file": "env.js",
-    "name": "env",
-    "src": "virtual:__sveltekit/env",
-    "isEntry": true
   }
 }

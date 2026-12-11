@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/public";
+import { env } from "$app/env/public";
 import type { ApiResponse } from "dr-house-shared/application/dto/api-response.js";
 
 export class Fetch {

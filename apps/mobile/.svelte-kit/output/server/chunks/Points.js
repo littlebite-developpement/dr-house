@@ -1,25 +1,24 @@
-import { a as spread_props } from "./root.js";
-import { f as getLayerContext } from "./_page.js";
-import { P as Points_svg, a as Points_canvas, b as Points_html } from "./Points.html.js";
+import { m as spread_props } from "./server.js";
+import { lt as getLayerContext } from "./ActivityChart.js";
+import { n as Points_canvas, r as Points_svg, t as Points_html } from "./Points.html.js";
+// ../../node_modules/.bun/layerchart@2.15.0+0bd1a945eeae763b/node_modules/layerchart/dist/components/Points/Points.svelte
 function Points($$renderer, $$props) {
-  $$renderer.component(($$renderer2) => {
-    const layerCtx = getLayerContext();
-    let { $$slots, $$events, ...props } = $$props;
-    if (layerCtx === "svg") {
-      $$renderer2.push("<!--[0-->");
-      Points_svg($$renderer2, spread_props([props]));
-    } else if (layerCtx === "canvas") {
-      $$renderer2.push("<!--[1-->");
-      Points_canvas($$renderer2, spread_props([props]));
-    } else if (layerCtx === "html") {
-      $$renderer2.push("<!--[2-->");
-      Points_html($$renderer2, spread_props([props]));
-    } else {
-      $$renderer2.push("<!--[-1-->");
-    }
-    $$renderer2.push(`<!--]-->`);
-  });
+	$$renderer.component(($$renderer) => {
+		const layerCtx = getLayerContext();
+		let { $$slots, $$events, ...props } = $$props;
+		if (layerCtx === "svg") {
+			$$renderer.push("<!--[0-->");
+			Points_svg($$renderer, spread_props([props]));
+		} else if (layerCtx === "canvas") {
+			$$renderer.push("<!--[1-->");
+			Points_canvas($$renderer, spread_props([props]));
+		} else if (layerCtx === "html") {
+			$$renderer.push("<!--[2-->");
+			Points_html($$renderer, spread_props([props]));
+		} else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]-->`);
+	});
 }
-export {
-  Points as default
-};
+export { Points as default };
+
+//# sourceMappingURL=Points.js.map

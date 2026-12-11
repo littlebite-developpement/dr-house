@@ -1,7 +1,7 @@
 <script lang="ts">
     import { ChevronRight } from "lucide-svelte";
     import type { Snippet } from "svelte";
-    import { cn } from "$lib/utils/cn";
+    import { cn } from "#lib/utils/cn.ts";
 
     let { children, onclick, className, chevron = true, ...props } : { children: Snippet, onclick: () => void, className?: string, chevron?: boolean } = $props();
 </script>

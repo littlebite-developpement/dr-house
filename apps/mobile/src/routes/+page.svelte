@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Container from '$lib/components/Container.svelte';
-	import ActivityChart from '$lib/components/ActivityChart.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import SheetY from '$lib/components/SheetY.svelte';
-	import SheetX from '$lib/components/SheetX.svelte';
-	import Page from '$lib/components/Page.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import ActivityChart from '#lib/components/ActivityChart.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import SheetY from '#lib/components/SheetY.svelte';
+	import SheetX from '#lib/components/SheetX.svelte';
+	import Page from '#lib/components/Page.svelte';
 	import Activity from 'lucide-svelte/icons/activity';
 	import BedDouble from 'lucide-svelte/icons/bed-double';
 	import CalendarDays from 'lucide-svelte/icons/calendar-days';

@@ -7,8 +7,8 @@ import type {
 	PaginatedResult,
 	PaginationParams,
 } from 'dr-house-shared/domaine/repositories/types.js';
-import type { RendezVousService } from '$lib/domaine/service/rdv.service';
-import type { Fetch } from '$lib/utils/fetch';
+import type { RendezVousService } from '#lib/domaine/service/rdv.service.ts';
+import type { Fetch } from '#lib/utils/fetch.ts';
 
 type RendezVousUseCaseContract = Pick<
 	RendezVousService,
