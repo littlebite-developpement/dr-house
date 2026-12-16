@@ -15,6 +15,7 @@
     "dev:mobile:android": "bun run --filter dr-house-mobile tauri android dev",
     "build:desktop": "bun run --filter dr-house-desktop tauri build",
     "build:mobile": "bun run --filter dr-house-mobile tauri build",
+    "build:mobile:android": "bun run --filter dr-house-mobile tauri android build --apk --target aarch64",
     "dev:backend": "bun run --filter dr-house-backend dev",
     "install:backend": "bun install --filter dr-house-backend",
     "install:desktop": "bun install --filter dr-house-desktop",

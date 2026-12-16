@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Plus, Bot, Stethoscope } from 'lucide-svelte';
+	import { Plus, Bot, Stethoscope } from '@lucide/svelte';
 	import { chatStore } from '$lib/store/chat.svelte';
 	import Chat from '$lib/components/sheets/Chat.svelte'
 	import SheetX from '$lib/components/SheetX.svelte';

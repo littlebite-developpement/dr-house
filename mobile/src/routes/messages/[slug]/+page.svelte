@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { tick, untrack } from 'svelte';
-	import { ArrowLeft, SendHorizontal } from 'lucide-svelte';
+	import { ArrowLeft, SendHorizontal } from '@lucide/svelte';
 	import { chatStore } from '$lib/store/chat.svelte';
 
 	const slugId = $derived(page.params.slug ?? '');

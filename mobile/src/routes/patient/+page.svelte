@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ClipboardList from 'lucide-svelte/icons/clipboard-list';
+	import ClipboardList from '@lucide/svelte/icons/clipboard-list';
 	import QuickActions from '$lib/components/QuickActions.svelte';
 	import RoutineBanner from '$lib/components/RoutineBanner.svelte';
 	import TasksSection from '$lib/components/TasksSection.svelte';

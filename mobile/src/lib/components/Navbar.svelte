@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import CircleUserRound from 'lucide-svelte/icons/circle-user-round';
-	import HandHeart from 'lucide-svelte/icons/hand-heart';
-	import Hospital from 'lucide-svelte/icons/hospital';
-	import House from 'lucide-svelte/icons/house';
-	import MessageCircle from 'lucide-svelte/icons/message-circle';
+	import CircleUserRound from '@lucide/svelte/icons/circle-user-round';
+	import HandHeart from '@lucide/svelte/icons/hand-heart';
+	import Hospital from '@lucide/svelte/icons/hospital';
+	import House from '@lucide/svelte/icons/house';
+	import MessageCircle from '@lucide/svelte/icons/message-circle';
 
 	type Item = {
 		key: string;

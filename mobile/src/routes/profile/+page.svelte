@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Page from '$lib/components/Page.svelte';
 	import SheetX from '$lib/components/SheetX.svelte';
-	import ChevronRight from 'lucide-svelte/icons/chevron-right';
-	import SquarePen from 'lucide-svelte/icons/square-pen';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import SquarePen from '@lucide/svelte/icons/square-pen';
 
 	// À remplacer par les vraies données lors du branchement
 	const utilisateur = {

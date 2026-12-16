@@ -1,7 +1,7 @@
-import Apple from 'lucide-svelte/icons/apple';
-import Dumbbell from 'lucide-svelte/icons/dumbbell';
-import GlassWater from 'lucide-svelte/icons/glass-water';
-import Pill from 'lucide-svelte/icons/pill';
+import Apple from '@lucide/svelte/icons/apple';
+import Dumbbell from '@lucide/svelte/icons/dumbbell';
+import GlassWater from '@lucide/svelte/icons/glass-water';
+import Pill from '@lucide/svelte/icons/pill';
 
 /** One entry of the "Tâches" list on the patient/routine screen. */
 export type Task = {

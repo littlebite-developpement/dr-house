@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
-	import { SendHorizontal } from 'lucide-svelte';
+	import { SendHorizontal } from '@lucide/svelte';
 	import { chatStore } from '$lib/store/chat.svelte';
 
 	const { slugId, inSheet = false } : { slugId: string; inSheet?: boolean } = $props()

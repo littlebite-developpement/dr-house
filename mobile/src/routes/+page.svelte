@@ -5,18 +5,18 @@
 	import SheetY from '$lib/components/SheetY.svelte';
 	import SheetX from '$lib/components/SheetX.svelte';
 	import Page from '$lib/components/Page.svelte';
-	import Activity from 'lucide-svelte/icons/activity';
-	import BedDouble from 'lucide-svelte/icons/bed-double';
-	import CalendarDays from 'lucide-svelte/icons/calendar-days';
-	import ChevronRight from 'lucide-svelte/icons/chevron-right';
-	import Droplet from 'lucide-svelte/icons/droplet';
-	import GlassWater from 'lucide-svelte/icons/glass-water';
-	import HeartPulse from 'lucide-svelte/icons/heart-pulse';
-	import LayoutDashboard from 'lucide-svelte/icons/layout-dashboard';
-	import Pill from 'lucide-svelte/icons/pill';
-	import Scale from 'lucide-svelte/icons/scale';
-	import Square from 'lucide-svelte/icons/square';
-	import Syringe from 'lucide-svelte/icons/syringe';
+	import Activity from '@lucide/svelte/icons/activity';
+	import BedDouble from '@lucide/svelte/icons/bed-double';
+	import CalendarDays from '@lucide/svelte/icons/calendar-days';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import Droplet from '@lucide/svelte/icons/droplet';
+	import GlassWater from '@lucide/svelte/icons/glass-water';
+	import HeartPulse from '@lucide/svelte/icons/heart-pulse';
+	import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
+	import Pill from '@lucide/svelte/icons/pill';
+	import Scale from '@lucide/svelte/icons/scale';
+	import Square from '@lucide/svelte/icons/square';
+	import Syringe from '@lucide/svelte/icons/syringe';
 
 	const daily = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 

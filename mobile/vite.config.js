@@ -20,11 +20,11 @@ const skipLayerchartStyles = {
 export default defineConfig(() => ({
   plugins: [skipLayerchartStyles, tailwindcss(), sveltekit()],
 
-  // lucide-svelte and @humanspeak/svelte-motion ship .svelte files in
+  // @lucide/svelte and @humanspeak/svelte-motion ship .svelte files in
   // node_modules; esbuild can't pre-bundle them (no loader for .svelte),
   // so they must go through the normal plugin pipeline instead.
   optimizeDeps: {
-    exclude: ["lucide-svelte", "@humanspeak/svelte-motion", "layerchart"],
+    exclude: ["@lucide/svelte", "@humanspeak/svelte-motion", "layerchart"],
   },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`

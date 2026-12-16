@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Apple from 'lucide-svelte/icons/apple';
-	import Dumbbell from 'lucide-svelte/icons/dumbbell';
-	import NotebookPen from 'lucide-svelte/icons/notebook-pen';
+	import Apple from '@lucide/svelte/icons/apple';
+	import Dumbbell from '@lucide/svelte/icons/dumbbell';
+	import NotebookPen from '@lucide/svelte/icons/notebook-pen';
 	import QuickAction from './QuickAction.svelte';
 
 	type ActionKey = 'sport' | 'nutrition' | 'routine';
