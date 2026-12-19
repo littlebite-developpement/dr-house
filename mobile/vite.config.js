@@ -14,7 +14,7 @@ const skipLayerchartStyles = {
       return { code: _code };
     }
   },
-} as const;
+};
 
 // https://vite.dev/config/
 export default defineConfig(() => ({
