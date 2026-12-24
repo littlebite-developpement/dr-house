@@ -63,3 +63,25 @@ mobile/.env.*
 mobile/!.env.example
 mobile/vite.config.js.timestamp-*
 mobile/vite.config.ts.timestamp-*
+
+# ========================================
+# APPS - GENERATED FILES
+# ========================================
+
+# SvelteKit
+apps/*/.svelte-kit/
+
+# Rust / Tauri generated files
+apps/*/src-tauri/target/
+apps/*/src-tauri/gen/
+
+# Build outputs
+apps/*/build/
+apps/*/dist/
+
+# Dependencies
+apps/*/node_modules/
+
+# Temporary files
+apps/*/vite.config.js.timestamp-*
+apps/*/vite.config.ts.timestamp-*
