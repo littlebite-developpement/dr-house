@@ -1,0 +1,16 @@
+{
+  "gitignore": true,
+  "excludes": [
+    "apps/desktop/src-tauri/icons/",
+    "apps/mobile/src-tauri/icons/",
+    "apps/mobile/src-tauri/gen/",
+    "apps/desktop/static/favicon.png",
+    "apps/mobile/static/favicon.png",
+    "apps/desktop/static/svelte.svg",
+    "apps/desktop/static/tauri.svg",
+    "apps/desktop/static/vite.svg",
+    "apps/mobile/static/svelte.svg",
+    "apps/mobile/static/tauri.svg",
+    "apps/mobile/static/vite.svg"
+  ]
+}

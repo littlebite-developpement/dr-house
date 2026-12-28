@@ -6,13 +6,13 @@
 	import SheetX from '#lib/components/SheetX.svelte';
 	import SheetY from '#lib/components/SheetY.svelte';
 	import { routineTasks, type Task } from '#lib/utils/tasks.ts';
-import Apple from 'lucide-svelte/icons/apple';
-import Dumbbell from 'lucide-svelte/icons/dumbbell';
-import NotebookPen from 'lucide-svelte/icons/notebook-pen';
-import QuickAction from '#lib/components/QuickAction.svelte';
-    import Hello from '#lib/components/sheets/Hello.svelte';
-    import AddTask from '#lib/components/sheets/AddTask.svelte';
-    import AddTaskForm from '#lib/components/sheets/AddTaskForm.svelte';
+	import Apple from 'lucide-svelte/icons/apple';
+	import Dumbbell from 'lucide-svelte/icons/dumbbell';
+	import NotebookPen from 'lucide-svelte/icons/notebook-pen';
+	import QuickAction from '#lib/components/QuickAction.svelte';
+	import Hello from '#lib/components/sheets/Hello.svelte';
+	import AddTask from '#lib/components/sheets/AddTask.svelte';
+	import AddTaskForm from '#lib/components/sheets/AddTaskForm.svelte';
 
 	let slide = $state(0);
 	let tasks = $state<Task[]>(routineTasks.map((task) => ({ ...task })));
@@ -87,24 +87,24 @@ import QuickAction from '#lib/components/QuickAction.svelte';
 </SheetX>
 
 <SheetY open={taskSheetOpen} onClose={closeTaskSheet}>
-    {#if selectedTask !== null && selectedTask !== "addTask"}
-        <TaskDetails task={selectedTask} onToggleDone={toggleTask} />
-    {:else if selectedTask === "addTask"}
-        <AddTaskForm 
-          onClose={closeTaskSheet} 
-          onSubmit={(task) => {
-            // Add new task to the list or handle appropriately
-            const existingTask = routineTasks.find(t => t.id === task.id);
-            if (existingTask) {
-              // Update existing
-              const index = routineTasks.findIndex(t => t.id === task.id);
-              routineTasks[index] = { ...routineTasks[index], ...task };
-            } else {
-              // Add new
-              routineTasks.push(task);
-            }
-            closeTaskSheet();
-          }}
-        />
-    {/if}
+	{#if selectedTask !== null && selectedTask !== "addTask"}
+		<TaskDetails task={selectedTask} onToggleDone={toggleTask} />
+	{:else if selectedTask === "addTask"}
+		<AddTaskForm 
+			onClose={closeTaskSheet} 
+			onSubmit={(task) => {
+				// Add new task to the list or handle appropriately
+				const existingTask = routineTasks.find(t => t.id === task.id);
+				if (existingTask) {
+					// Update existing
+					const index = routineTasks.findIndex(t => t.id === task.id);
+					routineTasks[index] = { ...routineTasks[index], ...task };
+				} else {
+					// Add new
+					routineTasks.push(task);
+				}
+				closeTaskSheet();
+			}}
+		/>
+	{/if}
 </SheetY>
