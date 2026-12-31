@@ -45,31 +45,19 @@ apps/backend/drizzle/
 apps/backend/AGENTS.md
 apps/backend/opencode.json
 apps/backend/graphify-out
-*/svelte-kit/*
-*/.svelte-kit/
-*/.env
-*/.env.*
-*/!.env.example
-*/vite.config.js.timestamp-*
-*/vite.config.ts.timestamp-*
-mobile/.DS_Store
-mobile/node_modules
-mobile/src-tauri/gen
-mobile/build/
-mobile/.svelte-kit/
-mobile/package/
-mobile/.env
-mobile/.env.*
-mobile/!.env.example
-mobile/vite.config.js.timestamp-*
-mobile/vite.config.ts.timestamp-*
-
-# ========================================
-# APPS - GENERATED FILES
-# ========================================
 
 # SvelteKit
 apps/*/.svelte-kit/
+*/.svelte-kit/
+
+# Environment files
+*/.env
+*/.env.*
+*/!.env.example
+
+# Timestamped vite configs
+*/vite.config.js.timestamp-*
+*/vite.config.ts.timestamp-*
 
 # Rust / Tauri generated files
 apps/*/src-tauri/target/
@@ -85,4 +73,6 @@ apps/*/node_modules/
 # Temporary files
 apps/*/vite.config.js.timestamp-*
 apps/*/vite.config.ts.timestamp-*
+
+# Kilowatt
 /.kilo/

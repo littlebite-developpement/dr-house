@@ -146,7 +146,7 @@
 
 <svelte:window onkeydown={handleKeydown} onpopstate={handlePopState} />
 
-{#if open}
+{if open}
 	<div
 		class="fixed touch-none inset-0 pt-8 z-50 overflow-hidden h-full w-full cursor-default"
 		in:fade={{ duration: 200 }}
@@ -188,10 +188,6 @@
 						<LogOut class={`text-base-200`} />
 					</button>
 				</header>
-				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
-					{@render children?.()}
-				</div>
 			</div>
 		</div>
-	</div>
-{/if}
+	{/if}

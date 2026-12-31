@@ -54,7 +54,6 @@
 	}
 
 
-
 	type ActionKey = 'sport' | 'nutrition' | 'routine';
 
 	const actions = [
