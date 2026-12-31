@@ -1,7 +1,12 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
+<<<<<<< HEAD:apps/mobile/src/lib/components/sheets/Chat.svelte
 	import { SendHorizontal } from 'lucide-svelte';
 	import { chatStore } from '#lib/states/chat.svelte';
+=======
+	import { SendHorizontal } from '@lucide/svelte';
+	import { chatStore } from '$lib/store/chat.svelte';
+>>>>>>> 3b5e17d1aebd9451f81a8c7e0814b08f8c3db71b:mobile/src/lib/components/sheets/Chat.svelte
 
 	const { slugId, inSheet = false } : { slugId: string; inSheet?: boolean } = $props()
 	const currentDiscussion = $derived(chatStore.discussions.find((d) => d.id === slugId));

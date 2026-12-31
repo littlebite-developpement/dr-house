@@ -1,8 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { tick, untrack } from 'svelte';
+<<<<<<< HEAD:apps/mobile/src/routes/messages/[slug]/+page.svelte
 	import { ArrowLeft, SendHorizontal } from 'lucide-svelte';
 	import { chatStore } from '#lib/states/chat.svelte.ts';
+=======
+	import { ArrowLeft, SendHorizontal } from '@lucide/svelte';
+	import { chatStore } from '$lib/store/chat.svelte';
+>>>>>>> 3b5e17d1aebd9451f81a8c7e0814b08f8c3db71b:mobile/src/routes/messages/[slug]/+page.svelte
 
 	const slugId = $derived(page.params.slug ?? '');
 	const currentDiscussion = $derived(chatStore.discussions.find((d) => d.id === slugId));

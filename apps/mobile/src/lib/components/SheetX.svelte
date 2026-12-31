@@ -2,9 +2,13 @@
 	import { onDestroy } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
+<<<<<<< HEAD:apps/mobile/src/lib/components/SheetX.svelte
 	import { ChevronLeft, LogOut } from 'lucide-svelte';
 	import { pushState } from '$app/navigation';
 	import { cn } from '#lib/utils/cn.ts';
+=======
+	import { ChevronLeft } from '@lucide/svelte';
+>>>>>>> 3b5e17d1aebd9451f81a8c7e0814b08f8c3db71b:mobile/src/lib/components/SheetX.svelte
 
 	let {
 		open = false,
@@ -138,6 +142,7 @@
 			 role="presentation"
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
+<<<<<<< HEAD:apps/mobile/src/lib/components/SheetX.svelte
 					<button class="btn btn-primary btn-circle btn-sm" onclick={() => { onClose() }} aria-label="Retour">
 						<ChevronLeft size={40} />
 					</button>
@@ -145,6 +150,24 @@
 						<LogOut class="text-base-200" />
 					</button>
 				</header>
+=======
+					<button
+						class="btn btn-primary btn-circle btn-sm"
+						onclick={() => { onClose() }}
+						aria-label="Retour"
+					>
+						<ChevronLeft size={40} />
+					</button>
+					{#if header }
+						<div>
+							{@render header()}
+						</div>
+					{/if}
+				</header>
+				<div class="relative flex-1 overflow-auto touch-pan-y {className}">
+					{@render children?.()}
+				</div>
+>>>>>>> 3b5e17d1aebd9451f81a8c7e0814b08f8c3db71b:mobile/src/lib/components/SheetX.svelte
 			</div>
 		</div>
 	</div>

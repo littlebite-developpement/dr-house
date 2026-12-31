@@ -1,11 +1,22 @@
 <script lang="ts">
 	import '../app.css';
+<<<<<<< HEAD:apps/mobile/src/routes/+layout.svelte
 	import Bell from 'lucide-svelte/icons/bell';
 	import Moon from 'lucide-svelte/icons/moon';
 	import Sun from 'lucide-svelte/icons/sun';
 	import { LoaderCircle } from 'lucide-svelte';
 	import Navbar from '#lib/components/Navbar.svelte';
 	import { settingsStore } from '#lib/states/settings.svelte.ts';
+=======
+	import Bell from '@lucide/svelte/icons/bell';
+	import Cross from '@lucide/svelte/icons/cross';
+	import Moon from '@lucide/svelte/icons/moon';
+	import Sun from '@lucide/svelte/icons/sun';
+	import { LoaderCircle } from '@lucide/svelte';
+	import Navbar from '$lib/components/Navbar.svelte';
+    import { blur } from 'svelte/transition';
+    import { cubicIn } from 'svelte/easing';
+>>>>>>> 3b5e17d1aebd9451f81a8c7e0814b08f8c3db71b:mobile/src/routes/+layout.svelte
 
 	let { children } = $props();
 

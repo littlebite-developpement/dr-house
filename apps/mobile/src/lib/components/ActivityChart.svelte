@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArcChart } from 'layerchart';
-	import { Footprints, Flame, MapPin } from 'lucide-svelte';
+	import { Footprints, Flame, MapPin } from '@lucide/svelte';
 
 	type Props = {
 		steps?: number;

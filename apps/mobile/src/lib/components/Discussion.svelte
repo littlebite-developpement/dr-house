@@ -1,8 +1,15 @@
 <script lang="ts">
+<<<<<<< HEAD:apps/mobile/src/lib/components/Discussion.svelte
 	import { Plus, Bot, Stethoscope } from 'lucide-svelte';
 	import { chatStore } from '#lib/states/chat.svelte.ts';
 	import Chat from '#lib/components/sheets/Chat.svelte'
 	import SheetX from '#lib/components/SheetX.svelte';
+=======
+	import { Plus, Bot, Stethoscope } from '@lucide/svelte';
+	import { chatStore } from '$lib/store/chat.svelte';
+	import Chat from '$lib/components/sheets/Chat.svelte'
+	import SheetX from '$lib/components/SheetX.svelte';
+>>>>>>> 3b5e17d1aebd9451f81a8c7e0814b08f8c3db71b:mobile/src/lib/components/Discussion.svelte
 
 	/** Route de la page de conversation : /messages/{id} */
 	let slugId = $state<string>('');
