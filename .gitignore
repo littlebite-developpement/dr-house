@@ -35,31 +35,44 @@ bun.lock
 # Finder (MacOS) folder config
 .DS_Store
 .bun-cache/
-backend/node_modules/
-backend/dist
-backend/.env
-backend/*.log
-backend/.zed/
-backend/.vscode/
-backend/drizzle/
-backend/AGENTS.md
-backend/opencode.json
-backend/graphify-out
-*/svelte-kit/
+apps/backend/node_modules/
+apps/backend/dist
+apps/backend/.env
+apps/backend/*.log
+apps/backend/.zed/
+apps/backend/.vscode/
+apps/backend/drizzle/
+apps/backend/AGENTS.md
+apps/backend/opencode.json
+apps/backend/graphify-out
+
+# SvelteKit
+apps/*/.svelte-kit/
 */.svelte-kit/
+
+# Environment files
 */.env
 */.env.*
 */!.env.example
+
+# Timestamped vite configs
 */vite.config.js.timestamp-*
 */vite.config.ts.timestamp-*
-mobile/.DS_Store
-mobile/node_modules
-mobile/src-tauri/gen
-mobile/build/
-mobile/.svelte-kit/
-mobile/package/
-mobile/.env
-mobile/.env.*
-mobile/!.env.example
-mobile/vite.config.js.timestamp-*
-mobile/vite.config.ts.timestamp-*
+
+# Rust / Tauri generated files
+apps/*/src-tauri/target/
+apps/*/src-tauri/gen/
+
+# Build outputs
+apps/*/build/
+apps/*/dist/
+
+# Dependencies
+apps/*/node_modules/
+
+# Temporary files
+apps/*/vite.config.js.timestamp-*
+apps/*/vite.config.ts.timestamp-*
+
+# Kilowatt
+/.kilo/
