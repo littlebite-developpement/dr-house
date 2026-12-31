@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import { fade, fly } from 'svelte/transition';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
 	import { ChevronLeft, LogOut } from 'lucide-svelte';
 	import { pushState } from '$app/navigation';
@@ -35,19 +34,10 @@
 	let pageWidth = $state(0);
 	let dragJustEnded = $state(false);
 
-	/* distance (px) à parcourir avant de considérer un glissement.
-	   En dessous, on laisse le clic natif et le défilement agir. */
 	const DRAG_THRESHOLD = 10;
 
-	/* historique pour le bouton retour système */
 	let historyKey: string | null = null;
 	let closingViaPopstate = $state(false);
-
-	const pageTransition = $derived(
-		isDragging || pageWidth === 0
-			? 'none'
-			: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-	);
 
 	$effect(() => {
 		if (open) {
@@ -86,7 +76,6 @@
 
 	function handleDragStart(event: PointerEvent) {
 		const target = event.target as HTMLElement;
-		// Ne pas démarrer le glissement sur un élément interactif
 		if (target.closest('button, a, input, select, textarea, [role="button"]')) {
 			return;
 		}
@@ -102,12 +91,9 @@
 		if (!isDragging) return;
 
 		const delta = event.clientX - startX;
-		// On ne glisse que vers la droite (fermeture). En dessous du seuil,
-		// on laisse le défilement/clic natif s'exécuter.
 		if (delta < DRAG_THRESHOLD) return;
 
 		event.preventDefault();
-		// Drag right (positive) to close, max at pageWidth
 		dragOffset = Math.max(0, Math.min(pageWidth, delta));
 	}
 
@@ -122,7 +108,6 @@
 		window.removeEventListener('pointerup', handleDragEnd);
 		window.removeEventListener('pointercancel', handleDragEnd);
 
-		// Dragged past ~75% of the width → close; otherwise snap back
 		if (dragOffset > pageWidth / 1.20) {
 			onClose?.();
 			dragOffset = 0;
@@ -131,7 +116,6 @@
 
 		dragOffset = 0;
 		dragJustEnded = true;
-		/* le clic du backdrop qui suit immédiatement un relâchement ne doit pas fermer */
 		setTimeout(() => {
 			dragJustEnded = false;
 		}, 300);
@@ -146,48 +130,22 @@
 
 <svelte:window onkeydown={handleKeydown} onpopstate={handlePopState} />
 
-{if open}
-	<div
-		class="fixed touch-none inset-0 pt-8 z-50 overflow-hidden h-full w-full cursor-default"
-		in:fade={{ duration: 200 }}
-		out:fade={{ duration: 200 }}
-		style:z-index={zIndex}
-		role="dialog"
-		aria-modal="true"
-		tabindex="-1"
-	>
-		<!-- Reference layer for width measurement (no transition) -->
+{#if open}
+	<div class="fixed inset-0 pt-8 z-50 overflow-hidden h-full w-full cursor-default" role="dialog" aria-modal="true" tabindex="-1">
 		<div class="pointer-events-none absolute inset-0" bind:clientWidth={pageWidth}>
-			<!-- Content layer: draggable from anywhere except interactive elements -->
-			<div
-				class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"
-				style="touch-action: pan-y; transform: translateX({dragOffset}px); transition: {pageTransition}"
-				in:fly={{ x: pageWidth || 300, duration: 320, easing: cubicOut }}
-				out:fly={{ x: pageWidth || 300, duration: 220, easing: cubicInOut }}
-				onpointerdown={handleDragStart}
-				role="presentation"
+			<div class="pointer-events-auto absolute bg-base-100/25 backdrop-blur-sm inset-0 flex flex-col"
+			 style="touch-action: pan-y"
+			 role="presentation"
 			>
 				<header class="p-2 mt-8 flex items-center justify-between">
-					<button
-						class="btn btn-primary btn-circle btn-sm"
-						onclick={() => { onClose() }}
-						aria-label="Retour"
-					>
+					<button class="btn btn-primary btn-circle btn-sm" onclick={() => { onClose() }} aria-label="Retour">
 						<ChevronLeft size={40} />
 					</button>
-					{#if header }
-						<div>
-							{@render header()}
-						</div>
-					{/if}
-					<button
-						class="btn btn-square btn-circle bg-base-content/50 shadow-lg"
-						onclick={() => { onClose() }}
-						aria-label="Retour"
-					>
-						<LogOut class={`text-base-200`} />
+					<button class="btn btn-square btn-circle bg-base-content/50 shadow-lg" onclick={() => { onClose() }} aria-label="Retour">
+						<LogOut class="text-base-200" />
 					</button>
 				</header>
 			</div>
 		</div>
-	{/if}
+	</div>
+{/if}
